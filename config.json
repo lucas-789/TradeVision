@@ -1,0 +1,12 @@
+{
+  "watchlist": ["PETR4", "VALE3", "HGLG11", "ITUB4", "MGLU3"],
+  "alert_pct": 0.5,
+  "min_interval_min": 15,
+  "limits": {},
+  "empresas_cvm": {
+    "PETR4": "PETROLEO BRASILEIRO",
+    "VALE3": "VALE S.A.",
+    "ITUB4": "ITAU UNIBANCO HOLDING",
+    "MGLU3": "MAGAZINE LUIZA"
+  }
+}
