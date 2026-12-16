@@ -15,14 +15,14 @@
  },
  "last_update_id": 147440208,
  "last_prices": {
-  "PETR4": 39.19,
+  "PETR4": 38.91,
   "VALE3": 54.68,
   "HGLG11": 147.38,
   "ITUB4": 37.93,
   "MGLU3": 8.51
  },
  "last_alert_ts": {
-  "PETR4": 1797449092,
+  "PETR4": 1797456352,
   "VALE3": 1797453990,
   "ITUB4": 1797449093,
   "MGLU3": 1797449094,
@@ -968,5 +968,5 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797453994
+ "last_cvm_check": 1797456354
 }
