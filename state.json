@@ -2,7 +2,6 @@
  "watchlist": [
   "PETR4",
   "VALE3",
-  "HGLG11",
   "ITUB4",
   "MGLU3",
   "SP500",
@@ -25,11 +24,10 @@
   "ITUB4": "ITAU UNIBANCO HOLDING",
   "MGLU3": "MAGAZINE LUIZA"
  },
- "last_update_id": 147440209,
+ "last_update_id": 147440210,
  "last_prices": {
   "PETR4": 38.91,
   "VALE3": 54.59,
-  "HGLG11": 141,
   "ITUB4": 37.97,
   "MGLU3": 8.55,
   "SP500": 6974.08,
