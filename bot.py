@@ -40,7 +40,7 @@ def load_state():
     st.setdefault("last_update_id", 0)
     st.setdefault("last_prices", {})
     st.setdefault("last_alert_ts", {})
-    st.setdefault("limits", {})
+    st.setdefault("limits", cfg.get("limits", {}))
     st.setdefault("min_interval_min", cfg.get("min_interval_min", 15))
     st.setdefault("seen_divs", [])
     st.setdefault("seeded_divs", [])
@@ -75,7 +75,58 @@ def brapi(path, **params):
     return r.json()
 
 
+# Ativos internacionais (Yahoo Finance, gratuito e não oficial).
+# nome no bot -> (símbolos do Yahoo em ordem de tentativa, formato de exibição)
+YAHOO = {
+    "SP500": (["^GSPC"], "PTS"),
+    "NASDAQ": (["^IXIC"], "PTS"),
+    "NAS100USD": (["^NDX"], "PTS"),
+    "NYSE100": (["^NY"], "PTS"),
+    "DXY": (["DX-Y.NYB"], "PTS"),
+    "MNQ1": (["MNQ=F", "NQ=F"], "PTS"),
+    "XAUUSD": (["XAUUSD=X", "GC=F"], "USD"),
+    "XAGUSD": (["XAGUSD=X", "SI=F"], "USD"),
+    "BTCUSD": (["BTC-USD"], "USD"),
+    "ETHUSD": (["ETH-USD"], "USD"),
+    "NVDA": (["NVDA"], "USD"),
+    "USDBRL": (["USDBRL=X"], "BRL4"),
+}
+
+
+def yahoo_quote(ysym, fmt=None):
+    r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ysym}",
+                     params={"interval": "1d", "range": "1d"},
+                     headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+    r.raise_for_status()
+    meta = r.json()["chart"]["result"][0]["meta"]
+    price = meta["regularMarketPrice"]
+    prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+    if fmt is None:  # símbolo livre (yf:XXXX): adivinha o formato
+        cur = meta.get("currency")
+        fmt = "PTS" if meta.get("instrumentType") == "INDEX" else \
+              {"USD": "USD", "BRL": "BRL"}.get(cur, "PTS")
+    return {"symbol": ysym, "regularMarketPrice": price, "currency": fmt,
+            "regularMarketChangePercent": (price / prev - 1) * 100 if prev else None}
+
+
+def is_yahoo(symbol):
+    k = symbol.upper()
+    return k in YAHOO or k.startswith("YF:")
+
+
 def get_quote(symbol, dividends=False):
+    key = symbol.upper()
+    if is_yahoo(key):
+        if key.startswith("YF:"):
+            cands, fmt = [symbol[3:]], None
+        else:
+            cands, fmt = YAHOO[key]
+        for ysym in cands:
+            try:
+                return yahoo_quote(ysym, fmt)
+            except Exception as e:
+                print(f"[yahoo] {symbol} ({ysym}): {e}")
+        return None
     params = {"dividends": "true"} if dividends else {}
     try:
         res = brapi(f"quote/{symbol}", **params).get("results", [])
@@ -86,8 +137,9 @@ def get_quote(symbol, dividends=False):
 
 
 def money(v, cur="BRL"):
-    s = f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-    return ("US$ " if cur == "USD" else "R$ ") + s
+    dec = 4 if cur == "BRL4" else 2
+    s = f"{v:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return {"USD": "US$ ", "BRL": "R$ ", "BRL4": "R$ ", "PTS": ""}.get(cur, "R$ ") + s
 
 
 def pct(v):
@@ -106,9 +158,13 @@ def quotes_message(st):
         lines.append(f"{icon(q['regularMarketChangePercent'])} IBOV  {q['regularMarketPrice']:,.0f}".replace(",", ".")
                      + f"  ({pct(q['regularMarketChangePercent'])})")
     try:
+        if "BTCUSD" in st["watchlist"]:
+            raise StopIteration  # já aparece na lista abaixo
         c = brapi("v2/crypto", coin="BTC", currency="USD")["coins"][0]
         lines.append(f"{icon(c['regularMarketChangePercent'])} Bitcoin  ${c['regularMarketPrice']:,.0f}".replace(",", ".")
                      + f"  ({pct(c['regularMarketChangePercent'])})")
+    except StopIteration:
+        pass
     except Exception as e:
         print(f"[btc] {e}")
     lines += ["", "<b>Lista de acompanhamento</b>"]
@@ -168,6 +224,8 @@ def fmt_date(s):
 
 def check_dividends(st):
     for sym in st["watchlist"]:
+        if is_yahoo(sym):
+            continue
         q = get_quote(sym, dividends=True)
         if not q:
             continue
@@ -265,7 +323,7 @@ def check_cvm(st):
 HELP = ("Comandos:\n"
         "<b>atualização</b> — cotações agora\n"
         "/lista — sua lista e limites\n"
-        "/add PETR4 — adicionar ativo\n"
+        "/add PETR4 — adicionar ativo (ou yf:SIMBOLO do Yahoo)\n"
         "/remover PETR4 — remover ativo\n"
         "/limite 0.5 — limite geral (0 = qualquer variação)\n"
         "/limite PETR4 1 — limite só desse ativo\n"
