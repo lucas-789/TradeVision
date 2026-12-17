@@ -26,7 +26,7 @@
  },
  "last_update_id": 147440211,
  "last_prices": {
-  "PETR4": 38.91,
+  "PETR4": 39.54,
   "VALE3": 54.59,
   "ITUB4": 37.97,
   "MGLU3": 8.55,
@@ -46,7 +46,8 @@
  "last_alert_ts": {
   "MNQ1": 1797502808,
   "XAGUSD": 1797502809,
-  "BTCUSD": 1797510528
+  "BTCUSD": 1797510528,
+  "PETR4": 1797514620
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -995,5 +996,5 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797510528
+ "last_cvm_check": 1797514622
 }
