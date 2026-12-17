@@ -15,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+import signals
+
 TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = str(os.environ.get("TELEGRAM_CHAT_ID", ""))
 BRAPI_TOKEN = os.environ.get("BRAPI_TOKEN", "")
@@ -39,6 +41,11 @@ def load_state():
     st.setdefault("empresas_cvm", cfg.get("empresas_cvm", {}))
     st.setdefault("last_update_id", 0)
     st.setdefault("last_prices", {})
+    st.setdefault("signals_on", True)
+    st.setdefault("min_score", cfg.get("signals", {}).get("min_score", 8))
+    st.setdefault("signal_cooldown_h", cfg.get("signals", {}).get("cooldown_h", 4))
+    st.setdefault("last_signal_scan", 0)
+    st.setdefault("signal_ts", {})
     st.setdefault("last_alert_ts", {})
     st.setdefault("limits", cfg.get("limits", {}))
     st.setdefault("min_interval_min", cfg.get("min_interval_min", 15))
@@ -319,6 +326,89 @@ def check_cvm(st):
     st["seen_docs"] = st["seen_docs"][-500:]
 
 
+# ---------- gatilhos ICT / Smart Money ----------
+def candles_for(sym):
+    key = sym.upper()
+    if key in YAHOO:
+        cands = YAHOO[key][0]
+    elif key.startswith("YF:"):
+        cands = [sym[3:]]
+    elif re.fullmatch(r"[A-Z]{4}\d{1,2}", key):
+        cands = [key + ".SA"]
+    else:
+        cands = [key]
+    for y in cands:
+        try:
+            c = signals.fetch_candles(y)
+            if len(c) >= 120:
+                return c
+        except Exception as e:
+            print(f"[candles] {sym} ({y}): {e}")
+    return None
+
+
+def analyze_symbol(sym):
+    c = candles_for(sym)
+    return signals.analyze(c) if c else None
+
+
+INTENSIVE_KZ = {"Londres", "NY AM", "NY PM"}
+
+
+def should_scan(st, now):
+    """Nas killzones principais varre a cada execução (~5 min).
+    Fora delas, varre uma vez por vela de 15 min, logo depois do fechamento."""
+    last = st["last_signal_scan"]
+    if signals.killzone(now) in INTENSIVE_KZ:
+        return now - last >= 240
+    quarter_start = now - now % 900
+    return last < quarter_start and now >= quarter_start + 45
+
+
+def check_signals(st):
+    """Avisa quando há confluência suficiente (ver should_scan para a cadência)."""
+    now = time.time()
+    if not st["signals_on"] or not should_scan(st, now):
+        return
+    st["last_signal_scan"] = int(now)
+    for sym in st["watchlist"]:
+        try:
+            a = analyze_symbol(sym)
+            if not a or a["stale"]:
+                continue
+            b = a["best"]
+            if not b["gate"] or b["score"] < st["min_score"]:
+                continue
+            k = f"{sym}|{b['dir']}"
+            if time.time() - st["signal_ts"].get(k, 0) < st["signal_cooldown_h"] * 3600:
+                continue
+            st["signal_ts"][k] = int(time.time())
+            send(signals.format_analysis(sym, a, "alerta", b["dir"]))
+        except Exception as e:
+            print(f"[signals] {sym}: {e}")
+
+
+def signals_overview(st):
+    rows = []
+    for sym in st["watchlist"]:
+        try:
+            a = analyze_symbol(sym)
+        except Exception as e:
+            print(f"[signals] {sym}: {e}")
+            a = None
+        if not a:
+            rows.append((-1, f"⚪ {sym}  sem dados"))
+            continue
+        b = a["best"]
+        op = "compra" if b["dir"] == "alta" else "venda"
+        star = "⭐" if b["gate"] and b["score"] >= st["min_score"] else "▫️"
+        extra = " (mercado fechado)" if a["stale"] else ""
+        rows.append((b["score"], f"{star} <b>{sym}</b>  {op} {b['score']}/{signals.MAXSCORE}{extra}"))
+    rows.sort(key=lambda r: -r[0])
+    return ("🎯 <b>Leitura de gatilhos</b>  (⭐ = confluência ≥ " + str(st["min_score"]) + ")\n\n"
+            + "\n".join(r[1] for r in rows) + "\n\nDetalhe de um ativo: /analise SP500")
+
+
 # ---------- comandos do Telegram ----------
 HELP = ("Comandos:\n"
         "<b>atualização</b> — cotações agora\n"
@@ -328,7 +418,12 @@ HELP = ("Comandos:\n"
         "/limite 0.5 — limite geral (0 = qualquer variação)\n"
         "/limite PETR4 1 — limite só desse ativo\n"
         "/limite PETR4 padrao — volta ao limite geral\n"
-        "/intervalo 15 — minutos mínimos entre avisos do mesmo ativo")
+        "/intervalo 15 — minutos mínimos entre avisos do mesmo ativo\n\n"
+        "<b>Gatilhos ICT</b>\n"
+        "/sinais — ranking de confluência de toda a lista\n"
+        "/analise SP500 — checklist completo de um ativo\n"
+        "/gatilho 8 — score mínimo para o aviso automático\n"
+        "/gatilhos on|off — liga/desliga os avisos automáticos")
 
 
 def handle_commands(st):
@@ -382,13 +477,31 @@ def handle_commands(st):
                 send(f"✅ Intervalo mínimo entre avisos: {st['min_interval_min']} min.")
             except ValueError:
                 send("Use assim: /intervalo 15")
+        elif low.startswith("/sinais"):
+            send(signals_overview(st))
+        elif low.startswith("/analise") or low.startswith("/análise"):
+            if not arg:
+                send("Use assim: /analise SP500")
+            else:
+                a = analyze_symbol(arg)
+                send(signals.format_analysis(arg, a, "detalhe") if a else f"Sem dados suficientes para {html.escape(arg)}.")
+        elif low.startswith("/gatilhos"):
+            if arg in ("ON", "OFF"):
+                st["signals_on"] = arg == "ON"
+            send("✅ Avisos de gatilho " + ("ligados." if st["signals_on"] else "desligados."))
+        elif low.startswith("/gatilho") and arg:
+            try:
+                st["min_score"] = max(1, min(signals.MAXSCORE, int(arg)))
+                send(f"✅ Aviso automático quando o score for ≥ {st['min_score']}/{signals.MAXSCORE}.")
+            except ValueError:
+                send("Use assim: /gatilho 8")
         elif low in ("/start", "/ajuda", "ajuda"):
             send("👋 Olá! Eu sou o seu Informei pessoal.\n\n" + HELP)
 
 
 def main():
     st = load_state()
-    for step in (handle_commands, check_prices, check_dividends, check_cvm):
+    for step in (handle_commands, check_prices, check_dividends, check_cvm, check_signals):
         try:
             step(st)
         except Exception as e:

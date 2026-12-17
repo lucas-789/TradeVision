@@ -39,5 +39,9 @@
     "VALE3": "VALE S.A.",
     "ITUB4": "ITAU UNIBANCO HOLDING",
     "MGLU3": "MAGAZINE LUIZA"
+  },
+  "signals": {
+    "min_score": 8,
+    "cooldown_h": 4
   }
 }
