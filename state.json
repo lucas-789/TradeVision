@@ -38,14 +38,15 @@
   "MNQ1": 27010.5,
   "XAUUSD": 3696.3,
   "XAGUSD": 43.525,
-  "BTCUSD": 45076.66,
+  "BTCUSD": 45760.47,
   "ETHUSD": 1404.7,
   "NVDA": 123.28,
   "USDBRL": 5.7613
  },
  "last_alert_ts": {
   "MNQ1": 1797502808,
-  "XAGUSD": 1797502809
+  "XAGUSD": 1797502809,
+  "BTCUSD": 1797510528
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -994,5 +995,5 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797508121
+ "last_cvm_check": 1797510528
 }
