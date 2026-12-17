@@ -36,7 +36,7 @@
   "NYSE100": 19016.602,
   "DXY": 106.149,
   "MNQ1": 27587.75,
-  "XAUUSD": 3732.9,
+  "XAUUSD": 3714.2,
   "XAGUSD": 43.525,
   "BTCUSD": 45760.47,
   "ETHUSD": 1469.12,
@@ -59,7 +59,7 @@
   "NVDA": 1797531626,
   "USDBRL": 1797531627,
   "DXY": 1797525234,
-  "XAUUSD": 1797531625
+  "XAUUSD": 1797547146
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -1008,11 +1008,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797545190,
+ "last_cvm_check": 1797547148,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797545190,
+ "last_signal_scan": 1797547149,
  "signal_ts": {
   "VALE3|alta": 1797520705,
   "MGLU3|baixa": 1797536713,
