@@ -1008,11 +1008,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797628040,
+ "last_cvm_check": 1797630031,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797628040,
+ "last_signal_scan": 1797630032,
  "signal_ts": {
   "VALE3|alta": 1797621785,
   "MGLU3|baixa": 1797625844,
@@ -1021,7 +1021,7 @@
   "PETR4|alta": 1797523067,
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1797597957,
-  "BTCUSD|alta": 1797614800,
+  "BTCUSD|alta": 1797630033,
   "BTCUSD|baixa": 1797610789,
   "DXY|baixa": 1797597956,
   "DXY|alta": 1797582945,
