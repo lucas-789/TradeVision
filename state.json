@@ -1012,7 +1012,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797550694,
+ "last_signal_scan": 1797552232,
  "signal_ts": {
   "VALE3|alta": 1797520705,
   "MGLU3|baixa": 1797536713,
@@ -1021,6 +1021,7 @@
   "PETR4|alta": 1797523067,
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1797525238,
-  "BTCUSD|alta": 1797543047
+  "BTCUSD|alta": 1797543047,
+  "BTCUSD|baixa": 1797552234
  }
 }
