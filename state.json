@@ -29,19 +29,19 @@
   "PETR4": 40.61,
   "VALE3": 54.58,
   "ITUB4": 38.32,
-  "MGLU3": 9.08,
+  "MGLU3": 9.14,
   "SP500": 7286.53,
   "NASDAQ": 24782.62,
   "NAS100USD": 27648.832,
   "NYSE100": 19299.707,
   "DXY": 106.149,
   "MNQ1": 27929.25,
-  "XAUUSD": 3649.5,
+  "XAUUSD": 3673.3,
   "XAGUSD": 42.885,
   "BTCUSD": 45522.5,
   "ETHUSD": 1489.1,
   "NVDA": 137.605,
-  "USDBRL": 5.6884
+  "USDBRL": 5.6575
  },
  "last_alert_ts": {
   "MNQ1": 1797610782,
@@ -50,16 +50,16 @@
   "PETR4": 1797608564,
   "VALE3": 1797601113,
   "ITUB4": 1797612966,
-  "MGLU3": 1797612966,
+  "MGLU3": 1797616608,
   "ETHUSD": 1797610783,
   "SP500": 1797610779,
   "NASDAQ": 1797612967,
   "NAS100USD": 1797610780,
   "NYSE100": 1797610781,
   "NVDA": 1797531626,
-  "USDBRL": 1797531627,
+  "USDBRL": 1797616610,
   "DXY": 1797525234,
-  "XAUUSD": 1797606526
+  "XAUUSD": 1797616609
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -1008,11 +1008,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797614796,
+ "last_cvm_check": 1797616611,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797614797,
+ "last_signal_scan": 1797616611,
  "signal_ts": {
   "VALE3|alta": 1797520705,
   "MGLU3|baixa": 1797603992,
