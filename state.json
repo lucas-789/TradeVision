@@ -1008,11 +1008,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797713301,
+ "last_cvm_check": 1797716668,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797714856,
+ "last_signal_scan": 1797716668,
  "signal_ts": {
   "VALE3|alta": 1797621785,
   "MGLU3|baixa": 1797625844,
