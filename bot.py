@@ -46,6 +46,7 @@ def load_state():
     st.setdefault("signal_cooldown_h", cfg.get("signals", {}).get("cooldown_h", 4))
     st.setdefault("last_signal_scan", 0)
     st.setdefault("signal_ts", {})
+    st.setdefault("n_tps", cfg.get("signals", {}).get("n_tps", 3))
     st.setdefault("last_alert_ts", {})
     st.setdefault("limits", cfg.get("limits", {}))
     st.setdefault("min_interval_min", cfg.get("min_interval_min", 15))
@@ -423,7 +424,8 @@ HELP = ("Comandos:\n"
         "/sinais — ranking de confluência de toda a lista\n"
         "/analise SP500 — checklist completo de um ativo\n"
         "/gatilho 8 — score mínimo para o aviso automático\n"
-        "/gatilhos on|off — liga/desliga os avisos automáticos")
+        "/gatilhos on|off — liga/desliga os avisos automáticos\n"
+        "/tps 3 — quantidade de alvos (TP) no plano, de 1 a 9")
 
 
 def handle_commands(st):
@@ -485,6 +487,13 @@ def handle_commands(st):
             else:
                 a = analyze_symbol(arg)
                 send(signals.format_analysis(arg, a, "detalhe") if a else f"Sem dados suficientes para {html.escape(arg)}.")
+        elif low.startswith("/tps") and arg:
+            try:
+                st["n_tps"] = max(1, min(9, int(arg)))
+                signals.N_TPS = st["n_tps"]
+                send(f"✅ Plano com {st['n_tps']} alvo(s).")
+            except ValueError:
+                send("Use assim: /tps 3")
         elif low.startswith("/gatilhos"):
             if arg in ("ON", "OFF"):
                 st["signals_on"] = arg == "ON"
@@ -501,6 +510,7 @@ def handle_commands(st):
 
 def main():
     st = load_state()
+    signals.N_TPS = st["n_tps"]
     for step in (handle_commands, check_prices, check_dividends, check_cvm, check_signals):
         try:
             step(st)
