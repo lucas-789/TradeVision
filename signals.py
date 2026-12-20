@@ -372,7 +372,7 @@ def analyze(c_all, now=None):
     ctx = dict(bias=bias, sweeps=sweeps, recent=recent, zones=zones, fib=fib, pd=pd_zone, kz=kz,
                adr=adr, adr_pct=adr_pct, rvol=rvol, judas=judas, cs=cs)
     checks = {d: build_checks(d, ctx) for d in ("alta", "baixa")}
-    scores = {d: sum(p for p, ok, _ in checks[d] if ok) for d in checks}
+    scores = {d: sum(t[0] for t in checks[d] if t[1]) for d in checks}
 
     def gate(d):
         has_trigger = bool(any(s["dir"] == d for s in sweeps) or recent[d])
@@ -384,15 +384,25 @@ def analyze(c_all, now=None):
     cands = [d for d in checks if gates[d]] or list(checks)
     best = max(cands, key=lambda d: scores[d])
 
+    def far(vals, d):
+        out = []
+        for v in sorted(vals, reverse=(d == "baixa")):
+            if abs(v - price) < a1h:  # colado no preço não serve de alvo
+                continue
+            if out and abs(v - out[-1]) < 0.5 * a1h:
+                continue
+            out.append(v)
+        return out[:2]
+
     def refs(d):
         if d == "alta":
-            tg = sorted([p for n, p, k in levels if k == "H" and p > price] +
-                        [p for i, p, k in sw1 if k == "H" and p > price])[:2]
+            tg = far([p for n, p, k in levels if k == "H" and p > price] +
+                     [p for i, p, k in sw1 if k == "H" and p > price], d)
             ex = [s["ext"] for s in sweeps if s["dir"] == "alta"] + \
                  [z["lo"] for k in zones for z in zones[k] if z["dir"] == "alta"]
             return (min(ex) if ex else None), tg
-        tg = sorted([p for n, p, k in levels if k == "L" and p < price] +
-                    [p for i, p, k in sw1 if k == "L" and p < price], reverse=True)[:2]
+        tg = far([p for n, p, k in levels if k == "L" and p < price] +
+                 [p for i, p, k in sw1 if k == "L" and p < price], d)
         ex = [s["ext"] for s in sweeps if s["dir"] == "baixa"] + \
              [z["hi"] for k in zones for z in zones[k] if z["dir"] == "baixa"]
         return (max(ex) if ex else None), tg
@@ -404,20 +414,27 @@ def analyze(c_all, now=None):
 
 
 def build_checks(d, x):
+    """Cada item: (peso, ok, texto completo, categoria, texto curto)."""
     out = []
     b = x["bias"]
-    out.append((2, b == d, f"Viés HTF (1h) de {d}" if b == d else f"Viés HTF (1h): {b or 'indefinido'}"))
+    out.append((2, b == d, f"Viés HTF (1h) de {d}" if b == d else f"Viés HTF (1h): {b or 'indefinido'}",
+                "contexto", f"viés 1h {d}"))
 
     sw = [s for s in x["sweeps"] if s["dir"] == d]
     out.append((2, bool(sw), f"Varredura de liquidez: {sw[0]['nome']} {fmtp(sw[0]['level'])} (fechou de volta)"
-                if sw else "Sem varredura de liquidez recente (últimas 8 velas de 15m)"))
+                if sw else "Sem varredura de liquidez recente (8 velas de 15m)", "gatilho", ""))
 
     e = x["recent"].get(d)
     if e:
         nome = {"MSS": "MSS", "BOS": "BOS"}.get(e["tipo"], "Quebra de estrutura")
-        out.append((2 if e["tipo"] == "MSS" else 1, True, f"{nome} de {d} no 15m (rompeu {fmtp(e['level'])})"))
+        out.append((2 if e["tipo"] == "MSS" else 1, True,
+                    f"{nome} de {d} no 15m (rompeu {fmtp(e['level'])})", "gatilho", ""))
     else:
-        out.append((2, False, "Sem MSS/BOS recente no 15m"))
+        out.append((2, False, "Sem MSS/BOS recente no 15m", "gatilho", ""))
+
+    cs = x["cs"]
+    out.append((1, bool(cs and cs[0] == d), f"Price action: {cs[1]}" if cs and cs[0] == d
+                else "Price action: sem rejeição/engolfo", "gatilho", ""))
 
     parts = []
     for z in x["zones"]["fvg"]:
@@ -430,66 +447,87 @@ def build_checks(d, x):
         if z["dir"] == d:
             parts.append(f"Breaker Block {fmtp(z['lo'])}–{fmtp(z['hi'])}")
     out.append((2, bool(parts), f"Preço em zona de {d}: " + "; ".join(parts) if parts
-                else "Preço fora de FVG/Order Block/Breaker"))
+                else "Preço fora de FVG/Order Block/Breaker", "zona", ""))
 
     f = x["fib"]
     if f and f["dir"] == d and f["in_ote"]:
-        out.append((1, True, f"Fibonacci 1h: na OTE {fmtp(f['ote_lo'])}–{fmtp(f['ote_hi'])} (0,705 = {fmtp(f['l705'])})"))
+        out.append((1, True, f"Fibonacci 1h: na OTE {fmtp(f['ote_lo'])}–{fmtp(f['ote_hi'])} (0,705 = {fmtp(f['l705'])})",
+                    "zona", ""))
     elif f and f["dir"] == d:
-        out.append((1, False, f"Fibonacci 1h: retraiu {f['retr'] * 100:.0f}% (OTE em {fmtp(f['ote_lo'])}–{fmtp(f['ote_hi'])})"))
+        out.append((1, False, f"Fibonacci 1h: retraiu {f['retr'] * 100:.0f}% (OTE em {fmtp(f['ote_lo'])}–{fmtp(f['ote_hi'])})",
+                    "zona", ""))
     else:
-        out.append((1, False, "Fibonacci 1h: sem perna de " + d + " em retração"))
+        out.append((1, False, "Fibonacci 1h: sem perna de " + d + " em retração", "zona", ""))
 
     ok = (d == "alta" and x["pd"] == "desconto") or (d == "baixa" and x["pd"] == "premium")
-    out.append((1, ok, f"Preço em {x['pd']} do range de 5 dias"))
-
-    out.append((1, x["kz"] is not None, f"Killzone ativa: {x['kz']}" if x["kz"] else "Fora de killzone"))
-
-    p = x["adr_pct"]
-    if p is None:
-        out.append((1, False, "ADR indisponível"))
-    else:
-        out.append((1, p < 100, f"ADR: {p:.0f}% consumido (ADR {fmtp(x['adr'])})" + ("" if p < 100 else " — esgotado")))
-
-    rv = x["rvol"]
-    out.append((1, bool(rv and rv >= 1.3), f"Volume relativo {rv:.1f}x".replace(".", ",") if rv else "Volume indisponível"))
+    out.append((1, ok, f"Preço em {x['pd']} do range de 5 dias", "contexto", f"em {x['pd']}"))
 
     j = x["judas"]
     out.append((1, bool(j and j["dir"] == d),
                 f"Judas Swing de {d} (varreu {j['sweep']}); PO3: {j['estado']}" if j and j["dir"] == d
-                else f"Judas/PO3: {j['estado']}" if j else "Judas/PO3: sem range da Ásia (ativo sem sessão 24h)"))
+                else f"Judas/PO3: {j['estado']}" if j else "Judas/PO3: sem range da Ásia (ativo sem sessão 24h)",
+                "contexto", f"Judas Swing de {d} ({j['estado']})" if j and j["dir"] == d else ""))
 
-    cs = x["cs"]
-    out.append((1, bool(cs and cs[0] == d), f"Price action: {cs[1]}" if cs and cs[0] == d else "Price action: sem rejeição/engolfo"))
+    out.append((1, x["kz"] is not None, f"Killzone ativa: {x['kz']}" if x["kz"] else "Fora de killzone",
+                "contexto", f"killzone {x['kz']}"))
+
+    p = x["adr_pct"]
+    if p is None:
+        out.append((1, False, "ADR indisponível", "contexto", ""))
+    else:
+        out.append((1, p < 100, f"ADR: {p:.0f}% consumido (ADR {fmtp(x['adr'])})" + ("" if p < 100 else " — esgotado"),
+                    "contexto", f"ADR {p:.0f}%"))
+
+    rv = x["rvol"]
+    out.append((1, bool(rv and rv >= 1.3), f"Volume relativo {rv:.1f}x".replace(".", ",") if rv else "Volume indisponível",
+                "contexto", f"volume {rv:.1f}x".replace(".", ",") if rv else ""))
     return out
 
 
 # ---------------------------------------------------------------- texto
+def pct_from(price, v):
+    return f"{(v - price) / price * 100:+.1f}".replace(".", ",") + "%"
+
+
 def format_analysis(sym, a, mode="alerta", d=None):
     d = d or a["best"]["dir"]
     op = "COMPRA" if d == "alta" else "VENDA"
-    sc = a["scores"][d]
-    if mode == "alerta":
-        head = f"🎯 <b>{sym}</b> — gatilho de {op} · {sc}/{MAXSCORE}"
-    else:
-        head = f"🔎 <b>{sym}</b> — leitura de {op} · {sc}/{MAXSCORE}"
-    lines = [head, f"Preço: {fmtp(a['price'])} · Viés 1h: {a['bias'] or 'indefinido'} · Killzone: {a['kz'] or '—'}"]
+    sc, price = a["scores"][d], a["price"]
+    titulo = "🎯" if mode == "alerta" else "🔎"
+    lines = [f"{titulo} <b>{sym}</b> — {op} · {sc}/{MAXSCORE}"]
+    l1 = f"Preço {fmtp(price)}"
     asia = a["asia"]
     if asia and asia.get("mid_open"):
-        pos = "acima" if a["price"] > asia["mid_open"] else "abaixo"
-        lines.append(f"Abertura da meia-noite (NY): {fmtp(asia['mid_open'])} (preço {pos})")
-    lines.append("")
-    for p, ok, txt in a["checks"][d]:
-        if ok or mode != "alerta":
-            lines.append(f"{'✅' if ok else '▫️'} {txt}")
+        pos = "acima" if price > asia["mid_open"] else "abaixo"
+        l1 += f" · abertura NY {fmtp(asia['mid_open'])} (preço {pos})"
+    lines += [l1, ""]
+
+    for cat, nome in (("gatilho", "Gatilho"), ("zona", "Zona"), ("contexto", "Contexto")):
+        items = [t for t in a["checks"][d] if t[3] == cat]
+        if mode == "alerta":
+            okk = [t for t in items if t[1]]
+            if not okk:
+                continue
+            lines.append(f"<b>{nome}</b>")
+            if cat == "contexto":
+                lines.append(" · ".join(t[4] for t in okk if t[4]))
+            else:
+                lines += [f"✅ {t[2]}" for t in okk]
+        else:
+            lines.append(f"<b>{nome}</b>")
+            lines += [f"{'✅' if t[1] else '▫️'} {t[2]}" for t in items]
+        lines.append("")
+
     inv, tg = a["refs"][d]
-    ref = []
+    lado = "acima" if d == "alta" else "abaixo"
+    lines.append("<b>Níveis de referência</b>")
     if inv is not None:
-        ref.append(f"invalidação de referência {'abaixo' if d == 'alta' else 'acima'} de {fmtp(inv)}")
-    if tg:
-        ref.append("liquidez " + ("acima" if d == "alta" else "abaixo") + ": " + " · ".join(fmtp(t) for t in tg))
-    if ref:
-        lines += ["", "📌 " + "; ".join(ref)]
+        lines.append(f"Invalidação: {'abaixo' if d == 'alta' else 'acima'} de {fmtp(inv)} ({pct_from(price, inv)})")
+    else:
+        lines.append("Invalidação: sem varredura ou zona para referenciar")
+    lines.append(f"Liquidez {lado}: " + " · ".join(f"{fmtp(t)} ({pct_from(price, t)})" for t in tg)
+                 if tg else f"Liquidez {lado}: nenhuma relevante (a pelo menos 1 ATR do 1h)")
+
     if mode != "alerta":
         o = "baixa" if d == "alta" else "alta"
         lines.append(f"\nLado oposto ({'VENDA' if o == 'baixa' else 'COMPRA'}): {a['scores'][o]}/{MAXSCORE}")
