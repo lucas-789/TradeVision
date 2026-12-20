@@ -38,7 +38,7 @@
   "MNQ1": 28126.0,
   "XAUUSD": 3673.3,
   "XAGUSD": 42.885,
-  "BTCUSD": 47040.56,
+  "BTCUSD": 46316.68,
   "ETHUSD": 1561.68,
   "NVDA": 139.93,
   "USDBRL": 5.6575
@@ -46,7 +46,7 @@
  "last_alert_ts": {
   "MNQ1": 1797631936,
   "XAGUSD": 1797612968,
-  "BTCUSD": 1797660304,
+  "BTCUSD": 1797763225,
   "PETR4": 1797608564,
   "VALE3": 1797621782,
   "ITUB4": 1797624015,
@@ -1012,7 +1012,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797761439,
+ "last_signal_scan": 1797763226,
  "signal_ts": {
   "VALE3|alta": 1797621785,
   "MGLU3|baixa": 1797625844,
