@@ -17,6 +17,7 @@ NY = ZoneInfo("America/New_York")
 UA = {"User-Agent": "Mozilla/5.0"}
 LTF = 900  # segundos de cada vela do LTF (15m)
 MAXSCORE = 15
+N_TPS = 3  # quantidade de alvos no plano (1 a 9); o bot ajusta pelo /tps
 
 # (nome, hora inicial, hora final) em horário de Nova York
 KILLZONES = [
@@ -355,6 +356,8 @@ def analyze(c_all, now=None):
     asia = asia_range(c)
     levels = liquidity(c, sw, days, asia, a15)
     sweeps = find_sweeps(c, levels)
+    for sw_ in sweeps:  # varredura "vale" só enquanto o preço segue do lado certo do nível
+        sw_["valid"] = price > sw_["level"] if sw_["dir"] == "alta" else price < sw_["level"]
     judas = judas_po3(c, asia)
     fib = fib_leg(sw1, price, a1h)
 
@@ -375,7 +378,7 @@ def analyze(c_all, now=None):
     scores = {d: sum(t[0] for t in checks[d] if t[1]) for d in checks}
 
     def gate(d):
-        has_trigger = bool(any(s["dir"] == d for s in sweeps) or recent[d])
+        has_trigger = bool(any(s["dir"] == d and s["valid"] for s in sweeps) or recent[d])
         has_zone = bool(any(z["dir"] == d for k in zones for z in zones[k]) or
                         (fib and fib["dir"] == d and fib["in_ote"]))
         return has_trigger and has_zone
@@ -386,13 +389,14 @@ def analyze(c_all, now=None):
 
     def far(vals, d):
         out = []
+        n = max(1, min(9, N_TPS))
         for v in sorted(vals, reverse=(d == "baixa")):
             if abs(v - price) < a1h:  # colado no preço não serve de alvo
                 continue
             if out and abs(v - out[-1]) < 0.5 * a1h:
                 continue
             out.append(v)
-        return out[:2]
+        return out[:n]
 
     def refs(d):
         if d == "alta":
@@ -407,7 +411,39 @@ def analyze(c_all, now=None):
              [z["hi"] for k in zones for z in zones[k] if z["dir"] == "baixa"]
         return (max(ex) if ex else None), tg
 
-    return {"price": price, "bias": bias, "kz": kz, "asia": asia, "checks": checks, "scores": scores,
+    def make_plan(d):
+        inv, tg = refs(d)
+        zs = [z for k in zones for z in zones[k] if z["dir"] == d]
+        if fib and fib["dir"] == d and fib["in_ote"]:
+            zs.append({"lo": fib["ote_lo"], "hi": fib["ote_hi"]})
+        if d == "alta":
+            zlo = min([z["lo"] for z in zs], default=price - 0.5 * a15)
+            e_hi, e_lo = price, min(price, max(zlo, price - a15))
+            if inv is not None and inv < e_lo:
+                sl, src = inv - 0.25 * a15, "abaixo da varredura/zona + 0,25 ATR"
+            else:
+                sl, src = e_lo - 1.5 * a15, "por ATR (sem varredura/zona de referência)"
+        else:
+            zhi = max([z["hi"] for z in zs], default=price + 0.5 * a15)
+            e_lo, e_hi = price, max(price, min(zhi, price + a15))
+            if inv is not None and inv > e_hi:
+                sl, src = inv + 0.25 * a15, "acima da varredura/zona + 0,25 ATR"
+            else:
+                sl, src = e_hi + 1.5 * a15, "por ATR (sem varredura/zona de referência)"
+        mid = (e_lo + e_hi) / 2
+        risk = abs(mid - sl)
+        tps = [(t, "liquidez") for t in tg]
+        sign, k = (1 if d == "alta" else -1), 1
+        n = max(1, min(9, N_TPS))
+        while len(tps) < n and k <= 12:
+            t = mid + sign * k * risk
+            if not tps or (t - tps[-1][0]) * sign > 0.5 * a1h:
+                tps.append((t, f"{k}R"))
+            k += 1
+        return {"entry_lo": e_lo, "entry_hi": e_hi, "sl": sl, "sl_src": src, "mid": mid, "risk": risk,
+                "tps": tps[:n]}
+
+    return {"plans": {d: make_plan(d) for d in ("alta", "baixa")}, "price": price, "bias": bias, "kz": kz, "asia": asia, "checks": checks, "scores": scores,
             "gates": gates, "best": {"dir": best, "score": scores[best], "gate": gates[best]},
             "refs": {d: refs(d) for d in checks}, "stale": now - last["t"] > 2 * 3600,
             "levels": levels}
@@ -420,9 +456,16 @@ def build_checks(d, x):
     out.append((2, b == d, f"Viés HTF (1h) de {d}" if b == d else f"Viés HTF (1h): {b or 'indefinido'}",
                 "contexto", f"viés 1h {d}"))
 
-    sw = [s for s in x["sweeps"] if s["dir"] == d]
-    out.append((2, bool(sw), f"Varredura de liquidez: {sw[0]['nome']} {fmtp(sw[0]['level'])} (fechou de volta)"
-                if sw else "Sem varredura de liquidez recente (8 velas de 15m)", "gatilho", ""))
+    sw_all = [s for s in x["sweeps"] if s["dir"] == d]
+    sw = [s for s in sw_all if s["valid"]]
+    if sw:
+        txt = f"Varredura de liquidez: {sw[0]['nome']} {fmtp(sw[0]['level'])} (fechou de volta)"
+    elif sw_all:
+        lado = "abaixo" if d == "alta" else "acima"
+        txt = f"Varredura de {sw_all[0]['nome']} perdida: preço voltou {lado} de {fmtp(sw_all[0]['level'])}"
+    else:
+        txt = "Sem varredura de liquidez recente (8 velas de 15m)"
+    out.append((2, bool(sw), txt, "gatilho", ""))
 
     e = x["recent"].get(d)
     if e:
@@ -484,6 +527,10 @@ def build_checks(d, x):
     return out
 
 
+LABELS = ["viés 1h", "varredura de liquidez", "MSS/BOS", "price action", "zona (FVG/OB/Breaker)",
+          "Fibonacci na OTE", "premium/desconto", "Judas/PO3", "killzone", "ADR", "volume"]
+
+
 # ---------------------------------------------------------------- texto
 def pct_from(price, v):
     return f"{(v - price) / price * 100:+.1f}".replace(".", ",") + "%"
@@ -518,15 +565,25 @@ def format_analysis(sym, a, mode="alerta", d=None):
             lines += [f"{'✅' if t[1] else '▫️'} {t[2]}" for t in items]
         lines.append("")
 
-    inv, tg = a["refs"][d]
-    lado = "acima" if d == "alta" else "abaixo"
-    lines.append("<b>Níveis de referência</b>")
-    if inv is not None:
-        lines.append(f"Invalidação: {'abaixo' if d == 'alta' else 'acima'} de {fmtp(inv)} ({pct_from(price, inv)})")
+    if mode == "alerta":
+        faltou = [LABELS[i] for i, t in enumerate(a["checks"][d]) if not t[1]]
+        if faltou:
+            lines.append("Faltou: " + ", ".join(faltou))
+            lines.append("")
+
+    p = a["plans"][d]
+    lines.append(f"<b>Plano de referência</b> ({op.lower()})")
+    if abs(p["entry_hi"] - p["entry_lo"]) > 1e-12:
+        lines.append(f"Entrada: {fmtp(p['entry_lo'])} – {fmtp(p['entry_hi'])}")
     else:
-        lines.append("Invalidação: sem varredura ou zona para referenciar")
-    lines.append(f"Liquidez {lado}: " + " · ".join(f"{fmtp(t)} ({pct_from(price, t)})" for t in tg)
-                 if tg else f"Liquidez {lado}: nenhuma relevante (a pelo menos 1 ATR do 1h)")
+        lines.append(f"Entrada: {fmtp(p['entry_hi'])}")
+    lines.append(f"SL: {fmtp(p['sl'])} ({pct_from(price, p['sl'])}) — {p['sl_src']}")
+    for i, (t, src) in enumerate(p["tps"], 1):
+        r = abs(t - p["mid"]) / p["risk"] if p["risk"] else 0
+        rtxt = ">10R" if r > 10 else f"{r:.1f}R".replace(".", ",")
+        lines.append(f"TP{i}: {fmtp(t)} ({pct_from(price, t)} · {rtxt}) {src}")
+    if p["tps"] and p["risk"] and abs(p["tps"][0][0] - p["mid"]) < p["risk"]:
+        lines.append("⚠️ TP1 abaixo de 1R: o risco é maior que o retorno do 1º alvo.")
 
     if mode != "alerta":
         o = "baixa" if d == "alta" else "alta"
