@@ -1012,7 +1012,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797799020,
+ "last_signal_scan": 1797799723,
  "signal_ts": {
   "VALE3|alta": 1797621785,
   "MGLU3|baixa": 1797625844,
@@ -1027,11 +1027,12 @@
   "DXY|alta": 1797582945,
   "USDBRL|alta": 1797625847,
   "XAGUSD|baixa": 1797614799,
-  "ETHUSD|baixa": 1797784605,
+  "ETHUSD|baixa": 1797799727,
   "MNQ1|alta": 1797601118,
   "MNQ1|baixa": 1797603994,
   "NVDA|alta": 1797606531,
   "ITUB4|alta": 1797608568,
   "ITUB4|baixa": 1797610786
- }
+ },
+ "n_tps": 3
 }
