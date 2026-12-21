@@ -1008,11 +1008,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797831318,
+ "last_cvm_check": 1797834753,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797831319,
+ "last_signal_scan": 1797834754,
  "signal_ts": {
   "VALE3|alta": 1797621785,
   "MGLU3|baixa": 1797625844,
@@ -1027,7 +1027,7 @@
   "DXY|alta": 1797582945,
   "USDBRL|alta": 1797817472,
   "XAGUSD|baixa": 1797614799,
-  "ETHUSD|baixa": 1797799727,
+  "ETHUSD|baixa": 1797834760,
   "MNQ1|alta": 1797601118,
   "MNQ1|baixa": 1797603994,
   "NVDA|alta": 1797606531,
