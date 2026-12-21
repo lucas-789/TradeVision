@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797876932,
+ "last_cvm_check": 1797879872,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797874810,
+ "last_signal_scan": 1797879873,
  "signal_ts": {
   "VALE3|alta": 1797621785,
   "MGLU3|baixa": 1797866898,
@@ -1037,7 +1037,9 @@
   "VALE3|baixa": 1797861292,
   "NASDAQ|alta": 1797866900,
   "NAS100USD|alta": 1797866903,
-  "MGLU3|alta": 1797869777
+  "MGLU3|alta": 1797869777,
+  "SP500|alta": 1797879873,
+  "USDBRL|baixa": 1797879876
  },
  "n_tps": 3,
  "card_on": true
