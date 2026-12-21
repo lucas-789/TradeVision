@@ -27,7 +27,7 @@
  "last_update_id": 147440212,
  "last_prices": {
   "PETR4": 41.18,
-  "VALE3": 54.72,
+  "VALE3": 55.11,
   "ITUB4": 38.78,
   "MGLU3": 8.93,
   "SP500": 7345.3,
@@ -48,7 +48,7 @@
   "XAGUSD": 1797864051,
   "BTCUSD": 1797861290,
   "PETR4": 1797861288,
-  "VALE3": 1797864048,
+  "VALE3": 1797869774,
   "ITUB4": 1797861288,
   "MGLU3": 1797866893,
   "ETHUSD": 1797849185,
@@ -1008,11 +1008,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797866897,
+ "last_cvm_check": 1797869776,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797866897,
+ "last_signal_scan": 1797869776,
  "signal_ts": {
   "VALE3|alta": 1797621785,
   "MGLU3|baixa": 1797866898,
@@ -1029,13 +1029,14 @@
   "XAGUSD|baixa": 1797846127,
   "ETHUSD|baixa": 1797854644,
   "MNQ1|alta": 1797857881,
-  "MNQ1|baixa": 1797603994,
+  "MNQ1|baixa": 1797869779,
   "NVDA|alta": 1797606531,
   "ITUB4|alta": 1797608568,
   "ITUB4|baixa": 1797610786,
   "VALE3|baixa": 1797861292,
   "NASDAQ|alta": 1797866900,
-  "NAS100USD|alta": 1797866903
+  "NAS100USD|alta": 1797866903,
+  "MGLU3|alta": 1797869777
  },
  "n_tps": 3,
  "card_on": true
