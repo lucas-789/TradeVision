@@ -17,6 +17,12 @@ import requests
 
 import signals
 
+try:
+    import card  # cartão em imagem (precisa do matplotlib)
+except Exception as _e:  # sem matplotlib o bot usa só texto
+    print(f"[card] indisponível: {_e}")
+    card = None
+
 TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CHAT_ID = str(os.environ.get("TELEGRAM_CHAT_ID", ""))
 BRAPI_TOKEN = os.environ.get("BRAPI_TOKEN", "")
@@ -46,6 +52,7 @@ def load_state():
     st.setdefault("signal_cooldown_h", cfg.get("signals", {}).get("cooldown_h", 4))
     st.setdefault("last_signal_scan", 0)
     st.setdefault("signal_ts", {})
+    st.setdefault("card_on", cfg.get("signals", {}).get("card", True))
     st.setdefault("n_tps", cfg.get("signals", {}).get("n_tps", 3))
     st.setdefault("last_alert_ts", {})
     st.setdefault("limits", cfg.get("limits", {}))
@@ -72,6 +79,13 @@ def send(text):
     for i in range(0, len(text), 4000):
         tg("sendMessage", chat_id=CHAT_ID, text=text[i:i + 4000],
            parse_mode="HTML", disable_web_page_preview=True)
+
+
+def send_photo(png, caption=""):
+    r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
+                      data={"chat_id": CHAT_ID, "caption": caption, "parse_mode": "HTML"},
+                      files={"photo": ("cartao.png", png, "image/png")}, timeout=60)
+    r.raise_for_status()
 
 
 # ---------- cotações (brapi.dev) ----------
@@ -384,9 +398,23 @@ def check_signals(st):
             if time.time() - st["signal_ts"].get(k, 0) < st["signal_cooldown_h"] * 3600:
                 continue
             st["signal_ts"][k] = int(time.time())
-            send(signals.format_analysis(sym, a, "alerta", b["dir"]))
+            send_signal(st, sym, a, b["dir"])
         except Exception as e:
             print(f"[signals] {sym}: {e}")
+
+
+def send_signal(st, sym, a, d, detalhe=False):
+    """Manda o cartão em imagem; se falhar (ou estiver desligado), manda texto."""
+    op = "COMPRA" if d == "alta" else "VENDA"
+    if st["card_on"] and card:
+        try:
+            send_photo(card.render(sym, a, d), f"{'🔎' if detalhe else '🎯'} <b>{sym}</b> — {op} · {a['scores'][d]}/{signals.MAXSCORE}")
+            if detalhe:
+                send(signals.format_analysis(sym, a, "detalhe", d))
+            return
+        except Exception as e:
+            print(f"[card] {sym}: {e}")
+    send(signals.format_analysis(sym, a, "detalhe" if detalhe else "alerta", d))
 
 
 def signals_overview(st):
@@ -425,7 +453,8 @@ HELP = ("Comandos:\n"
         "/analise SP500 — checklist completo de um ativo\n"
         "/gatilho 8 — score mínimo para o aviso automático\n"
         "/gatilhos on|off — liga/desliga os avisos automáticos\n"
-        "/tps 3 — quantidade de alvos (TP) no plano, de 1 a 9")
+        "/tps 3 — quantidade de alvos (TP) no plano, de 1 a 9\n"
+        "/card on|off — cartão em imagem ou só texto")
 
 
 def handle_commands(st):
@@ -486,7 +515,13 @@ def handle_commands(st):
                 send("Use assim: /analise SP500")
             else:
                 a = analyze_symbol(arg)
-                send(signals.format_analysis(arg, a, "detalhe") if a else f"Sem dados suficientes para {html.escape(arg)}.")
+                if a:
+                    send_signal(st, arg, a, a["best"]["dir"], detalhe=True)
+                else:
+                    send(f"Sem dados suficientes para {html.escape(arg)}.")
+        elif low.startswith("/card") and arg in ("ON", "OFF"):
+            st["card_on"] = arg == "ON"
+            send("✅ Cartão em imagem " + ("ligado." if st["card_on"] else "desligado (só texto)."))
         elif low.startswith("/tps") and arg:
             try:
                 st["n_tps"] = max(1, min(9, int(arg)))

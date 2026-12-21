@@ -1,3 +1,4 @@
 requests>=2.31
 pypdf>=4.0
 tzdata
+matplotlib>=3.8

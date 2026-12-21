@@ -349,7 +349,7 @@ def analyze(c_all, now=None):
     zones = {
         "fvg": [z for z in fvgs if touch(z)],
         "ob": [o for o in obs if o["fail"] is None and touch(o)],
-        "breaker": [{"dir": "baixa" if o["dir"] == "alta" else "alta", "lo": o["lo"], "hi": o["hi"]}
+        "breaker": [{"dir": "baixa" if o["dir"] == "alta" else "alta", "lo": o["lo"], "hi": o["hi"], "idx": o["idx"]}
                     for o in obs if o["fail"] is not None and touch(o)],
     }
 
@@ -443,7 +443,8 @@ def analyze(c_all, now=None):
         return {"entry_lo": e_lo, "entry_hi": e_hi, "sl": sl, "sl_src": src, "mid": mid, "risk": risk,
                 "tps": tps[:n]}
 
-    return {"plans": {d: make_plan(d) for d in ("alta", "baixa")}, "price": price, "bias": bias, "kz": kz, "asia": asia, "checks": checks, "scores": scores,
+    return {"candles": c_all[-96:], "cstart": max(0, len(c_all) - 96), "zones": zones, "sweeps": sweeps,
+            "ote": fib, "rvol": rvol, "plans": {d: make_plan(d) for d in ("alta", "baixa")}, "price": price, "bias": bias, "kz": kz, "asia": asia, "checks": checks, "scores": scores,
             "gates": gates, "best": {"dir": best, "score": scores[best], "gate": gates[best]},
             "refs": {d: refs(d) for d in checks}, "stale": now - last["t"] > 2 * 3600,
             "levels": levels}
@@ -507,7 +508,7 @@ def build_checks(d, x):
 
     j = x["judas"]
     out.append((1, bool(j and j["dir"] == d),
-                f"Judas Swing de {d} (varreu {j['sweep']}); PO3: {j['estado']}" if j and j["dir"] == d
+                f"Judas/PO3 de {d} (varreu {j['sweep']}): {j['estado']}" if j and j["dir"] == d
                 else f"Judas/PO3: {j['estado']}" if j else "Judas/PO3: sem range da Ásia (ativo sem sessão 24h)",
                 "contexto", f"Judas Swing de {d} ({j['estado']})" if j and j["dir"] == d else ""))
 
