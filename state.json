@@ -1009,13 +1009,13 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797952119,
+ "last_cvm_check": 1797954844,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797952119,
+ "last_signal_scan": 1797954844,
  "signal_ts": {
-  "VALE3|alta": 1797621785,
+  "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
   "XAUUSD|alta": 1797952121,
   "ETHUSD|alta": 1797931527,
