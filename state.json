@@ -29,7 +29,7 @@
   "PETR4": 41.05,
   "VALE3": 54.93,
   "ITUB4": 39.04,
-  "MGLU3": 8.9,
+  "MGLU3": 8.95,
   "SP500": 7349.16,
   "NASDAQ": 24865.639,
   "NAS100USD": 27687.625,
@@ -50,7 +50,7 @@
   "PETR4": 1798044096,
   "VALE3": 1798057009,
   "ITUB4": 1798032525,
-  "MGLU3": 1798057011,
+  "MGLU3": 1798059469,
   "ETHUSD": 1798038824,
   "SP500": 1797985881,
   "NASDAQ": 1798038822,
@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798057014,
+ "last_cvm_check": 1798059471,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798057015,
+ "last_signal_scan": 1798059472,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1171,11 +1171,11 @@
    "sweep": 41.91999816894531,
    "filled": true,
    "tp": 1,
-   "closed": null,
+   "closed": "sl",
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798056000
+   "last_ts": 1798056900
   },
   {
    "id": 1798011864,
@@ -1197,10 +1197,10 @@
    ],
    "sweep": null,
    "filled": true,
-   "tp": 0,
+   "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798056000
+   "last_ts": 1798057800
   },
   {
    "id": 1798011864,
@@ -1535,7 +1535,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798056000
+   "last_ts": 1798057800
   },
   {
    "id": 1798035781,
@@ -1665,10 +1665,10 @@
    ],
    "sweep": 41.1150016784668,
    "filled": true,
-   "tp": 2,
-   "closed": null,
+   "tp": 3,
+   "closed": "tp_final",
    "warned": [],
-   "last_ts": 1798056000
+   "last_ts": 1798057800
   },
   {
    "id": 1798049311,
@@ -1693,7 +1693,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798056000
+   "last_ts": 1798057800
   },
   {
    "id": 1798052169,
@@ -1716,11 +1716,11 @@
    "sweep": 3622.60009765625,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798056000
+   "last_ts": 1798056900
   }
  ],
  "muted": {},
@@ -1763,7 +1763,7 @@
   "2026-12-23|NY AM"
  ],
  "news": {
-  "ts": 1798035781,
+  "ts": 1798059472,
   "events": [
    {
     "t": 1798032600,
