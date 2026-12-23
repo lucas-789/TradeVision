@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798014974,
+ "last_cvm_check": 1798017972,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798014974,
+ "last_signal_scan": 1798017973,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
@@ -1021,16 +1021,16 @@
   "ETHUSD|alta": 1797970827,
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
-  "XAUUSD|baixa": 1797925563,
+  "XAUUSD|baixa": 1798017973,
   "BTCUSD|alta": 1797957358,
   "BTCUSD|baixa": 1797952123,
   "DXY|baixa": 1797988369,
-  "DXY|alta": 1797864053,
+  "DXY|alta": 1798017973,
   "USDBRL|alta": 1797990168,
   "XAGUSD|baixa": 1798004672,
   "ETHUSD|baixa": 1797962546,
   "MNQ1|alta": 1798011864,
-  "MNQ1|baixa": 1798001953,
+  "MNQ1|baixa": 1798017973,
   "NVDA|alta": 1797606531,
   "ITUB4|alta": 1797970824,
   "ITUB4|baixa": 1797610786,
@@ -1039,7 +1039,7 @@
   "NAS100USD|alta": 1797866903,
   "MGLU3|alta": 1797869777,
   "SP500|alta": 1797879873,
-  "USDBRL|baixa": 1797977825,
+  "USDBRL|baixa": 1798017973,
   "XAGUSD|alta": 1798011864,
   "SP500|baixa": 1797977816,
   "NASDAQ|baixa": 1797962539,
@@ -1172,7 +1172,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798013700
+   "last_ts": 1798016400
   },
   {
    "id": 1798011864,
@@ -1197,7 +1197,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798013700
+   "last_ts": 1798016400
   },
   {
    "id": 1798011864,
@@ -1220,9 +1220,9 @@
    "sweep": 3607.89990234375,
    "filled": false,
    "tp": 0,
-   "closed": null,
+   "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798013700
+   "last_ts": 1798016400
   },
   {
    "id": 1798011864,
@@ -1247,7 +1247,107 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798013700
+   "last_ts": 1798016400
+  },
+  {
+   "id": 1798017973,
+   "sym": "DXY",
+   "dir": "alta",
+   "ts": 1798017973,
+   "score": 8,
+   "kz": "Londres",
+   "bias": "alta",
+   "lo": 106.16899871826172,
+   "hi": 106.19599914550781,
+   "mid": 106.18249893188477,
+   "sl": 106.09753363473075,
+   "risk": 0.0849652971540138,
+   "tps": [
+    106.30000305175781,
+    106.35099792480469,
+    106.4260025024414
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798017300
+  },
+  {
+   "id": 1798017973,
+   "sym": "MNQ1",
+   "dir": "baixa",
+   "ts": 1798017973,
+   "score": 8,
+   "kz": "Londres",
+   "bias": "baixa",
+   "lo": 27840.5,
+   "hi": 27861.136,
+   "mid": 27850.818,
+   "sl": 27887.125,
+   "risk": 36.3070000000007,
+   "tps": [
+    27585.25,
+    27477.0,
+    27370.75
+   ],
+   "sweep": 27874.75,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798017300
+  },
+  {
+   "id": 1798017973,
+   "sym": "XAUUSD",
+   "dir": "baixa",
+   "ts": 1798017973,
+   "score": 11,
+   "kz": "Londres",
+   "bias": "baixa",
+   "lo": 3622.39990234375,
+   "hi": 3626.800048828125,
+   "mid": 3624.5999755859375,
+   "sl": 3630.298313685826,
+   "risk": 5.698338099888588,
+   "tps": [
+    3609.39990234375,
+    3602.10009765625,
+    3594.800048828125
+   ],
+   "sweep": 3626.800048828125,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798017300
+  },
+  {
+   "id": 1798017973,
+   "sym": "USDBRL",
+   "dir": "baixa",
+   "ts": 1798017973,
+   "score": 9,
+   "kz": "Londres",
+   "bias": "baixa",
+   "lo": 5.654600143432617,
+   "hi": 5.658414397920881,
+   "mid": 5.656507270676749,
+   "sl": 5.667153724602291,
+   "risk": 0.010646453925541977,
+   "tps": [
+    5.642300128936768,
+    5.63129997253418,
+    5.571300029754639
+   ],
+   "sweep": 5.65939998626709,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798017300
   }
  ],
  "muted": {},
