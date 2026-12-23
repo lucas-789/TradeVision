@@ -17,6 +17,7 @@ BG, PANEL, TXT, DIM = "#0b0e14", "#131a26", "#e8ecf3", "#7d8798"
 LIME, GREEN, RED, BLUE, GOLD, VIOLET = "#c6f26b", "#2dd4a0", "#ff5d73", "#5b9dff", "#f5b84b", "#b78bff"
 KIND_COLOR = {"fvg": BLUE, "ob": GOLD, "breaker": VIOLET}
 KIND_NAME = {"fvg": "FVG", "ob": "OB", "breaker": "BRK"}
+SHOW_VOLUME_CHART = False  # True = barras de volume embaixo do gráfico (o volume segue nas confluências)
 
 
 def _spread(ys, gap, lo, hi):
@@ -37,7 +38,7 @@ def render(sym, a, d):
     accent = GREEN if buy else RED
 
     fig = plt.figure(figsize=(10.8, 11.6), dpi=100, facecolor=BG)
-    has_vol = sum(x["v"] for x in cs) > 0  # ouro, câmbio e vários índices vêm sem volume
+    has_vol = SHOW_VOLUME_CHART and sum(x["v"] for x in cs) > 0  # ouro, câmbio e vários índices vêm sem volume
     rows = [0.85, 4.5, 1.15, 3.9] if has_vol else [0.85, 5.6, 3.9]
     gs = fig.add_gridspec(len(rows), 1, height_ratios=rows, hspace=0.08,
                           left=0.045, right=0.955, top=0.975, bottom=0.02)
