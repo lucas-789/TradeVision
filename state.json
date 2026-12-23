@@ -29,17 +29,17 @@
   "PETR4": 40.56,
   "VALE3": 54.9,
   "ITUB4": 39.04,
-  "MGLU3": 8.6,
+  "MGLU3": 8.67,
   "SP500": 7349.16,
-  "NASDAQ": 24670.021,
-  "NAS100USD": 27397.238,
+  "NASDAQ": 24865.639,
+  "NAS100USD": 27687.625,
   "NYSE100": 19421.053,
   "DXY": 106.149,
   "MNQ1": 27848.5,
   "XAUUSD": 3605.8,
   "XAGUSD": 41.45,
   "BTCUSD": 46734.49,
-  "ETHUSD": 1526.31,
+  "ETHUSD": 1494.7,
   "NVDA": 135.68,
   "USDBRL": 5.6575
  },
@@ -50,11 +50,11 @@
   "PETR4": 1798035776,
   "VALE3": 1797970820,
   "ITUB4": 1798032525,
-  "MGLU3": 1798035778,
-  "ETHUSD": 1797987168,
+  "MGLU3": 1798038821,
+  "ETHUSD": 1798038824,
   "SP500": 1797985881,
-  "NASDAQ": 1797952115,
-  "NAS100USD": 1797952116,
+  "NASDAQ": 1798038822,
+  "NAS100USD": 1798038822,
   "NYSE100": 1797952116,
   "NVDA": 1797952118,
   "USDBRL": 1797616610,
@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798035781,
+ "last_cvm_check": 1798038826,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798035781,
+ "last_signal_scan": 1798038827,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1044,7 +1044,7 @@
   "SP500|baixa": 1797977816,
   "NASDAQ|baixa": 1797962539,
   "NAS100USD|baixa": 1797962542,
-  "NVDA|baixa": 1797977823,
+  "NVDA|baixa": 1798038827,
   "PETR4|baixa": 1798032530
  },
  "n_tps": 3,
@@ -1173,7 +1173,7 @@
    "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798034400
+   "last_ts": 1798037100
   },
   {
    "id": 1798011864,
@@ -1198,7 +1198,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798034400
+   "last_ts": 1798037100
   },
   {
    "id": 1798011864,
@@ -1296,9 +1296,9 @@
    "sweep": 27874.75,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [],
-   "last_ts": 1798034400
+   "last_ts": 1798036200
   },
   {
    "id": 1798017973,
@@ -1427,9 +1427,9 @@
    "sweep": null,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [],
-   "last_ts": 1798034877
+   "last_ts": 1798035300
   },
   {
    "id": 1798032530,
@@ -1502,11 +1502,11 @@
     8.019285849162511
    ],
    "sweep": 8.829999923706055,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798035300
+   "last_ts": 1798037923
   },
   {
    "id": 1798035781,
@@ -1527,11 +1527,11 @@
     106.83809130532401
    ],
    "sweep": 106.00299835205078,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798035300
+   "last_ts": 1798037100
   },
   {
    "id": 1798035781,
@@ -1552,11 +1552,36 @@
     3511.300048828125
    ],
    "sweep": 3614.699951171875,
+   "filled": true,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798037100
+  },
+  {
+   "id": 1798038827,
+   "sym": "NVDA",
+   "dir": "baixa",
+   "ts": 1798038827,
+   "score": 9,
+   "kz": "Fecho de Londres",
+   "bias": "baixa",
+   "lo": 136.1999969482422,
+   "hi": 136.36000061035156,
+   "mid": 136.27999877929688,
+   "sl": 136.74639293125696,
+   "risk": 0.46639415196008827,
+   "tps": [
+    133.88999938964844,
+    129.10000610351562,
+    126.54000091552734
+   ],
+   "sweep": 136.4499969482422,
    "filled": false,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798035300
+   "last_ts": 1798038000
   }
  ],
  "muted": {},
