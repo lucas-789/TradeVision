@@ -35,7 +35,7 @@
   "NAS100USD": 27397.238,
   "NYSE100": 19421.053,
   "DXY": 106.149,
-  "MNQ1": 27650.5,
+  "MNQ1": 27848.5,
   "XAUUSD": 3605.8,
   "XAGUSD": 41.45,
   "BTCUSD": 46734.49,
@@ -44,7 +44,7 @@
   "USDBRL": 5.6575
  },
  "last_alert_ts": {
-  "MNQ1": 1797992983,
+  "MNQ1": 1798023604,
   "XAGUSD": 1797928634,
   "BTCUSD": 1797992984,
   "PETR4": 1797949160,
@@ -1009,7 +1009,7 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798020997,
+ "last_cvm_check": 1798023605,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
