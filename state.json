@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798023605,
+ "last_cvm_check": 1798026018,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798020998,
+ "last_signal_scan": 1798026019,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
@@ -1172,7 +1172,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798020000
+   "last_ts": 1798024500
   },
   {
    "id": 1798011864,
@@ -1197,7 +1197,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798020000
+   "last_ts": 1798024500
   },
   {
    "id": 1798011864,
@@ -1247,7 +1247,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798020000
+   "last_ts": 1798024500
   },
   {
    "id": 1798017973,
@@ -1270,9 +1270,9 @@
    "sweep": null,
    "filled": false,
    "tp": 0,
-   "closed": null,
+   "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798020000
+   "last_ts": 1798024500
   },
   {
    "id": 1798017973,
@@ -1293,11 +1293,11 @@
     27370.75
    ],
    "sweep": 27874.75,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798020000
+   "last_ts": 1798024500
   },
   {
    "id": 1798017973,
@@ -1318,11 +1318,11 @@
     3594.800048828125
    ],
    "sweep": 3626.800048828125,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798020000
+   "last_ts": 1798024500
   },
   {
    "id": 1798017973,
@@ -1346,8 +1346,10 @@
    "filled": true,
    "tp": 1,
    "closed": null,
-   "warned": [],
-   "last_ts": 1798020000
+   "warned": [
+    "sweep"
+   ],
+   "last_ts": 1798024500
   },
   {
    "id": 1798020998,
@@ -1368,11 +1370,11 @@
     106.04900360107422
    ],
    "sweep": 106.35099792480469,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798020900
+   "last_ts": 1798024500
   }
  ],
  "muted": {},
@@ -1411,7 +1413,8 @@
   "USDBRL": 0
  },
  "presession": [
-  "2026-12-23|Londres"
+  "2026-12-23|Londres",
+  "2026-12-23|NY AM"
  ],
  "news": {
   "ts": 1798011864,
