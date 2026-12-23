@@ -27,15 +27,15 @@
  "last_update_id": 147440215,
  "last_prices": {
   "PETR4": 41.05,
-  "VALE3": 55.26,
+  "VALE3": 54.93,
   "ITUB4": 39.04,
-  "MGLU3": 8.79,
+  "MGLU3": 8.9,
   "SP500": 7349.16,
   "NASDAQ": 24865.639,
   "NAS100USD": 27687.625,
   "NYSE100": 19527.055,
   "DXY": 106.149,
-  "MNQ1": 27848.5,
+  "MNQ1": 28065.25,
   "XAUUSD": 3624.4,
   "XAGUSD": 41.92,
   "BTCUSD": 46734.49,
@@ -44,13 +44,13 @@
   "USDBRL": 5.6575
  },
  "last_alert_ts": {
-  "MNQ1": 1798023604,
+  "MNQ1": 1798057012,
   "XAGUSD": 1798049308,
   "BTCUSD": 1797992984,
   "PETR4": 1798044096,
-  "VALE3": 1798049303,
+  "VALE3": 1798057009,
   "ITUB4": 1798032525,
-  "MGLU3": 1798052167,
+  "MGLU3": 1798057011,
   "ETHUSD": 1798038824,
   "SP500": 1797985881,
   "NASDAQ": 1798038822,
@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798054719,
+ "last_cvm_check": 1798057014,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798054720,
+ "last_signal_scan": 1798057015,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1175,7 +1175,7 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798053300
+   "last_ts": 1798056000
   },
   {
    "id": 1798011864,
@@ -1200,7 +1200,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798053300
+   "last_ts": 1798056000
   },
   {
    "id": 1798011864,
@@ -1535,7 +1535,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798053300
+   "last_ts": 1798056000
   },
   {
    "id": 1798035781,
@@ -1639,11 +1639,11 @@
    "sweep": 24793.3046875,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798053300
+   "last_ts": 1798056000
   },
   {
    "id": 1798041510,
@@ -1668,7 +1668,7 @@
    "tp": 2,
    "closed": null,
    "warned": [],
-   "last_ts": 1798053300
+   "last_ts": 1798056000
   },
   {
    "id": 1798049311,
@@ -1693,7 +1693,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798053300
+   "last_ts": 1798056000
   },
   {
    "id": 1798052169,
@@ -1714,11 +1714,13 @@
     3578.800048828125
    ],
    "sweep": 3622.60009765625,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
-   "warned": [],
-   "last_ts": 1798053300
+   "warned": [
+    "sweep"
+   ],
+   "last_ts": 1798056000
   }
  ],
  "muted": {},
