@@ -24,7 +24,7 @@
   "ITUB4": "ITAU UNIBANCO HOLDING",
   "MGLU3": "MAGAZINE LUIZA"
  },
- "last_update_id": 147440214,
+ "last_update_id": 147440215,
  "last_prices": {
   "PETR4": 40.6,
   "VALE3": 54.9,
@@ -1013,7 +1013,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797988369,
+ "last_signal_scan": 1797990168,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
@@ -1026,7 +1026,7 @@
   "BTCUSD|baixa": 1797952123,
   "DXY|baixa": 1797988369,
   "DXY|alta": 1797864053,
-  "USDBRL|alta": 1797945983,
+  "USDBRL|alta": 1797990168,
   "XAGUSD|baixa": 1797872459,
   "ETHUSD|baixa": 1797962546,
   "MNQ1|alta": 1797897493,
@@ -1068,11 +1068,11 @@
     105.88800048828125
    ],
    "sweep": null,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1797987600
+   "last_ts": 1797988500
   },
   {
    "id": 1797988369,
@@ -1093,11 +1093,36 @@
     3651.39990234375
    ],
    "sweep": null,
+   "filled": true,
+   "tp": 0,
+   "closed": "sl",
+   "warned": [],
+   "last_ts": 1797988500
+  },
+  {
+   "id": 1797990168,
+   "sym": "USDBRL",
+   "dir": "alta",
+   "ts": 1797990168,
+   "score": 8,
+   "kz": "Ásia",
+   "bias": "baixa",
+   "lo": 5.650914396558489,
+   "hi": 5.65939998626709,
+   "mid": 5.65515719141279,
+   "sl": 5.640178731509617,
+   "risk": 0.014978459903172592,
+   "tps": [
+    5.679699897766113,
+    5.6915998458862305,
+    5.711999893188477
+   ],
+   "sweep": 5.650400161743164,
    "filled": false,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1797987600
+   "last_ts": 1797989400
   }
  ],
  "muted": {},
