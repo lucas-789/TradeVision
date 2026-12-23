@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797999100,
+ "last_cvm_check": 1798001953,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797999101,
+ "last_signal_scan": 1798001953,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
@@ -1030,7 +1030,7 @@
   "XAGUSD|baixa": 1797872459,
   "ETHUSD|baixa": 1797962546,
   "MNQ1|alta": 1797897493,
-  "MNQ1|baixa": 1797965345,
+  "MNQ1|baixa": 1798001953,
   "NVDA|alta": 1797606531,
   "ITUB4|alta": 1797970824,
   "ITUB4|baixa": 1797610786,
@@ -1122,7 +1122,32 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1797997116
+   "last_ts": 1798000099
+  },
+  {
+   "id": 1798001953,
+   "sym": "MNQ1",
+   "dir": "baixa",
+   "ts": 1798001953,
+   "score": 8,
+   "kz": "Ásia",
+   "bias": "baixa",
+   "lo": 27731.75,
+   "hi": 27754.75,
+   "mid": 27743.25,
+   "sl": 27846.625,
+   "risk": 103.375,
+   "tps": [
+    27585.25,
+    27477.0,
+    27370.75
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798001100
   }
  ],
  "muted": {},
