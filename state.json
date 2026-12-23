@@ -26,10 +26,10 @@
  },
  "last_update_id": 147440215,
  "last_prices": {
-  "PETR4": 40.56,
+  "PETR4": 41.05,
   "VALE3": 54.9,
   "ITUB4": 39.04,
-  "MGLU3": 8.67,
+  "MGLU3": 8.74,
   "SP500": 7349.16,
   "NASDAQ": 24865.639,
   "NAS100USD": 27687.625,
@@ -47,10 +47,10 @@
   "MNQ1": 1798023604,
   "XAGUSD": 1797928634,
   "BTCUSD": 1797992984,
-  "PETR4": 1798035776,
+  "PETR4": 1798044096,
   "VALE3": 1797970820,
   "ITUB4": 1798032525,
-  "MGLU3": 1798038821,
+  "MGLU3": 1798044097,
   "ETHUSD": 1798038824,
   "SP500": 1797985881,
   "NASDAQ": 1798038822,
@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798041509,
+ "last_cvm_check": 1798044099,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798041510,
+ "last_signal_scan": 1798044100,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1173,7 +1173,7 @@
    "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798039800
+   "last_ts": 1798042500
   },
   {
    "id": 1798011864,
@@ -1198,7 +1198,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798039800
+   "last_ts": 1798042500
   },
   {
    "id": 1798011864,
@@ -1506,7 +1506,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798040606
+   "last_ts": 1798043157
   },
   {
    "id": 1798035781,
@@ -1531,7 +1531,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798039800
+   "last_ts": 1798042500
   },
   {
    "id": 1798035781,
@@ -1556,7 +1556,7 @@
    "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798039800
+   "last_ts": 1798042500
   },
   {
    "id": 1798038827,
@@ -1581,7 +1581,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798039800
+   "last_ts": 1798042500
   },
   {
    "id": 1798041510,
@@ -1602,11 +1602,13 @@
     53.431437628609785
    ],
    "sweep": 54.79999923706055,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
-   "warned": [],
-   "last_ts": 1798040700
+   "warned": [
+    "sweep"
+   ],
+   "last_ts": 1798043195
   },
   {
    "id": 1798041510,
@@ -1627,11 +1629,13 @@
     24312.744140625
    ],
    "sweep": 24793.3046875,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
-   "warned": [],
-   "last_ts": 1798040700
+   "warned": [
+    "sweep"
+   ],
+   "last_ts": 1798042500
   },
   {
    "id": 1798041510,
@@ -1652,11 +1656,11 @@
     42.150001525878906
    ],
    "sweep": 41.1150016784668,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798040700
+   "last_ts": 1798042500
   }
  ],
  "muted": {},
