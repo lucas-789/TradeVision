@@ -37,7 +37,7 @@
   "DXY": 106.149,
   "MNQ1": 28065.25,
   "XAUUSD": 3624.4,
-  "XAGUSD": 41.92,
+  "XAGUSD": 42.34,
   "BTCUSD": 46734.49,
   "ETHUSD": 1530.99,
   "NVDA": 139.605,
@@ -45,7 +45,7 @@
  },
  "last_alert_ts": {
   "MNQ1": 1798057012,
-  "XAGUSD": 1798049308,
+  "XAGUSD": 1798068201,
   "BTCUSD": 1797992984,
   "PETR4": 1798044096,
   "VALE3": 1798057009,
@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798066012,
+ "last_cvm_check": 1798068202,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798066013,
+ "last_signal_scan": 1798068203,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1028,7 +1028,7 @@
   "DXY|alta": 1798035781,
   "USDBRL|alta": 1798049311,
   "XAGUSD|baixa": 1798004672,
-  "ETHUSD|baixa": 1797962546,
+  "ETHUSD|baixa": 1798068203,
   "MNQ1|alta": 1798011864,
   "MNQ1|baixa": 1798017973,
   "NVDA|alta": 1797606531,
@@ -1197,10 +1197,10 @@
    ],
    "sweep": null,
    "filled": true,
-   "tp": 1,
+   "tp": 2,
    "closed": null,
    "warned": [],
-   "last_ts": 1798063199
+   "last_ts": 1798066800
   },
   {
    "id": 1798011864,
@@ -1535,7 +1535,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798065000
+   "last_ts": 1798067092
   },
   {
    "id": 1798035781,
@@ -1693,7 +1693,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798065002
+   "last_ts": 1798066801
   },
   {
    "id": 1798052169,
@@ -1745,7 +1745,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798065000
+   "last_ts": 1798066800
   },
   {
    "id": 1798066013,
@@ -1766,11 +1766,11 @@
     3704.0
    ],
    "sweep": null,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798065900
+   "last_ts": 1798066800
   },
   {
    "id": 1798066013,
@@ -1791,11 +1791,36 @@
     43.43000030517578
    ],
    "sweep": null,
+   "filled": true,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798066800
+  },
+  {
+   "id": 1798068203,
+   "sym": "ETHUSD",
+   "dir": "baixa",
+   "ts": 1798068203,
+   "score": 9,
+   "kz": null,
+   "bias": "baixa",
+   "lo": 1522.97998046875,
+   "hi": 1523.5799560546875,
+   "mid": 1523.2799682617188,
+   "sl": 1535.5900573730469,
+   "risk": 12.310089111328125,
+   "tps": [
+    1501.9599609375,
+    1492.949951171875,
+    1481.760009765625
+   ],
+   "sweep": 1524.219970703125,
    "filled": false,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798065900
+   "last_ts": 1798067700
   }
  ],
  "muted": {},
