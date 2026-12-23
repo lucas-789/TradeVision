@@ -24,7 +24,7 @@
   "ITUB4": "ITAU UNIBANCO HOLDING",
   "MGLU3": "MAGAZINE LUIZA"
  },
- "last_update_id": 147440213,
+ "last_update_id": 147440214,
  "last_prices": {
   "PETR4": 40.6,
   "VALE3": 54.9,
@@ -1009,22 +1009,22 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1797985885,
+ "last_cvm_check": 1797988369,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1797987169,
+ "last_signal_scan": 1797988369,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
-  "XAUUSD|alta": 1797968162,
+  "XAUUSD|alta": 1797988369,
   "ETHUSD|alta": 1797970827,
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1797925563,
   "BTCUSD|alta": 1797957358,
   "BTCUSD|baixa": 1797952123,
-  "DXY|baixa": 1797973332,
+  "DXY|baixa": 1797988369,
   "DXY|alta": 1797864053,
   "USDBRL|alta": 1797945983,
   "XAGUSD|baixa": 1797872459,
@@ -1047,5 +1047,119 @@
   "NVDA|baixa": 1797977823
  },
  "n_tps": 3,
- "card_on": true
+ "card_on": true,
+ "journal": [
+  {
+   "id": 1797988369,
+   "sym": "DXY",
+   "dir": "baixa",
+   "ts": 1797988369,
+   "score": 9,
+   "kz": "Ásia",
+   "bias": "baixa",
+   "lo": 106.14700317382812,
+   "hi": 106.16264724731445,
+   "mid": 106.15482521057129,
+   "sl": 106.18611335754395,
+   "risk": 0.03128814697265625,
+   "tps": [
+    106.04900360107422,
+    106.00800323486328,
+    105.88800048828125
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1797987600
+  },
+  {
+   "id": 1797988369,
+   "sym": "XAUUSD",
+   "dir": "alta",
+   "ts": 1797988369,
+   "score": 8,
+   "kz": "Ásia",
+   "bias": "baixa",
+   "lo": 3617.699951171875,
+   "hi": 3619.10009765625,
+   "mid": 3618.4000244140625,
+   "sl": 3611.2606288364955,
+   "risk": 7.139395577567029,
+   "tps": [
+    3636.39990234375,
+    3644.199951171875,
+    3651.39990234375
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1797987600
+  }
+ ],
+ "muted": {},
+ "filters": {
+  "vies": false,
+  "killzone": false,
+  "noticias": false
+ },
+ "min_scores": {},
+ "health": {
+  "cotacoes": {
+   "alerted": 0,
+   "bad": false
+  },
+  "candles": {
+   "alerted": 0,
+   "bad": false
+  }
+ },
+ "fail_count": {
+  "PETR4": 0,
+  "VALE3": 0,
+  "ITUB4": 0,
+  "MGLU3": 0,
+  "SP500": 0,
+  "NASDAQ": 0,
+  "NAS100USD": 0,
+  "NYSE100": 0,
+  "DXY": 0,
+  "MNQ1": 0,
+  "XAUUSD": 0,
+  "XAGUSD": 0,
+  "BTCUSD": 0,
+  "ETHUSD": 0,
+  "NVDA": 0,
+  "USDBRL": 0
+ },
+ "presession": [],
+ "news": {
+  "ts": 1797988369,
+  "events": [
+   {
+    "t": 1798032600,
+    "title": "GDP m/m",
+    "cur": "CAD"
+   },
+   {
+    "t": 1798032600,
+    "title": "Core PCE Price Index m/m",
+    "cur": "USD"
+   },
+   {
+    "t": 1798032600,
+    "title": "Final GDP q/q",
+    "cur": "USD"
+   },
+   {
+    "t": 1798074300,
+    "title": "BOJ Gov Ueda Speaks",
+    "cur": "JPY"
+   }
+  ],
+  "manual": []
+ }
 }
