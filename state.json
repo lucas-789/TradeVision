@@ -1009,15 +1009,15 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798007599,
+ "last_cvm_check": 1798011864,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798007599,
+ "last_signal_scan": 1798011864,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
-  "XAUUSD|alta": 1797988369,
+  "XAUUSD|alta": 1798011864,
   "ETHUSD|alta": 1797970827,
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
@@ -1029,7 +1029,7 @@
   "USDBRL|alta": 1797990168,
   "XAGUSD|baixa": 1798004672,
   "ETHUSD|baixa": 1797962546,
-  "MNQ1|alta": 1797897493,
+  "MNQ1|alta": 1798011864,
   "MNQ1|baixa": 1798001953,
   "NVDA|alta": 1797606531,
   "ITUB4|alta": 1797970824,
@@ -1040,7 +1040,7 @@
   "MGLU3|alta": 1797869777,
   "SP500|alta": 1797879873,
   "USDBRL|baixa": 1797977825,
-  "XAGUSD|alta": 1797977820,
+  "XAGUSD|alta": 1798011864,
   "SP500|baixa": 1797977816,
   "NASDAQ|baixa": 1797962539,
   "NAS100USD|baixa": 1797962542,
@@ -1143,11 +1143,11 @@
     27370.75
    ],
    "sweep": null,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798006500
+   "last_ts": 1798010100
   },
   {
    "id": 1798004672,
@@ -1172,7 +1172,82 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798006500
+   "last_ts": 1798010100
+  },
+  {
+   "id": 1798011864,
+   "sym": "MNQ1",
+   "dir": "alta",
+   "ts": 1798011864,
+   "score": 8,
+   "kz": "Londres",
+   "bias": "baixa",
+   "lo": 27778.160714285714,
+   "hi": 27837.0,
+   "mid": 27807.580357142855,
+   "sl": 27684.290178571428,
+   "risk": 123.29017857142753,
+   "tps": [
+    28083.5,
+    28204.75,
+    28283.0
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798011000
+  },
+  {
+   "id": 1798011864,
+   "sym": "XAUUSD",
+   "dir": "alta",
+   "ts": 1798011864,
+   "score": 10,
+   "kz": "Londres",
+   "bias": "baixa",
+   "lo": 3608.699951171875,
+   "hi": 3615.89990234375,
+   "mid": 3612.2999267578125,
+   "sl": 3596.2982570103236,
+   "risk": 16.001669747488904,
+   "tps": [
+    3626.800048828125,
+    3638.39990234375,
+    3644.199951171875
+   ],
+   "sweep": 3607.89990234375,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798011000
+  },
+  {
+   "id": 1798011864,
+   "sym": "XAGUSD",
+   "dir": "alta",
+   "ts": 1798011864,
+   "score": 8,
+   "kz": "Londres",
+   "bias": "baixa",
+   "lo": 41.42499923706055,
+   "hi": 41.45500183105469,
+   "mid": 41.44000053405762,
+   "sl": 41.02205426352365,
+   "risk": 0.4179462705339674,
+   "tps": [
+    41.90999984741211,
+    42.150001525878906,
+    42.400001525878906
+   ],
+   "sweep": 41.17499923706055,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798011000
   }
  ],
  "muted": {},
@@ -1214,7 +1289,7 @@
   "2026-12-23|Londres"
  ],
  "news": {
-  "ts": 1797988369,
+  "ts": 1798011864,
   "events": [
    {
     "t": 1798032600,
