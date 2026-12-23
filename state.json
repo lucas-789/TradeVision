@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798068202,
+ "last_cvm_check": 1798070165,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798068203,
+ "last_signal_scan": 1798070166,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1200,7 +1200,7 @@
    "tp": 2,
    "closed": null,
    "warned": [],
-   "last_ts": 1798066800
+   "last_ts": 1798068600
   },
   {
    "id": 1798011864,
@@ -1745,7 +1745,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798066800
+   "last_ts": 1798068600
   },
   {
    "id": 1798066013,
@@ -1770,7 +1770,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798066800
+   "last_ts": 1798068600
   },
   {
    "id": 1798066013,
@@ -1795,7 +1795,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798066800
+   "last_ts": 1798068600
   },
   {
    "id": 1798068203,
@@ -1816,11 +1816,11 @@
     1481.760009765625
    ],
    "sweep": 1524.219970703125,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798067700
+   "last_ts": 1798068600
   }
  ],
  "muted": {},
