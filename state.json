@@ -1009,15 +1009,15 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798063855,
+ "last_cvm_check": 1798066012,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798063855,
+ "last_signal_scan": 1798066013,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
-  "XAUUSD|alta": 1798011864,
+  "XAUUSD|alta": 1798066013,
   "ETHUSD|alta": 1798032530,
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
@@ -1040,7 +1040,7 @@
   "MGLU3|alta": 1797869777,
   "SP500|alta": 1797879873,
   "USDBRL|baixa": 1798032530,
-  "XAGUSD|alta": 1798041510,
+  "XAGUSD|alta": 1798066013,
   "SP500|baixa": 1797977816,
   "NASDAQ|baixa": 1798041510,
   "NAS100USD|baixa": 1797962542,
@@ -1200,7 +1200,7 @@
    "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798062300
+   "last_ts": 1798063199
   },
   {
    "id": 1798011864,
@@ -1535,7 +1535,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798062300
+   "last_ts": 1798065000
   },
   {
    "id": 1798035781,
@@ -1693,7 +1693,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798062300
+   "last_ts": 1798065002
   },
   {
    "id": 1798052169,
@@ -1745,7 +1745,57 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798062300
+   "last_ts": 1798065000
+  },
+  {
+   "id": 1798066013,
+   "sym": "XAUUSD",
+   "dir": "alta",
+   "ts": 1798066013,
+   "score": 8,
+   "kz": null,
+   "bias": "alta",
+   "lo": 3640.199951171875,
+   "hi": 3641.39990234375,
+   "mid": 3640.7999267578125,
+   "sl": 3634.157052176339,
+   "risk": 6.642874581473279,
+   "tps": [
+    3680.89990234375,
+    3692.699951171875,
+    3704.0
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798065900
+  },
+  {
+   "id": 1798066013,
+   "sym": "XAGUSD",
+   "dir": "alta",
+   "ts": 1798066013,
+   "score": 9,
+   "kz": null,
+   "bias": "alta",
+   "lo": 42.220001220703125,
+   "hi": 42.290000915527344,
+   "mid": 42.255001068115234,
+   "sl": 42.086072649274556,
+   "risk": 0.16892841884067877,
+   "tps": [
+    42.9900016784668,
+    43.17499923706055,
+    43.43000030517578
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798065900
   }
  ],
  "muted": {},
