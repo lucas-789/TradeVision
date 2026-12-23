@@ -43,5 +43,6 @@
   "signals": {
     "min_score": 8,
     "cooldown_h": 4
-  }
+  },
+  "noticias_manuais": []
 }

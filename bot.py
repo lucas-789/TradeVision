@@ -15,6 +15,10 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+import backtest
+import datasrc
+import journal
+import news
 import signals
 
 try:
@@ -61,6 +65,15 @@ def load_state():
     st.setdefault("seeded_divs", [])
     st.setdefault("seen_docs", [])
     st.setdefault("last_cvm_check", 0)
+    st.setdefault("journal", [])
+    st.setdefault("muted", {})
+    st.setdefault("filters", {"vies": False, "killzone": False, "noticias": False})
+    st.setdefault("min_scores", {})
+    st.setdefault("health", {})
+    st.setdefault("fail_count", {})
+    st.setdefault("presession", [])
+    st.setdefault("news", {"ts": 0, "events": []})
+    st["news"]["manual"] = news.manual_events(cfg.get("noticias_manuais"))
     return st
 
 
@@ -75,17 +88,53 @@ def tg(method, **params):
     return r.json()
 
 
-def send(text):
-    for i in range(0, len(text), 4000):
-        tg("sendMessage", chat_id=CHAT_ID, text=text[i:i + 4000],
-           parse_mode="HTML", disable_web_page_preview=True)
+def send(text, markup=None):
+    chunks = [text[i:i + 4000] for i in range(0, len(text), 4000)] or [""]
+    for k, ch in enumerate(chunks):
+        extra = {"reply_markup": markup} if markup and k == len(chunks) - 1 else {}
+        tg("sendMessage", chat_id=CHAT_ID, text=ch, parse_mode="HTML", disable_web_page_preview=True, **extra)
 
 
-def send_photo(png, caption=""):
-    r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-                      data={"chat_id": CHAT_ID, "caption": caption, "parse_mode": "HTML"},
+def send_photo(png, caption="", markup=None):
+    data = {"chat_id": CHAT_ID, "caption": caption[:1000], "parse_mode": "HTML"}
+    if markup:
+        data["reply_markup"] = json.dumps(markup)
+    r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto", data=data,
                       files={"photo": ("cartao.png", png, "image/png")}, timeout=60)
     r.raise_for_status()
+
+
+def buttons(sym):
+    return {"inline_keyboard": [
+        [{"text": "🔎 Analisar", "callback_data": f"an|{sym}"},
+         {"text": "🔇 Silenciar 4h", "callback_data": f"mute|{sym}|4"}],
+        [{"text": "Score mín. +1", "callback_data": f"score|{sym}|1"},
+         {"text": "Score mín. −1", "callback_data": f"score|{sym}|-1"}]]}
+
+
+# ---------- saúde: avisa quando os dados falham ----------
+def report_health(st, key, failed, total, label):
+    h = st["health"].setdefault(key, {"alerted": 0, "bad": False})
+    bad = total > 0 and len(failed) >= max(1, (total + 1) // 2)
+    now = time.time()
+    if bad and (not h["bad"] or now - h["alerted"] > 3 * 3600):
+        h["alerted"] = int(now)
+        send(f"⚠️ <b>Falha de dados ({label})</b>\n{len(failed)} de {total} ativos sem dados: "
+             + ", ".join(failed[:12]) + ("…" if len(failed) > 12 else "")
+             + "\nOs avisos desses ativos ficam parados até a fonte voltar.")
+    elif not bad and h["bad"]:
+        send(f"✅ Dados de {label} normalizados.")
+    h["bad"] = bad
+
+
+def note_error(st, name, e):
+    h = st["health"].setdefault("step:" + name, {"alerted": 0})
+    if time.time() - h["alerted"] > 3 * 3600:
+        h["alerted"] = int(time.time())
+        try:
+            send(f"⚠️ <b>Erro no passo {name}</b>: {html.escape(str(e)[:200])}")
+        except Exception as e2:
+            print(f"[saude] não consegui avisar: {e2}")
 
 
 # ---------- cotações (brapi.dev) ----------
@@ -209,9 +258,11 @@ def check_prices(st):
     A variação é sempre contada desde o último aviso, então nada se perde.
     """
     last = st["last_prices"]
+    failed = []
     for sym in st["watchlist"]:
         q = get_quote(sym)
         if not q or q.get("regularMarketPrice") is None:
+            failed.append(sym)
             continue
         price = q["regularMarketPrice"]
         cur = q.get("currency", "BRL")
@@ -237,6 +288,7 @@ def check_prices(st):
         if dia is not None:
             msg += f"\n📊 No dia: {pct(dia)}"
         send(msg)
+    report_health(st, "cotacoes", failed, len(st["watchlist"]), "cotações")
 
 
 # ---------- dividendos ----------
@@ -342,29 +394,14 @@ def check_cvm(st):
 
 
 # ---------- gatilhos ICT / Smart Money ----------
-def candles_for(sym):
-    key = sym.upper()
-    if key in YAHOO:
-        cands = YAHOO[key][0]
-    elif key.startswith("YF:"):
-        cands = [sym[3:]]
-    elif re.fullmatch(r"[A-Z]{4}\d{1,2}", key):
-        cands = [key + ".SA"]
-    else:
-        cands = [key]
-    for y in cands:
-        try:
-            c = signals.fetch_candles(y)
-            if len(c) >= 120:
-                return c
-        except Exception as e:
-            print(f"[candles] {sym} ({y}): {e}")
-    return None
-
-
 def analyze_symbol(sym):
-    c = candles_for(sym)
-    return signals.analyze(c) if c else None
+    c, fonte = datasrc.candles_for(sym)
+    if not c:
+        return None
+    a = signals.analyze(c)
+    if a:
+        a["fonte"], a["gerado"] = fonte, time.time()
+    return a
 
 
 INTENSIVE_KZ = {"Londres", "NY AM", "NY PM"}
@@ -381,40 +418,123 @@ def should_scan(st, now):
 
 
 def check_signals(st):
-    """Avisa quando há confluência suficiente (ver should_scan para a cadência)."""
+    """Acompanha os avisos abertos (diário) e avisa novos gatilhos (ver should_scan para a cadência)."""
     now = time.time()
     if not st["signals_on"] or not should_scan(st, now):
         return
     st["last_signal_scan"] = int(now)
-    for sym in st["watchlist"]:
+    news.refresh(st, now)
+    open_syms = sorted({e["sym"] for e in st["journal"] if not e["closed"]})
+    syms = list(dict.fromkeys(st["watchlist"] + open_syms))
+    failed = []
+    for sym in syms:
         try:
-            a = analyze_symbol(sym)
+            c, fonte = datasrc.candles_for(sym)
+            if not c:
+                failed.append(sym)
+                st["fail_count"][sym] = st["fail_count"].get(sym, 0) + 1
+                if st["fail_count"][sym] == 8:
+                    send(f"⚠️ <b>{sym}</b> está sem dados há 8 varreduras seguidas. O símbolo pode estar errado "
+                         f"ou a fonte não cobre esse ativo. Se quiser tirar da lista: /remover {sym}")
+                continue
+            st["fail_count"][sym] = 0
+            for e in [e for e in st["journal"] if e["sym"] == sym and not e["closed"]]:
+                for ev in journal.evaluate(e, c, now=now):
+                    send(journal.event_text(e, ev))
+            if sym not in st["watchlist"] or st["muted"].get(sym, 0) > now:
+                continue
+            a = signals.analyze(c)
             if not a or a["stale"]:
                 continue
+            a["fonte"], a["gerado"] = fonte, now
             b = a["best"]
-            if not b["gate"] or b["score"] < st["min_score"]:
+            d = b["dir"]
+            if not b["gate"] or b["score"] < st["min_scores"].get(sym, st["min_score"]):
                 continue
-            k = f"{sym}|{b['dir']}"
-            if time.time() - st["signal_ts"].get(k, 0) < st["signal_cooldown_h"] * 3600:
+            f = st["filters"]
+            if (f["vies"] and a["bias"] != d) or (f["killzone"] and not a["kz"]) or (f["noticias"] and news.near(st, now)):
                 continue
-            st["signal_ts"][k] = int(time.time())
-            send_signal(st, sym, a, b["dir"])
+            if any(e["sym"] == sym and e["dir"] == d and not e["closed"] for e in st["journal"]):
+                continue  # já existe um aviso aberto desse ativo e lado
+            k = f"{sym}|{d}"
+            if now - st["signal_ts"].get(k, 0) < st["signal_cooldown_h"] * 3600:
+                continue
+            st["signal_ts"][k] = int(now)
+            send_signal(st, sym, a, d, aviso=news.warning(st, now))
+            st["journal"].append(journal.new_entry(sym, a, d, ts=now))
         except Exception as e:
             print(f"[signals] {sym}: {e}")
+    st["journal"] = st["journal"][-journal.MAX_ENTRIES:]
+    report_health(st, "candles", failed, len(syms), "candles de 15 min")
 
 
-def send_signal(st, sym, a, d, detalhe=False):
+def send_signal(st, sym, a, d, detalhe=False, aviso="", buttons_on=True):
     """Manda o cartão em imagem; se falhar (ou estiver desligado), manda texto."""
     op = "COMPRA" if d == "alta" else "VENDA"
+    mk = buttons(sym) if buttons_on else None
     if st["card_on"] and card:
         try:
-            send_photo(card.render(sym, a, d), f"{'🔎' if detalhe else '🎯'} <b>{sym}</b> — {op} · {a['scores'][d]}/{signals.MAXSCORE}")
+            cap = f"{'🔎' if detalhe else '🎯'} <b>{sym}</b> — {op} · {a['scores'][d]}/{signals.MAXSCORE}" + (f"\n{aviso}" if aviso else "")
+            send_photo(card.render(sym, a, d, aviso), cap, mk)
             if detalhe:
                 send(signals.format_analysis(sym, a, "detalhe", d))
             return
         except Exception as e:
             print(f"[card] {sym}: {e}")
-    send(signals.format_analysis(sym, a, "detalhe" if detalhe else "alerta", d))
+    send(signals.format_analysis(sym, a, "detalhe" if detalhe else "alerta", d) + (f"\n\n{aviso}" if aviso else ""), mk)
+
+
+PRESESSIONS = [("Londres", 1.5), ("NY AM", 6.5)]  # envio 30 min antes (hora de Nova York)
+
+
+def presession_text(st, nome, now):
+    rows, forming = [], []
+    for sym in st["watchlist"]:
+        try:
+            a = analyze_symbol(sym)
+        except Exception as e:
+            print(f"[resumo] {sym}: {e}")
+            a = None
+        if not a:
+            rows.append(f"⚪ <b>{sym}</b> sem dados")
+            continue
+        lv = {n: p for n, p, k in a["levels"] if n in ("PDH", "PDL", "Máx. Ásia", "Mín. Ásia")}
+        info = [f"viés 1h {a['bias'] or 'indefinido'}"]
+        if a.get("adr"):
+            info.append(f"ADR {a['adr'] / a['price'] * 100:.1f}%".replace(".", ","))
+        rows.append(f"<b>{sym}</b> · " + " · ".join(info))
+        niv = [f"{n} {signals.fmtp(lv[n])}" for n in ("PDH", "PDL") if n in lv]
+        if "Máx. Ásia" in lv and "Mín. Ásia" in lv:
+            niv.append(f"Ásia {signals.fmtp(lv['Mín. Ásia'])}–{signals.fmtp(lv['Máx. Ásia'])}")
+        if niv:
+            rows.append("   " + " · ".join(niv))
+        bb = a["best"]
+        if bb["gate"] and bb["score"] >= st["min_scores"].get(sym, st["min_score"]) - 2 and not a["stale"]:
+            forming.append((bb["score"], sym, "compra" if bb["dir"] == "alta" else "venda"))
+    quando = "agora" if nome == "agora" else f"abre em ~30 min"
+    out = [f"🌅 <b>Resumo pré-sessão</b>" + ("" if nome == "agora" else f": {nome} ({quando})"), ""] + rows
+    if forming:
+        forming.sort(reverse=True)
+        out += ["", "<b>Em formação</b> (perto do score mínimo): " + " · ".join(f"{s} {d} {sc}/15" for sc, s, d in forming[:5])]
+    evs = news.today_list(st, now)
+    if evs:
+        out += ["", "📅 <b>Notícias de alto impacto hoje (Brasília)</b>: "
+                + " · ".join(f"{datetime.fromtimestamp(e['t'], news.BRT):%H:%M} {e['title']}" for e in evs[:5])]
+    return "\n".join(out)
+
+
+def check_presession(st):
+    now = time.time()
+    ny = datetime.fromtimestamp(now, signals.NY)
+    if ny.weekday() >= 5:
+        return
+    h = ny.hour + ny.minute / 60
+    for nome, t0 in PRESESSIONS:
+        key = f"{ny.date()}|{nome}"
+        if t0 <= h < t0 + 0.5 and key not in st["presession"]:
+            st["presession"] = (st["presession"] + [key])[-10:]
+            news.refresh(st, now)
+            send(presession_text(st, nome, now))
 
 
 def signals_overview(st):
@@ -444,23 +564,61 @@ HELP = ("Comandos:\n"
         "/lista — sua lista e limites\n"
         "/add PETR4 — adicionar ativo (ou yf:SIMBOLO do Yahoo)\n"
         "/remover PETR4 — remover ativo\n"
-        "/limite 0.5 — limite geral (0 = qualquer variação)\n"
+        "/limite 0.5 — limite geral de variação (0 = qualquer)\n"
         "/limite PETR4 1 — limite só desse ativo\n"
-        "/limite PETR4 padrao — volta ao limite geral\n"
-        "/intervalo 15 — minutos mínimos entre avisos do mesmo ativo\n\n"
+        "/intervalo 15 — minutos entre avisos do mesmo ativo\n\n"
         "<b>Gatilhos ICT</b>\n"
-        "/sinais — ranking de confluência de toda a lista\n"
+        "/sinais — ranking de confluência\n"
         "/analise SP500 — checklist completo de um ativo\n"
-        "/gatilho 8 — score mínimo para o aviso automático\n"
-        "/gatilhos on|off — liga/desliga os avisos automáticos\n"
-        "/tps 3 — quantidade de alvos (TP) no plano, de 1 a 9\n"
-        "/card on|off — cartão em imagem ou só texto")
+        "/gatilho 8 — score mínimo geral\n"
+        "/gatilho SP500 9 — score mínimo só desse ativo\n"
+        "/gatilhos on|off — liga/desliga os avisos\n"
+        "/filtro vies on — só a favor do viés 1h (também: killzone, noticias)\n"
+        "/silenciar BTCUSD 4 — silencia por 4 h · /ativar BTCUSD\n"
+        "/tps 3 — quantidade de alvos · /card on|off — imagem ou texto\n\n"
+        "<b>Resultados</b>\n"
+        "/diario — últimos avisos e o que aconteceu\n"
+        "/estatisticas — taxa de TP/SL por score, lado, killzone e ativo\n"
+        "/backtest SP500 — simula as regras nos últimos ~60 dias\n"
+        "/resumo — resumo pré-sessão agora")
+
+
+def handle_callback(st, cq):
+    msg = cq.get("message") or {}
+    if str(msg.get("chat", {}).get("id")) != CHAT_ID:
+        return
+    try:
+        tg("answerCallbackQuery", callback_query_id=cq["id"])
+    except Exception as e:
+        print(f"[callback] {e}")
+    p = (cq.get("data") or "").split("|")
+    sym = p[1] if len(p) > 1 else ""
+    if p[0] == "an" and sym:
+        a = analyze_symbol(sym)
+        if a:
+            send_signal(st, sym, a, a["best"]["dir"], detalhe=True, buttons_on=False)
+        else:
+            send(f"Sem dados suficientes para {html.escape(sym)}.")
+    elif p[0] == "mute" and sym:
+        h = float(p[2]) if len(p) > 2 else 4
+        st["muted"][sym] = int(time.time() + h * 3600)
+        send(f"🔇 {sym} silenciado por {h:g} h. Para voltar antes: /ativar {sym}")
+    elif p[0] == "score" and sym:
+        novo = max(1, min(signals.MAXSCORE, st["min_scores"].get(sym, st["min_score"]) + int(p[2])))
+        st["min_scores"][sym] = novo
+        send(f"✅ {sym}: score mínimo agora {novo}/{signals.MAXSCORE}.")
 
 
 def handle_commands(st):
     ups = tg("getUpdates", offset=st["last_update_id"] + 1, timeout=0).get("result", [])
     for u in ups:
         st["last_update_id"] = u["update_id"]
+        if u.get("callback_query"):
+            try:
+                handle_callback(st, u["callback_query"])
+            except Exception as e:
+                print(f"[callback] {e}")
+            continue
         m = u.get("message") or {}
         if str(m.get("chat", {}).get("id")) != CHAT_ID:
             continue  # ignora estranhos
@@ -534,11 +692,63 @@ def handle_commands(st):
                 st["signals_on"] = arg == "ON"
             send("✅ Avisos de gatilho " + ("ligados." if st["signals_on"] else "desligados."))
         elif low.startswith("/gatilho") and arg:
+            parts = text.split()[1:]
             try:
-                st["min_score"] = max(1, min(signals.MAXSCORE, int(arg)))
-                send(f"✅ Aviso automático quando o score for ≥ {st['min_score']}/{signals.MAXSCORE}.")
+                if len(parts) == 1:
+                    st["min_score"] = max(1, min(signals.MAXSCORE, int(parts[0])))
+                    send(f"✅ Aviso automático quando o score for ≥ {st['min_score']}/{signals.MAXSCORE}.")
+                elif parts[1].lower() in ("padrao", "padrão"):
+                    st["min_scores"].pop(parts[0].upper(), None)
+                    send(f"✅ {parts[0].upper()} volta ao score mínimo geral.")
+                else:
+                    st["min_scores"][parts[0].upper()] = max(1, min(signals.MAXSCORE, int(parts[1])))
+                    send(f"✅ {parts[0].upper()}: score mínimo {st['min_scores'][parts[0].upper()]}/{signals.MAXSCORE}.")
             except ValueError:
-                send("Use assim: /gatilho 8")
+                send("Use assim: /gatilho 8  ou  /gatilho SP500 9")
+        elif low.startswith("/filtro"):
+            ps = low.split()[1:]
+            nomes = {"vies": "vies", "viés": "vies", "killzone": "killzone", "noticias": "noticias", "notícias": "noticias"}
+            if len(ps) == 2 and ps[0] in nomes and ps[1] in ("on", "off"):
+                st["filters"][nomes[ps[0]]] = ps[1] == "on"
+                send(f"✅ Filtro {nomes[ps[0]]}: " + ("ligado." if ps[1] == "on" else "desligado."))
+            else:
+                f = st["filters"]
+                send("Filtros dos avisos automáticos:\n"
+                     f"• viés: {'ligado' if f['vies'] else 'desligado'} (só a favor do viés de 1h)\n"
+                     f"• killzone: {'ligado' if f['killzone'] else 'desligado'} (só dentro de killzone)\n"
+                     f"• noticias: {'ligado' if f['noticias'] else 'desligado'} (não avisa perto de notícia de alto impacto)\n"
+                     "Use: /filtro vies on")
+        elif low.startswith("/silenciar") and arg:
+            ps = text.split()[1:]
+            try:
+                h = float(ps[1].replace(",", ".")) if len(ps) > 1 else 4.0
+                st["muted"][ps[0].upper()] = int(time.time() + h * 3600)
+                send(f"🔇 {ps[0].upper()} silenciado por {h:g} h.")
+            except ValueError:
+                send("Use assim: /silenciar BTCUSD 4")
+        elif low.startswith("/ativar") and arg:
+            st["muted"].pop(arg, None)
+            send(f"🔔 {arg} voltou a avisar.")
+        elif low.startswith("/diario") or low.startswith("/diário"):
+            send(journal.diary_text(st["journal"]))
+        elif low.startswith("/estat"):
+            send(journal.stats_text(st["journal"]))
+        elif low.startswith("/resumo"):
+            send(presession_text(st, "agora", time.time()))
+        elif low.startswith("/backtest"):
+            ps = text.split()
+            if len(ps) < 2:
+                send("Use assim: /backtest SP500")
+            else:
+                sym = ps[1].upper()
+                send(f"🧪 Rodando o backtest de {sym}. Leva alguns minutos, o resultado chega aqui.")
+                c, fonte = datasrc.candles_for(sym, rng="60d", fallback=False)
+                if not c:
+                    send(f"Sem dados de 60 dias para {html.escape(sym)} (o backtest usa só o Yahoo).")
+                else:
+                    thr = st["min_scores"].get(sym, st["min_score"])
+                    ent, info = backtest.run(sym, c, thr, st["filters"])
+                    send(backtest.report(sym, ent, info, thr, st["filters"]))
         elif low in ("/start", "/ajuda", "ajuda"):
             send("👋 Olá! Eu sou o seu Informei pessoal.\n\n" + HELP)
 
@@ -546,11 +756,12 @@ def handle_commands(st):
 def main():
     st = load_state()
     signals.N_TPS = st["n_tps"]
-    for step in (handle_commands, check_prices, check_dividends, check_cvm, check_signals):
+    for step in (handle_commands, check_prices, check_dividends, check_cvm, check_signals, check_presession):
         try:
             step(st)
         except Exception as e:
             print(f"[{step.__name__}] erro: {e}")
+            note_error(st, step.__name__, e)
     save_state(st)
 
 
