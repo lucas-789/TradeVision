@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798038826,
+ "last_cvm_check": 1798041509,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798038827,
+ "last_signal_scan": 1798041510,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1034,15 +1034,15 @@
   "NVDA|alta": 1797606531,
   "ITUB4|alta": 1797970824,
   "ITUB4|baixa": 1797610786,
-  "VALE3|baixa": 1797957351,
+  "VALE3|baixa": 1798041510,
   "NASDAQ|alta": 1797866900,
   "NAS100USD|alta": 1797866903,
   "MGLU3|alta": 1797869777,
   "SP500|alta": 1797879873,
   "USDBRL|baixa": 1798032530,
-  "XAGUSD|alta": 1798011864,
+  "XAGUSD|alta": 1798041510,
   "SP500|baixa": 1797977816,
-  "NASDAQ|baixa": 1797962539,
+  "NASDAQ|baixa": 1798041510,
   "NAS100USD|baixa": 1797962542,
   "NVDA|baixa": 1798038827,
   "PETR4|baixa": 1798032530
@@ -1173,7 +1173,7 @@
    "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798037100
+   "last_ts": 1798039800
   },
   {
    "id": 1798011864,
@@ -1198,7 +1198,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798037100
+   "last_ts": 1798039800
   },
   {
    "id": 1798011864,
@@ -1506,7 +1506,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798037923
+   "last_ts": 1798040606
   },
   {
    "id": 1798035781,
@@ -1531,7 +1531,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798037100
+   "last_ts": 1798039800
   },
   {
    "id": 1798035781,
@@ -1553,10 +1553,10 @@
    ],
    "sweep": 3614.699951171875,
    "filled": true,
-   "tp": 0,
+   "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798037100
+   "last_ts": 1798039800
   },
   {
    "id": 1798038827,
@@ -1577,11 +1577,86 @@
     126.54000091552734
    ],
    "sweep": 136.4499969482422,
+   "filled": true,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798039800
+  },
+  {
+   "id": 1798041510,
+   "sym": "VALE3",
+   "dir": "baixa",
+   "ts": 1798041510,
+   "score": 8,
+   "kz": "Fecho de Londres",
+   "bias": "baixa",
+   "lo": 54.7400016784668,
+   "hi": 54.790000915527344,
+   "mid": 54.76500129699707,
+   "sl": 55.09839221409389,
+   "risk": 0.3333909170968212,
+   "tps": [
+    54.310001373291016,
+    53.76482854570661,
+    53.431437628609785
+   ],
+   "sweep": 54.79999923706055,
    "filled": false,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798038000
+   "last_ts": 1798040700
+  },
+  {
+   "id": 1798041510,
+   "sym": "NASDAQ",
+   "dir": "baixa",
+   "ts": 1798041510,
+   "score": 9,
+   "kz": "Fecho de Londres",
+   "bias": "baixa",
+   "lo": 24788.65234375,
+   "hi": 24845.283761160714,
+   "mid": 24816.968052455355,
+   "sl": 24968.280901227678,
+   "risk": 151.31284877232247,
+   "tps": [
+    24655.1484375,
+    24560.29296875,
+    24312.744140625
+   ],
+   "sweep": 24793.3046875,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798040700
+  },
+  {
+   "id": 1798041510,
+   "sym": "XAGUSD",
+   "dir": "alta",
+   "ts": 1798041510,
+   "score": 8,
+   "kz": "Fecho de Londres",
+   "bias": "baixa",
+   "lo": 41.128008506774904,
+   "hi": 41.17499923706055,
+   "mid": 41.151503871917726,
+   "sl": 40.78357172012329,
+   "risk": 0.3679321517944345,
+   "tps": [
+    41.61000061035156,
+    41.90999984741211,
+    42.150001525878906
+   ],
+   "sweep": 41.1150016784668,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798040700
   }
  ],
  "muted": {},
