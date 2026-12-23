@@ -1009,11 +1009,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798017972,
+ "last_cvm_check": 1798020997,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798017973,
+ "last_signal_scan": 1798020998,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1797866898,
@@ -1024,7 +1024,7 @@
   "XAUUSD|baixa": 1798017973,
   "BTCUSD|alta": 1797957358,
   "BTCUSD|baixa": 1797952123,
-  "DXY|baixa": 1797988369,
+  "DXY|baixa": 1798020998,
   "DXY|alta": 1798017973,
   "USDBRL|alta": 1797990168,
   "XAGUSD|baixa": 1798004672,
@@ -1172,7 +1172,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798016400
+   "last_ts": 1798020000
   },
   {
    "id": 1798011864,
@@ -1197,7 +1197,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798016400
+   "last_ts": 1798020000
   },
   {
    "id": 1798011864,
@@ -1247,7 +1247,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798016400
+   "last_ts": 1798020000
   },
   {
    "id": 1798017973,
@@ -1272,7 +1272,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798017300
+   "last_ts": 1798020000
   },
   {
    "id": 1798017973,
@@ -1297,7 +1297,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798017300
+   "last_ts": 1798020000
   },
   {
    "id": 1798017973,
@@ -1322,7 +1322,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798017300
+   "last_ts": 1798020000
   },
   {
    "id": 1798017973,
@@ -1343,11 +1343,36 @@
     5.571300029754639
    ],
    "sweep": 5.65939998626709,
+   "filled": true,
+   "tp": 1,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798020000
+  },
+  {
+   "id": 1798020998,
+   "sym": "DXY",
+   "dir": "baixa",
+   "ts": 1798020998,
+   "score": 9,
+   "kz": null,
+   "bias": "alta",
+   "lo": 106.25299835205078,
+   "hi": 106.2969970703125,
+   "mid": 106.27499771118164,
+   "sl": 106.38031836918422,
+   "risk": 0.10532065800258295,
+   "tps": [
+    106.13200378417969,
+    106.09600067138672,
+    106.04900360107422
+   ],
+   "sweep": 106.35099792480469,
    "filled": false,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798017300
+   "last_ts": 1798020900
   }
  ],
  "muted": {},
