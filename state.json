@@ -24,7 +24,7 @@
   "XAUUSD": 3642.8,
   "XAGUSD": 42.845,
   "BTCUSD": 48511.74,
-  "ETHUSD": 1567.01,
+  "ETHUSD": 1530.52,
   "NVDA": 142.79
  },
  "last_alert_ts": {
@@ -35,7 +35,7 @@
   "VALE3": 1798057009,
   "ITUB4": 1798032525,
   "MGLU3": 1798059469,
-  "ETHUSD": 1798101716,
+  "ETHUSD": 1798142903,
   "SP500": 1798125381,
   "NASDAQ": 1798125382,
   "NAS100USD": 1798038822,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798140589,
+ "last_cvm_check": 1798142904,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798140590,
+ "last_signal_scan": 1798142904,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
