@@ -70,6 +70,8 @@ def load_state():
     st.setdefault("trade", None)
     st.setdefault("trades_done", [])
     st.setdefault("foco", True)
+    st.setdefault("rmin", float(cfg.get("signals", {}).get("rmin", 0.0)))
+    st.setdefault("be", False)
     st.setdefault("muted", {})
     st.setdefault("filters", {"vies": False, "killzone": False, "noticias": False})
     st.setdefault("min_scores", {})
@@ -465,6 +467,8 @@ def check_signals(st):
             f = st["filters"]
             if (f["vies"] and a["bias"] != d) or (f["killzone"] and not a["kz"]) or (f["noticias"] and news.near(st, now)):
                 continue
+            if st["rmin"] and journal.plan_r1(a, d) < st["rmin"]:
+                continue  # TP1 rende menos que o R mínimo
             if any(e["sym"] == sym and not e["closed"] for e in st["journal"]):
                 continue  # já existe um aviso aberto desse ativo (qualquer lado)
             k = f"{sym}|{d}"
@@ -508,7 +512,7 @@ def panel_markup(tr):
 
 
 def refresh_panel(st, tr, price, now):
-    text = trade.panel(tr, price, now)
+    text = trade.panel(tr, price, now, be=st["be"], foco=st["foco"])
     if tr.get("msg_id"):
         try:
             tg("editMessageText", chat_id=CHAT_ID, message_id=tr["msg_id"], text=text, parse_mode="HTML",
@@ -566,7 +570,7 @@ def check_trade(st):
         print(f"[trade] sem candles de {tr['sym']}")
         return
     a = signals.analyze(c)
-    for ev in trade.step(tr, c, a, now):
+    for ev in trade.step(tr, c, a, now, rmin=st["rmin"], be=st["be"]):
         send(trade.event_text(tr, ev))
     refresh_panel(st, tr, c[-1]["c"], now)
     if tr["stage"] == "fim":
@@ -650,6 +654,103 @@ def signals_overview(st):
 
 
 # ---------- comandos do Telegram ----------
+def run_diagnostic(st):
+    """Testa cada peça com dados reais e diz o que está funcionando."""
+    L, ok_n, bad_n = ["🩺 <b>Diagnóstico</b>", ""], 0, 0
+
+    def chk(nome, fn):
+        nonlocal ok_n, bad_n
+        t0 = time.time()
+        try:
+            msg = fn()
+            ok_n += 1
+            L.append(f"✅ {nome}: {msg} ({time.time() - t0:.1f}s)")
+        except Exception as e:
+            bad_n += 1
+            L.append(f"❌ {nome}: {html.escape(str(e)[:110])}")
+
+    def candles_info(c):
+        age = int((time.time() - c[-1]["t"]) / 60)
+        return f"{len(c)} velas, última há {age} min"
+
+    chk("Telegram", lambda: "bot @" + tg("getMe")["result"]["username"])
+    chk("Yahoo · BTC-USD", lambda: candles_info(signals.fetch_candles("BTC-USD")))
+    chk("Yahoo · S&P 500", lambda: candles_info(signals.fetch_candles("^GSPC")))
+    chk("Kraken (reserva cripto)", lambda: candles_info(datasrc.kraken_candles("XBTUSD")))
+    if datasrc.TWELVE_KEY:
+        chk("Twelve Data (reserva ouro/câmbio)", lambda: candles_info(datasrc.twelve_candles("XAU/USD")))
+    else:
+        L.append("⚪ Twelve Data: sem chave (opcional)")
+    chk("brapi (IBOV)", lambda: f"IBOV {brapi('quote/^BVSP')['results'][0]['regularMarketPrice']:,.0f}".replace(",", "."))
+
+    def feed():
+        r = requests.get(news.FEED, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+        r.raise_for_status()
+        return f"{sum(1 for x in r.json() if x.get('impact') == 'High')} eventos de alto impacto na semana"
+    chk("Notícias (calendário)", feed)
+
+    def cartao():
+        sym = st["watchlist"][0] if st["watchlist"] else "BTCUSD"
+        a = analyze_symbol(sym)
+        if not a:
+            raise RuntimeError(f"sem dados de {sym}")
+        if not card:
+            raise RuntimeError("matplotlib não instalado")
+        d = a["best"]["dir"]
+        send_photo(card.render(sym, a, d), f"🩺 cartão de teste com dados reais de {sym} (não é um aviso)")
+        return f"imagem de {sym} enviada"
+    chk("Cartão em imagem", cartao)
+
+    idade = int((time.time() - st["last_signal_scan"]) / 60) if st["last_signal_scan"] else None
+    L += ["", f"Lista: {len(st['watchlist'])} ativos · diário: {len(st['journal'])} avisos · gatilhos "
+          + ("ligados" if st["signals_on"] else "desligados")
+          + (f" · última varredura há {idade} min" if idade is not None else " · ainda sem varredura"),
+          f"Trade acompanhado: {st['trade']['sym'] if st.get('trade') else 'nenhum'} · R mín.: {st['rmin']:g} · breakeven: "
+          + ("on" if st["be"] else "off"),
+          "", f"Resultado: {ok_n} ok, {bad_n} com falha."]
+    return "\n".join(L)
+
+
+LIVE_INTERVAL = 60       # segundos entre atualizações com um trade ativo
+LIVE_MAX_S = 45 * 60     # tempo máximo de cada execução "ao vivo"
+
+
+def push_state():
+    """Salva o state.json no GitHub no meio da execução longa (só rodando no GitHub Actions)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    import subprocess
+    try:
+        def run(*a):
+            return subprocess.run(a, capture_output=True, text=True, timeout=90)
+        run("git", "config", "user.name", "bot")
+        run("git", "config", "user.email", "bot@users.noreply.github.com")
+        run("git", "add", "state.json")
+        if run("git", "diff", "--cached", "--quiet").returncode != 0:
+            run("git", "commit", "-m", "estado (acompanhamento ao vivo)")
+            run("git", "pull", "--rebase", "--autostash", "-q")
+            run("git", "push", "-q")
+    except Exception as e:
+        print(f"[git] {e}")
+
+
+def live_loop(st):
+    """Com um trade ativo, mantém a execução viva e atualiza a cada ~1 min (comandos e painel)."""
+    t0 = last_push = time.time()
+    while st.get("trade") and time.time() - t0 < LIVE_MAX_S:
+        time.sleep(LIVE_INTERVAL)
+        for step in (handle_commands, check_trade):
+            try:
+                step(st)
+            except Exception as e:
+                print(f"[{step.__name__}] erro: {e}")
+                note_error(st, step.__name__, e)
+        save_state(st)
+        if time.time() - last_push > 600:
+            push_state()
+            last_push = time.time()
+
+
 HELP = ("Comandos:\n"
         "<b>atualização</b> — cotações agora\n"
         "/lista — sua lista e limites\n"
@@ -666,14 +767,17 @@ HELP = ("Comandos:\n"
         "/gatilhos on|off — liga/desliga os avisos\n"
         "/filtro vies on — só a favor do viés 1h (também: killzone, noticias)\n"
         "/silenciar BTCUSD 4 — silencia por 4 h · /ativar BTCUSD\n"
-        "/tps 3 — quantidade de alvos · /card on|off — imagem ou texto\n\n"
+        "/tps 3 — quantidade de alvos · /card on|off — imagem ou texto\n"
+        "/rmin 1 — só avisa se o TP1 render pelo menos 1R (0 desliga)\n"
+        "/diagnostico — testa as fontes de dados, o envio e o cartão\n\n"
         "<b>Acompanhar um trade</b>\n"
         "/acompanhar XAUUSD — acompanha só esse ativo: avisa o momento de entrada e cada TP/SL (ou o botão 📌)\n"
-        "/trade — mostra o painel · /parar — encerra · /foco on|off — pausa os outros avisos\n\n"
+        "/trade — mostra o painel · /parar — encerra · /foco on|off — bloqueia (ou não) os outros ativos\n"
+        "/be on|off — breakeven: depois do TP1 o SL passa para a entrada\n\n"
         "<b>Resultados</b>\n"
         "/diario — últimos avisos e o que aconteceu\n"
         "/estatisticas — taxa de TP/SL por score, lado, killzone e ativo\n"
-        "/backtest SP500 — simula as regras nos últimos ~60 dias\n"
+        "/backtest SP500 — simula as regras nos últimos ~60 dias (opcional: score=9 rmin=1)\n"
         "/resumo — resumo pré-sessão agora")
 
 
@@ -852,17 +956,36 @@ def handle_commands(st):
         elif low.startswith("/backtest"):
             ps = text.split()
             if len(ps) < 2:
-                send("Use assim: /backtest SP500")
+                send("Use assim: /backtest SP500   (opcional: score=9 rmin=1)")
             else:
                 sym = ps[1].upper()
+                kw = {k.lower(): v for k, v in (p.split("=", 1) for p in ps[2:] if "=" in p)}
+                try:
+                    thr = int(kw.get("score", st["min_scores"].get(sym, st["min_score"])))
+                    rm = float(str(kw.get("rmin", st["rmin"])).replace(",", "."))
+                except ValueError:
+                    send("Use assim: /backtest SP500 score=9 rmin=1")
+                    continue
                 send(f"🧪 Rodando o backtest de {sym}. Leva alguns minutos, o resultado chega aqui.")
                 c, fonte = datasrc.candles_for(sym, rng="60d", fallback=False)
                 if not c:
                     send(f"Sem dados de 60 dias para {html.escape(sym)} (o backtest usa só o Yahoo).")
                 else:
-                    thr = st["min_scores"].get(sym, st["min_score"])
-                    ent, info = backtest.run(sym, c, thr, st["filters"])
-                    send(backtest.report(sym, ent, info, thr, st["filters"]))
+                    ent, info = backtest.run(sym, c, thr, st["filters"], rmin=rm)
+                    send(backtest.report(sym, ent, info, thr, st["filters"], rmin=rm))
+        elif low.startswith("/rmin") and arg:
+            try:
+                st["rmin"] = max(0.0, float(arg.replace(",", ".")))
+                send("✅ Sem filtro de R mínimo." if not st["rmin"] else
+                     f"✅ Só aviso (e só marco entrada) quando o TP1 render pelo menos {st['rmin']:g}R.")
+            except ValueError:
+                send("Use assim: /rmin 1   (0 desliga)")
+        elif low.startswith("/be") and arg in ("ON", "OFF"):
+            st["be"] = arg == "ON"
+            send("✅ Breakeven " + ("ligado: depois do TP1, o acompanhamento passa a tratar o SL na entrada."
+                                    if st["be"] else "desligado: o SL do plano vale até o fim."))
+        elif low.startswith("/diagnostico") or low.startswith("/diagnóstico"):
+            send(run_diagnostic(st))
         elif low in ("/start", "/ajuda", "ajuda"):
             send("👋 Olá! Eu sou o seu Informei pessoal.\n\n" + HELP)
 
@@ -877,6 +1000,9 @@ def main():
             print(f"[{step.__name__}] erro: {e}")
             note_error(st, step.__name__, e)
     save_state(st)
+    if st.get("trade"):
+        live_loop(st)
+        save_state(st)
 
 
 if __name__ == "__main__":

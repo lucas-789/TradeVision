@@ -10,7 +10,7 @@ WARMUP = 300           # velas iniciais só para aquecer os indicadores
 COOLDOWN_S = 4 * 3600  # mesmo intervalo entre avisos do mesmo ativo e lado
 
 
-def run(sym, candles, min_score, filters=None, budget_s=240, step=2):
+def run(sym, candles, min_score, filters=None, budget_s=240, step=2, rmin=0.0):
     """Devolve (entries, info). step=2 analisa a cada 30 min (mais rápido)."""
     filters = filters or {}
     t0 = time.time()
@@ -35,6 +35,8 @@ def run(sym, candles, min_score, filters=None, budget_s=240, step=2):
                 ok = False
             if ok and filters.get("killzone") and not a["kz"]:
                 ok = False
+            if ok and rmin and journal.plan_r1(a, d) < rmin:
+                ok = False
             if ok and not any(e["dir"] == d and not e["closed"] for e in pend) \
                     and now - last.get(d, 0) >= COOLDOWN_S:
                 e = journal.new_entry(sym, a, d, ts=now)
@@ -50,9 +52,9 @@ def run(sym, candles, min_score, filters=None, budget_s=240, step=2):
     return entries, info
 
 
-def report(sym, entries, info, min_score, filters):
+def report(sym, entries, info, min_score, filters, rmin=0.0):
     ativos = ", ".join(k for k, v in (filters or {}).items() if v) or "nenhum"
-    cab = (f"🧪 <b>Backtest {sym}</b> · ~{info['dias']:.0f} dias simulados · score ≥ {min_score} · filtros: {ativos}\n"
+    cab = (f"🧪 <b>Backtest {sym}</b> · ~{info['dias']:.0f} dias simulados · score ≥ {min_score} · R mín. {rmin:g} · filtros: {ativos}\n"
            f"Avisos gerados: {len(entries)}"
            + (" · ⚠️ tempo esgotado, resultado parcial" if info["truncated"] else ""))
     if not entries:

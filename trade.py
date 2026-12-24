@@ -1,7 +1,10 @@
 """Acompanhamento de UM trade por vez: espera o momento de entrada, confirma, e segue até TP ou SL.
 
 Momento de entrada = preço tocando a zona do plano E uma confirmação numa vela de 15m já fechada
-(pin bar/engolfo a favor, ou MSS/BOS a favor nas últimas 3 velas). É uma regra mecânica, não uma garantia.
+(pin bar/engolfo a favor, ou MSS/BOS a favor nas últimas 3 velas), sem MSS contrário recente e com
+relação risco/retorno mínima (rmin). É uma regra mecânica, não uma garantia.
+
+Com o trade ativo, só avisa sinais sólidos: TP, SL, MSS contrário no 15m e fechamento fora da zona.
 """
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -29,60 +32,85 @@ def new_trade(sym, a, d, now):
             "lo": p["entry_lo"], "hi": p["entry_hi"], "sl": p["sl"], "tps": [t for t, _ in p["tps"]],
             "sweep": sw["level"] if sw else None,
             "stage": "aguardando", "closed": None, "entry_ts": None, "entry_price": None, "entry_why": None,
-            "tp": 0, "msg_id": None, "last_ts": int(now) - int(now) % LTF, "checked_ts": 0, "hits": []}
+            "tp": 0, "msg_id": None, "last_ts": int(now) - int(now) % LTF, "checked_ts": int(now) - int(now) % LTF, "hits": [],
+            "warned": [], "rmin_avisado": False}
 
 
-def step(tr, c, a, now):
-    """Avança o trade com as velas fechadas. Devolve a lista de eventos novos."""
+def _sl(tr, be):
+    return tr["entry_price"] if (be and tr["tp"] >= 1) else tr["sl"]
+
+
+def _opp_mss(a, tr):
+    """MSS contrário confirmado nas últimas 3 velas (sinal sólido de que a estrutura virou)."""
+    if not a:
+        return None
+    opp = "baixa" if tr["dir"] == "alta" else "alta"
+    e = a["recent"].get(opp)
+    if e and e["tipo"] == "MSS" and e["j"] >= a["nc"] - 3:
+        k = e["j"] - a["cstart"]
+        t = a["candles"][k]["t"] if 0 <= k < len(a["candles"]) else None
+        return e, t
+    return None
+
+
+def step(tr, c, a, now, rmin=0.0, be=False):
+    """Avança o trade com as velas fechadas (todas as novas, em ordem). Devolve a lista de eventos novos."""
     ev, buy = [], tr["dir"] == "alta"
     done = [x for x in c if x["t"] + LTF <= now]
     if not done:
         return ev
-    price = c[-1]["c"]
     atr = (a or {}).get("atr15") or sum(x["h"] - x["l"] for x in done[-14:]) / min(14, len(done))
+    tol = 0.1 * atr
 
     if tr["stage"] == "aguardando":
-        for x in done:
-            if x["t"] <= tr["last_ts"]:
+        for i, x in enumerate(done):
+            if tr["stage"] != "aguardando" or x["t"] <= tr["checked_ts"]:
                 continue
-            tr["last_ts"] = x["t"]
+            tr["checked_ts"] = x["t"]
+            fim = x["t"] + LTF
             if (buy and x["l"] <= tr["sl"]) or (not buy and x["h"] >= tr["sl"]):
                 tr.update(stage="fim", closed="invalidado")
-                return ev + [{"k": "invalid", "why": "o preço tocou o SL antes de a entrada ser confirmada", "t": x["t"] + LTF}]
-        if (buy and price >= tr["tps"][0]) or (not buy and price <= tr["tps"][0]):
-            tr.update(stage="fim", closed="perdido")
-            return ev + [{"k": "perdido", "t": done[-1]["t"] + LTF}]
-        if now - tr["ts"] >= EXPIRE_S:
-            tr.update(stage="fim", closed="expirou_sem_entrada")
-            return ev + [{"k": "expira_sem", "t": done[-1]["t"] + LTF}]
-        last = done[-1]
-        if last["t"] > tr["checked_ts"]:
-            tr["checked_ts"] = last["t"]
-            tol = 0.1 * atr
-            toca = last["l"] <= tr["hi"] + tol and last["h"] >= tr["lo"] - tol
-            perto = price <= tr["hi"] + 0.5 * atr if buy else price >= tr["lo"] - 0.5 * atr
+                return ev + [{"k": "invalid", "why": "o preço tocou o SL antes de a entrada ser confirmada", "t": fim}]
+            toca = x["l"] <= tr["hi"] + tol and x["h"] >= tr["lo"] - tol
+            perto = x["c"] <= tr["hi"] + 0.5 * atr if buy else x["c"] >= tr["lo"] - 0.5 * atr
             if toca and perto:
                 why = None
-                cs = candle_signal(done)
+                cs = candle_signal(done[:i + 1]) if i >= 1 else None
                 if cs and cs[0] == tr["dir"]:
                     why = cs[1]
-                elif a and a["recent"].get(tr["dir"]) and a["recent"][tr["dir"]]["j"] >= a["nc"] - 3:
+                elif x is done[-1] and a and a["recent"].get(tr["dir"]) and a["recent"][tr["dir"]]["j"] >= a["nc"] - 3:
                     e = a["recent"][tr["dir"]]
                     why = f"{e['tipo'] if e['tipo'] in ('MSS', 'BOS') else 'quebra de estrutura'} de {tr['dir']} no 15m"
+                if why and x is done[-1] and _opp_mss(a, tr):
+                    why = None  # estrutura contrária recente: confirmação não é sólida
                 if why:
-                    tr.update(stage="ativo", entry_ts=last["t"] + LTF, entry_price=last["c"], entry_why=why,
-                              last_ts=last["t"])
-                    ev.append({"k": "entry", "price": last["c"], "why": why, "t": last["t"] + LTF})
-        return ev
+                    risk = abs(x["c"] - tr["sl"])
+                    r1 = abs(tr["tps"][0] - x["c"]) / risk if risk else 0
+                    if rmin and r1 < rmin:
+                        if not tr["rmin_avisado"]:
+                            tr["rmin_avisado"] = True
+                            ev.append({"k": "rmin", "r1": r1, "rmin": rmin, "why": why, "t": fim})
+                        why = None
+                if why:
+                    tr.update(stage="ativo", entry_ts=fim, entry_price=x["c"], entry_why=why, last_ts=x["t"])
+                    ev.append({"k": "entry", "price": x["c"], "why": why, "t": fim, "age": int((now - fim) / 60)})
+                    continue
+            if (buy and x["h"] >= tr["tps"][0]) or (not buy and x["l"] <= tr["tps"][0]):
+                tr.update(stage="fim", closed="perdido")
+                return ev + [{"k": "perdido", "t": fim}]
+        if tr["stage"] == "aguardando" and now - tr["ts"] >= EXPIRE_S:
+            tr.update(stage="fim", closed="expirou_sem_entrada")
+            return ev + [{"k": "expira_sem", "t": done[-1]["t"] + LTF}]
 
     if tr["stage"] == "ativo":
         for x in done:
             if tr["closed"] or x["t"] <= tr["last_ts"]:
                 continue
             tr["last_ts"] = x["t"]
-            if (buy and x["l"] <= tr["sl"]) or (not buy and x["h"] >= tr["sl"]):
+            sl = _sl(tr, be)
+            if (buy and x["l"] <= sl) or (not buy and x["h"] >= sl):
                 tr.update(stage="fim", closed="sl")
-                ev.append({"k": "sl", "price": tr["sl"], "t": x["t"] + LTF})
+                ev.append({"k": "sl", "price": sl, "t": x["t"] + LTF, "be": sl != tr["sl"]})
                 break
             for i in range(tr["tp"], len(tr["tps"])):
                 t = tr["tps"][i]
@@ -99,6 +127,16 @@ def step(tr, c, a, now):
                 tr.update(stage="fim", closed="expirou")
                 ev.append({"k": "expira", "t": x["t"] + LTF})
                 break
+            # sinal sólido: vela fechou fora da zona de entrada (no lado errado)
+            fora = x["c"] < tr["lo"] - 0.1 * atr if buy else x["c"] > tr["hi"] + 0.1 * atr
+            if fora and "zona" not in tr["warned"] and x["t"] >= tr["entry_ts"]:
+                tr["warned"].append("zona")
+                ev.append({"k": "zona", "t": x["t"] + LTF, "price": x["c"]})
+        if tr["stage"] == "ativo":
+            m = _opp_mss(a, tr)
+            if m and m[1] is not None and m[1] >= tr["entry_ts"] - LTF and f"mss{m[0]['j']}" not in tr["warned"]:
+                tr["warned"].append(f"mss{m[0]['j']}")
+                ev.append({"k": "mss_contra", "level": m[0]["level"], "t": m[1] + LTF})
     return ev
 
 
@@ -128,17 +166,35 @@ def event_text(tr, ev):
     op = "COMPRA" if tr["dir"] == "alta" else "VENDA"
     h = f"<b>{tr['sym']}</b> {op}"
     k, hm = ev["k"], _hm(ev["t"]) if ev.get("t") else ""
+    lado = "abaixo" if tr["dir"] == "alta" else "acima"
     if k == "entry":
         return (f"🟢 <b>MOMENTO DE ENTRADA — {tr['sym']} {op}</b>\n"
-                f"Preço na zona {fmtp(tr['lo'])}–{fmtp(tr['hi'])} com confirmação: {ev['why']} (vela fechada às {hm}).\n"
+                f"Preço na zona {fmtp(tr['lo'])}–{fmtp(tr['hi'])} com confirmação: {ev['why']} (vela fechada às {hm}"
+                + (f", há {ev['age']} min — confira onde o preço está agora" if ev.get("age", 0) >= 5 else "") + ").\n"
                 f"Referência de entrada: {fmtp(ev['price'])}\n{levels_line(tr)}\n"
                 + ("⚠️ TP1 abaixo de 1R: o risco até o SL é maior que o retorno do 1º alvo.\n" if _r(tr, tr["tps"][0]) < 1 else "")
-                + "\n"
-                "<i>Confirme no seu gráfico antes de entrar. Leitura mecânica de preço, não é recomendação.</i>")
+                + "\n<i>Confirme no seu gráfico antes de entrar. Leitura mecânica de preço, não é recomendação.</i>")
+    if k == "rmin":
+        return (f"🟠 {h}: apareceu confirmação ({ev['why']}), mas o TP1 renderia só "
+                f"{ev['r1']:.1f}R".replace(".", ",", 1) + f" (mínimo configurado: {ev['rmin']:g}R). "
+                "Não marquei como entrada e sigo esperando.")
     if k == "tp":
-        return f"🎯 {h}: <b>TP{ev['n']}</b> atingido ({fmtp(ev['price'])}, {_rtxt(_r(tr, ev['price']))}) às {hm}."
+        dica = ""
+        if ev["n"] == 1 and len(tr["tps"]) > 1:
+            dica = "\n💡 Ideia comum: levar o SL para a entrada (breakeven). Decisão sua."
+        elif ev["n"] == 2 and len(tr["tps"]) > 2:
+            dica = "\n💡 Ideia comum: levar o SL para o TP1. Decisão sua."
+        return f"🎯 {h}: <b>TP{ev['n']}</b> atingido ({fmtp(ev['price'])}, {_rtxt(_r(tr, ev['price']))}) às {hm}.{dica}"
     if k == "sl":
+        if ev.get("be"):
+            return f"🟰 {h}: stop no <b>breakeven</b> ({fmtp(ev['price'])}) às {hm}, depois de {tr['tp']} TP(s)."
         return f"🛑 {h}: <b>SL tocado</b> ({fmtp(ev['price'])}) às {hm}" + (f", depois de {tr['tp']} TP(s)." if tr["tp"] else ".")
+    if k == "mss_contra":
+        return (f"⚠️ {h}: <b>MSS contrário no 15m</b> (fechou {lado} de {fmtp(ev['level'])}) às {hm}. "
+                f"A estrutura virou contra a operação; o SL segue em {fmtp(tr['sl'])}. Avalie a gestão, a decisão é sua.")
+    if k == "zona":
+        return (f"⚠️ {h}: vela de 15m fechou {lado} da zona de entrada ({fmtp(ev['price'])}) às {hm}. "
+                f"O SL segue em {fmtp(tr['sl'])}.")
     if k == "invalid":
         return f"❌ {h}: setup invalidado, {ev['why']}. Acompanhamento encerrado."
     if k == "perdido":
@@ -150,23 +206,27 @@ def event_text(tr, ev):
     return ""
 
 
-def result_text(tr):
+def result_text(tr, be=False):
     c = tr["closed"]
     if c == "tp_final":
         return f"✅ Todos os {len(tr['tps'])} alvos atingidos"
     if c == "sl":
-        return f"🛑 SL tocado" + (f" (depois de {tr['tp']} TP)" if tr["tp"] else " sem alvos")
+        if be and tr["tp"] >= 1:
+            return f"🟰 Breakeven (depois de {tr['tp']} TP)"
+        return "🛑 SL tocado" + (f" (depois de {tr['tp']} TP)" if tr["tp"] else " sem alvos")
     if c == "expirou":
         return f"⌛ Expirou (TPs atingidos: {tr['tp']})"
-    return {"parado": "⏹ Acompanhamento encerrado por você", "invalidado": "❌ Invalidado antes da entrada", "perdido": "⏩ Movimento perdido (sem entrada)",
+    return {"parado": "⏹ Acompanhamento encerrado por você", "invalidado": "❌ Invalidado antes da entrada",
+            "perdido": "⏩ Movimento perdido (sem entrada)",
             "expirou_sem_entrada": "⌛ Expirou sem confirmação de entrada"}.get(c, "Encerrado")
 
 
-def panel(tr, price, now):
+def panel(tr, price, now, be=False, foco=True):
     _dec(price)
     op = "COMPRA" if tr["dir"] == "alta" else "VENDA"
     buy = tr["dir"] == "alta"
-    L = [f"📌 <b>{tr['sym']}</b> · {op} · score {tr['score']}/{signals.MAXSCORE}"]
+    L = [f"📌 <b>{tr['sym']}</b> · {op} · score {tr['score']}/{signals.MAXSCORE}"
+         + (" · 🔒 outros ativos bloqueados" if foco and tr["stage"] != "fim" else "")]
     if tr["stage"] == "aguardando":
         L.append("🟡 <b>Aguardando o momento de entrada</b>")
         if buy and price > tr["hi"]:
@@ -177,10 +237,16 @@ def panel(tr, price, now):
             L.append(f"Preço {fmtp(price)} dentro da zona, esperando confirmação (pin bar, engolfo ou MSS/BOS)")
         L.append(f"Zona de entrada: {fmtp(tr['lo'])} – {fmtp(tr['hi'])}")
     elif tr["stage"] == "ativo":
-        L.append(f"🟢 <b>Em andamento</b> desde {_hm(tr['entry_ts'])} · entrada {fmtp(tr['entry_price'])} ({tr['entry_why']})")
-        L.append(f"Preço agora {fmtp(price)} ({pct_from(tr['entry_price'], price)} desde a entrada)")
+        e, risk = tr["entry_price"], _risk(tr)
+        flut = ((price - e) if buy else (e - price)) / risk if risk else 0
+        sl = _sl(tr, be)
+        prox = tr["tps"][tr["tp"]] if tr["tp"] < len(tr["tps"]) else None
+        L.append(f"🟢 <b>Em andamento</b> desde {_hm(tr['entry_ts'])} · entrada {fmtp(e)} ({tr['entry_why']})")
+        L.append(f"Agora {fmtp(price)} · <b>{flut:+.1f}R</b>".replace(".", ",") + f" ({pct_from(e, price)})")
+        alvo = f"próximo alvo TP{tr['tp'] + 1} a {abs(prox - price) / price * 100:.2f}%".replace(".", ",") if prox else "sem alvos pendentes"
+        L.append(f"{alvo} · SL{' (breakeven)' if sl != tr['sl'] else ''} a {abs(price - sl) / price * 100:.2f}%".replace(".", ","))
     else:
-        L.append(f"<b>{result_text(tr)}</b>")
+        L.append(f"<b>{result_text(tr, be)}</b>")
         L.append(f"Preço {fmtp(price)}")
     L.append(levels_line(tr))
     marks = ["✅ Entrada" if tr["entry_ts"] else "⬜ Entrada"]

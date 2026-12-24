@@ -28,6 +28,12 @@ def new_entry(sym, a, d, ts=None):
             "filled": False, "tp": 0, "closed": None, "warned": [], "last_ts": ts - ts % LTF}
 
 
+def plan_r1(a, d):
+    """Retorno do TP1 em múltiplos do risco (R), medido a partir do meio da faixa de entrada."""
+    p = a["plans"][d]
+    return abs(p["tps"][0][0] - p["mid"]) / p["risk"] if p["tps"] and p["risk"] else 0.0
+
+
 def evaluate(e, candles, now=None):
     """Avança o estado de e com as velas fechadas depois do aviso. Devolve a lista de eventos novos."""
     now = now or time.time()
