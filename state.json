@@ -21,7 +21,7 @@
   "SP500": 7430.28,
   "NASDAQ": 25231.25,
   "DXY": 106.149,
-  "XAUUSD": 3662.4,
+  "XAUUSD": 3642.8,
   "XAGUSD": 42.845,
   "BTCUSD": 49351.35,
   "ETHUSD": 1567.01,
@@ -43,7 +43,7 @@
   "NVDA": 1798125384,
   "USDBRL": 1797616610,
   "DXY": 1797525234,
-  "XAUUSD": 1798091735
+  "XAUUSD": 1798135432
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798133145,
+ "last_cvm_check": 1798135433,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798133145,
+ "last_signal_scan": 1798135434,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1024,7 +1024,7 @@
   "SP500|baixa": 1797977816,
   "NASDAQ|baixa": 1798041510,
   "NAS100USD|baixa": 1797962542,
-  "NVDA|baixa": 1798038827,
+  "NVDA|baixa": 1798135434,
   "PETR4|baixa": 1798032530
  },
  "n_tps": 3,
@@ -1803,6 +1803,31 @@
     "sweep"
    ],
    "last_ts": 1798089300
+  },
+  {
+   "id": 1798135434,
+   "sym": "NVDA",
+   "dir": "baixa",
+   "ts": 1798135434,
+   "score": 9,
+   "kz": null,
+   "bias": "baixa",
+   "lo": 142.0,
+   "hi": 142.89293016706193,
+   "mid": 142.44646508353097,
+   "sl": 144.23232541765483,
+   "risk": 1.7858603341238677,
+   "tps": [
+    138.52999877929688,
+    136.50999450683594,
+    134.57000732421875
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798135200
   }
  ],
  "muted": {},
