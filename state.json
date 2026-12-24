@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798101716,
+ "last_cvm_check": 1798104691,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798101717,
+ "last_signal_scan": 1798104692,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1846,7 +1846,7 @@
   "2026-12-24|Londres"
  ],
  "news": {
-  "ts": 1798082550,
+  "ts": 1798104692,
   "events": [
    {
     "t": 1798032600,
@@ -1864,7 +1864,7 @@
     "cur": "USD"
    },
    {
-    "t": 1798074300,
+    "t": 1798083840,
     "title": "BOJ Gov Ueda Speaks",
     "cur": "JPY"
    }
