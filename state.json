@@ -16,7 +16,7 @@
   "ITUB4": "ITAU UNIBANCO HOLDING",
   "MGLU3": "MAGAZINE LUIZA"
  },
- "last_update_id": 147440241,
+ "last_update_id": 147440242,
  "last_prices": {
   "SP500": 7430.28,
   "NASDAQ": 25231.25,
@@ -993,7 +993,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798154885,
+ "last_signal_scan": 1798155174,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
