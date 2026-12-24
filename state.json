@@ -1,20 +1,13 @@
 {
  "watchlist": [
-  "VALE3",
-  "ITUB4",
-  "MGLU3",
   "SP500",
   "NASDAQ",
-  "NAS100USD",
-  "NYSE100",
   "DXY",
-  "MNQ1",
   "XAUUSD",
   "XAGUSD",
   "BTCUSD",
   "ETHUSD",
-  "NVDA",
-  "USDBRL"
+  "NVDA"
  ],
  "alert_pct": 0.5,
  "empresas_cvm": {
@@ -23,23 +16,16 @@
   "ITUB4": "ITAU UNIBANCO HOLDING",
   "MGLU3": "MAGAZINE LUIZA"
  },
- "last_update_id": 147440231,
+ "last_update_id": 147440238,
  "last_prices": {
-  "VALE3": 54.93,
-  "ITUB4": 39.04,
-  "MGLU3": 8.95,
   "SP500": 7349.16,
   "NASDAQ": 24865.639,
-  "NAS100USD": 27687.625,
-  "NYSE100": 19527.055,
   "DXY": 106.149,
-  "MNQ1": 28065.25,
   "XAUUSD": 3624.4,
   "XAGUSD": 42.34,
   "BTCUSD": 46734.49,
   "ETHUSD": 1530.99,
-  "NVDA": 139.605,
-  "USDBRL": 5.6575
+  "NVDA": 139.605
  },
  "last_alert_ts": {
   "MNQ1": 1798057012,
@@ -65,12 +51,8 @@
   "XAUUSD": 0.5,
   "XAGUSD": 1,
   "DXY": 0.3,
-  "USDBRL": 0.5,
-  "MNQ1": 0.7,
-  "NAS100USD": 0.7,
   "NASDAQ": 0.7,
   "SP500": 0.5,
-  "NYSE100": 0.5,
   "NVDA": 1.5
  },
  "min_interval_min": 15,
