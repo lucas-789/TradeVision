@@ -21,7 +21,7 @@
   "SP500": 7349.16,
   "NASDAQ": 24865.639,
   "DXY": 106.149,
-  "XAUUSD": 3624.4,
+  "XAUUSD": 3643.6,
   "XAGUSD": 42.34,
   "BTCUSD": 46734.49,
   "ETHUSD": 1530.99,
@@ -43,7 +43,7 @@
   "NVDA": 1798049309,
   "USDBRL": 1797616610,
   "DXY": 1797525234,
-  "XAUUSD": 1798049307
+  "XAUUSD": 1798082548
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798079474,
+ "last_cvm_check": 1798082549,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798080808,
+ "last_signal_scan": 1798082550,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1180,7 +1180,7 @@
    "tp": 2,
    "closed": null,
    "warned": [],
-   "last_ts": 1798079400
+   "last_ts": 1798081200
   },
   {
    "id": 1798011864,
@@ -1515,7 +1515,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798079400
+   "last_ts": 1798081200
   },
   {
    "id": 1798035781,
@@ -1673,7 +1673,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798070173
+   "last_ts": 1798080726
   },
   {
    "id": 1798052169,
@@ -1725,7 +1725,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798079400
+   "last_ts": 1798081200
   },
   {
    "id": 1798066013,
@@ -1802,7 +1802,7 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798079400
+   "last_ts": 1798081200
   }
  ],
  "muted": {},
@@ -1845,7 +1845,7 @@
   "2026-12-23|NY AM"
  ],
  "news": {
-  "ts": 1798059472,
+  "ts": 1798082550,
   "events": [
    {
     "t": 1798032600,
