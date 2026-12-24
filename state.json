@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798151407,
+ "last_cvm_check": 1798154056,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798149422,
+ "last_signal_scan": 1798154057,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1850,9 +1850,9 @@
    "sweep": null,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [],
-   "last_ts": 1798147800
+   "last_ts": 1798150500
   }
  ],
  "muted": {},
@@ -1897,7 +1897,7 @@
   "2026-12-24|NY AM"
  ],
  "news": {
-  "ts": 1798128115,
+  "ts": 1798154057,
   "events": [
    {
     "t": 1798032600,
