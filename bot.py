@@ -20,6 +20,7 @@ import datasrc
 import journal
 import news
 import signals
+import trade
 
 try:
     import card  # cartão em imagem (precisa do matplotlib)
@@ -66,6 +67,9 @@ def load_state():
     st.setdefault("seen_docs", [])
     st.setdefault("last_cvm_check", 0)
     st.setdefault("journal", [])
+    st.setdefault("trade", None)
+    st.setdefault("trades_done", [])
+    st.setdefault("foco", True)
     st.setdefault("muted", {})
     st.setdefault("filters", {"vies": False, "killzone": False, "noticias": False})
     st.setdefault("min_scores", {})
@@ -84,15 +88,18 @@ def save_state(st):
 # ---------- telegram ----------
 def tg(method, **params):
     r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/{method}", json=params, timeout=30)
-    r.raise_for_status()
+    if not r.ok:
+        raise RuntimeError(f"{method}: {r.text[:200]}")
     return r.json()
 
 
 def send(text, markup=None):
     chunks = [text[i:i + 4000] for i in range(0, len(text), 4000)] or [""]
+    res = None
     for k, ch in enumerate(chunks):
         extra = {"reply_markup": markup} if markup and k == len(chunks) - 1 else {}
-        tg("sendMessage", chat_id=CHAT_ID, text=ch, parse_mode="HTML", disable_web_page_preview=True, **extra)
+        res = tg("sendMessage", chat_id=CHAT_ID, text=ch, parse_mode="HTML", disable_web_page_preview=True, **extra)
+    return res
 
 
 def send_photo(png, caption="", markup=None):
@@ -104,12 +111,13 @@ def send_photo(png, caption="", markup=None):
     r.raise_for_status()
 
 
-def buttons(sym):
+def buttons(sym, d=None):
     return {"inline_keyboard": [
         [{"text": "🔎 Analisar", "callback_data": f"an|{sym}"},
-         {"text": "🔇 Silenciar 4h", "callback_data": f"mute|{sym}|4"}],
-        [{"text": "Score mín. +1", "callback_data": f"score|{sym}|1"},
-         {"text": "Score mín. −1", "callback_data": f"score|{sym}|-1"}]]}
+         {"text": "📌 Acompanhar", "callback_data": f"track|{sym}|{d or ''}"}],
+        [{"text": "🔇 Silenciar 4h", "callback_data": f"mute|{sym}|4"},
+         {"text": "Score +1", "callback_data": f"score|{sym}|1"},
+         {"text": "Score −1", "callback_data": f"score|{sym}|-1"}]]}
 
 
 # ---------- saúde: avisa quando os dados falham ----------
@@ -257,6 +265,8 @@ def check_prices(st):
     Intervalo mínimo entre avisos do mesmo ativo: st["min_interval_min"].
     A variação é sempre contada desde o último aviso, então nada se perde.
     """
+    if focus_sym(st):
+        return  # modo foco: só o trade acompanhado
     last = st["last_prices"]
     failed = []
     for sym in st["watchlist"]:
@@ -440,8 +450,9 @@ def check_signals(st):
             st["fail_count"][sym] = 0
             for e in [e for e in st["journal"] if e["sym"] == sym and not e["closed"]]:
                 for ev in journal.evaluate(e, c, now=now):
-                    send(journal.event_text(e, ev))
-            if sym not in st["watchlist"] or st["muted"].get(sym, 0) > now:
+                    if not focus_sym(st):
+                        send(journal.event_text(e, ev))
+            if sym not in st["watchlist"] or st["muted"].get(sym, 0) > now or focus_sym(st):
                 continue
             a = signals.analyze(c)
             if not a or a["stale"]:
@@ -454,8 +465,8 @@ def check_signals(st):
             f = st["filters"]
             if (f["vies"] and a["bias"] != d) or (f["killzone"] and not a["kz"]) or (f["noticias"] and news.near(st, now)):
                 continue
-            if any(e["sym"] == sym and e["dir"] == d and not e["closed"] for e in st["journal"]):
-                continue  # já existe um aviso aberto desse ativo e lado
+            if any(e["sym"] == sym and not e["closed"] for e in st["journal"]):
+                continue  # já existe um aviso aberto desse ativo (qualquer lado)
             k = f"{sym}|{d}"
             if now - st["signal_ts"].get(k, 0) < st["signal_cooldown_h"] * 3600:
                 continue
@@ -471,7 +482,7 @@ def check_signals(st):
 def send_signal(st, sym, a, d, detalhe=False, aviso="", buttons_on=True):
     """Manda o cartão em imagem; se falhar (ou estiver desligado), manda texto."""
     op = "COMPRA" if d == "alta" else "VENDA"
-    mk = buttons(sym) if buttons_on else None
+    mk = buttons(sym, d) if buttons_on else None
     if st["card_on"] and card:
         try:
             cap = f"{'🔎' if detalhe else '🎯'} <b>{sym}</b> — {op} · {a['scores'][d]}/{signals.MAXSCORE}" + (f"\n{aviso}" if aviso else "")
@@ -482,6 +493,86 @@ def send_signal(st, sym, a, d, detalhe=False, aviso="", buttons_on=True):
         except Exception as e:
             print(f"[card] {sym}: {e}")
     send(signals.format_analysis(sym, a, "detalhe" if detalhe else "alerta", d) + (f"\n\n{aviso}" if aviso else ""), mk)
+
+
+def focus_sym(st):
+    tr = st.get("trade")
+    return tr["sym"] if tr and st["foco"] else None
+
+
+def panel_markup(tr):
+    if tr["stage"] == "fim":
+        return {"inline_keyboard": []}
+    return {"inline_keyboard": [[{"text": "🔎 Analisar", "callback_data": f"an|{tr['sym']}"},
+                                 {"text": "⏹ Parar", "callback_data": "untrack"}]]}
+
+
+def refresh_panel(st, tr, price, now):
+    text = trade.panel(tr, price, now)
+    if tr.get("msg_id"):
+        try:
+            tg("editMessageText", chat_id=CHAT_ID, message_id=tr["msg_id"], text=text, parse_mode="HTML",
+               disable_web_page_preview=True, reply_markup=panel_markup(tr))
+            return
+        except Exception as e:
+            if "not modified" in str(e):
+                return
+            print(f"[painel] {e}")
+            if "not found" not in str(e) and "can't be edited" not in str(e):
+                return
+    r = send(text, panel_markup(tr))
+    tr["msg_id"] = r["result"]["message_id"]
+
+
+def start_tracking(st, sym, d=None):
+    if st.get("trade"):
+        send(f"Já estou acompanhando <b>{st['trade']['sym']}</b>. Use /parar antes de começar outro.")
+        return
+    a = analyze_symbol(sym)
+    if not a:
+        send(f"Sem dados suficientes para {html.escape(sym)}.")
+        return
+    d = d or a["best"]["dir"]
+    tr = trade.new_trade(sym, a, d, time.time())
+    st["trade"] = tr
+    try:
+        send_signal(st, sym, a, d, buttons_on=False)
+    except Exception as e:
+        print(f"[trade] cartão: {e}")
+    refresh_panel(st, tr, a["price"], time.time())
+    send("📌 Acompanhamento iniciado. Aviso quando surgir o <b>momento de entrada</b> e depois a cada TP ou SL"
+         + ("; os demais ativos ficam em pausa (/foco off muda isso)." if st["foco"] else "."))
+
+
+def stop_tracking(st, why="parado"):
+    tr = st.get("trade")
+    if not tr:
+        send("Não há trade em acompanhamento.")
+        return
+    tr.update(stage="fim", closed=why)
+    refresh_panel(st, tr, tr["entry_price"] or (tr["lo"] + tr["hi"]) / 2, time.time())
+    st["trades_done"] = (st["trades_done"] + [{"sym": tr["sym"], "dir": tr["dir"], "closed": why, "tp": tr["tp"], "ts": tr["ts"]}])[-50:]
+    st["trade"] = None
+    send(f"⏹ Acompanhamento de <b>{tr['sym']}</b> encerrado.")
+
+
+def check_trade(st):
+    tr = st.get("trade")
+    if not tr:
+        return
+    now = time.time()
+    c, fonte = datasrc.candles_for(tr["sym"])
+    if not c:
+        print(f"[trade] sem candles de {tr['sym']}")
+        return
+    a = signals.analyze(c)
+    for ev in trade.step(tr, c, a, now):
+        send(trade.event_text(tr, ev))
+    refresh_panel(st, tr, c[-1]["c"], now)
+    if tr["stage"] == "fim":
+        st["trades_done"] = (st["trades_done"] + [{"sym": tr["sym"], "dir": tr["dir"], "closed": tr["closed"],
+                                                   "tp": tr["tp"], "ts": tr["ts"]}])[-50:]
+        st["trade"] = None
 
 
 PRESESSIONS = [("Londres", 1.5), ("NY AM", 6.5)]  # envio 30 min antes (hora de Nova York)
@@ -576,6 +667,9 @@ HELP = ("Comandos:\n"
         "/filtro vies on — só a favor do viés 1h (também: killzone, noticias)\n"
         "/silenciar BTCUSD 4 — silencia por 4 h · /ativar BTCUSD\n"
         "/tps 3 — quantidade de alvos · /card on|off — imagem ou texto\n\n"
+        "<b>Acompanhar um trade</b>\n"
+        "/acompanhar XAUUSD — acompanha só esse ativo: avisa o momento de entrada e cada TP/SL (ou o botão 📌)\n"
+        "/trade — mostra o painel · /parar — encerra · /foco on|off — pausa os outros avisos\n\n"
         "<b>Resultados</b>\n"
         "/diario — últimos avisos e o que aconteceu\n"
         "/estatisticas — taxa de TP/SL por score, lado, killzone e ativo\n"
@@ -599,6 +693,10 @@ def handle_callback(st, cq):
             send_signal(st, sym, a, a["best"]["dir"], detalhe=True, buttons_on=False)
         else:
             send(f"Sem dados suficientes para {html.escape(sym)}.")
+    elif p[0] == "track" and sym:
+        start_tracking(st, sym, p[2] if len(p) > 2 and p[2] in ("alta", "baixa") else None)
+    elif p[0] == "untrack":
+        stop_tracking(st)
     elif p[0] == "mute" and sym:
         h = float(p[2]) if len(p) > 2 else 4
         st["muted"][sym] = int(time.time() + h * 3600)
@@ -729,6 +827,22 @@ def handle_commands(st):
         elif low.startswith("/ativar") and arg:
             st["muted"].pop(arg, None)
             send(f"🔔 {arg} voltou a avisar.")
+        elif low.startswith("/acompanhar") and arg:
+            ps = text.lower().split()[1:]
+            lado = {"compra": "alta", "venda": "baixa"}.get(ps[1]) if len(ps) > 1 else None
+            start_tracking(st, text.split()[1].upper(), lado)
+        elif low.startswith("/parar"):
+            stop_tracking(st)
+        elif low.startswith("/foco") and arg in ("ON", "OFF"):
+            st["foco"] = arg == "ON"
+            send("✅ Modo foco " + ("ligado: enquanto houver trade acompanhado, os outros avisos ficam em pausa."
+                                    if st["foco"] else "desligado: os outros avisos continuam normalmente."))
+        elif low.startswith("/trade"):
+            if st.get("trade"):
+                st["trade"]["msg_id"] = None
+                refresh_panel(st, st["trade"], st["trade"]["entry_price"] or (st["trade"]["lo"] + st["trade"]["hi"]) / 2, time.time())
+            else:
+                send("Não há trade em acompanhamento. Use /acompanhar SP500 ou o botão 📌 do aviso.")
         elif low.startswith("/diario") or low.startswith("/diário"):
             send(journal.diary_text(st["journal"]))
         elif low.startswith("/estat"):
@@ -756,7 +870,7 @@ def handle_commands(st):
 def main():
     st = load_state()
     signals.N_TPS = st["n_tps"]
-    for step in (handle_commands, check_prices, check_dividends, check_cvm, check_signals, check_presession):
+    for step in (handle_commands, check_trade, check_prices, check_dividends, check_cvm, check_signals, check_presession):
         try:
             step(st)
         except Exception as e:

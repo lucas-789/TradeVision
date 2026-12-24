@@ -444,7 +444,7 @@ def analyze(c_all, now=None):
                 "tps": tps[:n]}
 
     return {"candles": c_all[-96:], "cstart": max(0, len(c_all) - 96), "zones": zones, "sweeps": sweeps,
-            "ote": fib, "rvol": rvol, "recent": recent, "adr": adr, "adr_pct": adr_pct, "h1": h1[-60:], "pd": pd_zone, "plans": {d: make_plan(d) for d in ("alta", "baixa")}, "price": price, "bias": bias, "kz": kz, "asia": asia, "checks": checks, "scores": scores,
+            "ote": fib, "rvol": rvol, "atr15": a15, "nc": len(c), "recent": recent, "adr": adr, "adr_pct": adr_pct, "h1": h1[-60:], "pd": pd_zone, "plans": {d: make_plan(d) for d in ("alta", "baixa")}, "price": price, "bias": bias, "kz": kz, "asia": asia, "checks": checks, "scores": scores,
             "gates": gates, "best": {"dir": best, "score": scores[best], "gate": gates[best]},
             "refs": {d: refs(d) for d in checks}, "stale": now - last["t"] > 2 * 3600,
             "levels": levels}
