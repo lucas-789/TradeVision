@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798110810,
+ "last_cvm_check": 1798113303,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798110810,
+ "last_signal_scan": 1798113304,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1843,7 +1843,8 @@
  "presession": [
   "2026-12-23|Londres",
   "2026-12-23|NY AM",
-  "2026-12-24|Londres"
+  "2026-12-24|Londres",
+  "2026-12-24|NY AM"
  ],
  "news": {
   "ts": 1798104692,
