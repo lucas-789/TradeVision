@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798094707,
+ "last_cvm_check": 1798098711,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798091737,
+ "last_signal_scan": 1798098711,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1671,9 +1671,9 @@
    "sweep": 5.641600131988525,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [],
-   "last_ts": 1798080726
+   "last_ts": 1798097400
   },
   {
    "id": 1798052169,
