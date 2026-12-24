@@ -993,7 +993,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798079474,
+ "last_signal_scan": 1798080808,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1180,7 +1180,7 @@
    "tp": 2,
    "closed": null,
    "warned": [],
-   "last_ts": 1798078500
+   "last_ts": 1798079400
   },
   {
    "id": 1798011864,
@@ -1515,7 +1515,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798078500
+   "last_ts": 1798079400
   },
   {
    "id": 1798035781,
@@ -1725,7 +1725,7 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798078500
+   "last_ts": 1798079400
   },
   {
    "id": 1798066013,
@@ -1802,7 +1802,7 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798078500
+   "last_ts": 1798079400
   }
  ],
  "muted": {},
@@ -1869,5 +1869,8 @@
    }
   ],
   "manual": []
- }
+ },
+ "trade": null,
+ "trades_done": [],
+ "foco": true
 }
