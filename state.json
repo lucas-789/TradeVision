@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798197962,
+ "last_cvm_check": 1798200033,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798197962,
+ "last_signal_scan": 1798200034,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1879,7 +1879,7 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798196400
+   "last_ts": 1798199100
   },
   {
    "id": 1798174358,
@@ -1950,11 +1950,11 @@
     1655.9300537109375
    ],
    "sweep": null,
-   "filled": false,
+   "filled": true,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798197300
+   "last_ts": 1798199100
   }
  ],
  "muted": {},
@@ -2000,7 +2000,7 @@
   "2026-12-25|Londres"
  ],
  "news": {
-  "ts": 1798177147,
+  "ts": 1798200034,
   "events": [
    {
     "t": 1798032600,
