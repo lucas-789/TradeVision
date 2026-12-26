@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798255654,
+ "last_cvm_check": 1798258477,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798255654,
+ "last_signal_scan": 1798258478,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2029,9 +2029,9 @@
    "sweep": 49920.3515625,
    "filled": false,
    "tp": 0,
-   "closed": null,
+   "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798254000
+   "last_ts": 1798256700
   },
   {
    "id": 1798255654,
@@ -2052,11 +2052,11 @@
     1535.02001953125
    ],
    "sweep": 1579.0,
-   "filled": false,
-   "tp": 0,
+   "filled": true,
+   "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798254900
+   "last_ts": 1798256700
   }
  ],
  "muted": {},
