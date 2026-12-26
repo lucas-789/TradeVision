@@ -993,7 +993,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798278639,
+ "last_signal_scan": 1798280391,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2056,7 +2056,7 @@
    "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798277400
+   "last_ts": 1798279200
   },
   {
    "id": 1798271876,
@@ -2078,10 +2078,10 @@
    ],
    "sweep": null,
    "filled": true,
-   "tp": 0,
+   "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798277400
+   "last_ts": 1798279200
   }
  ],
  "muted": {},
