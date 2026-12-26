@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798268930,
+ "last_cvm_check": 1798271876,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798268930,
+ "last_signal_scan": 1798271876,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1003,7 +1003,7 @@
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1798052169,
   "BTCUSD|alta": 1798165389,
-  "BTCUSD|baixa": 1798253356,
+  "BTCUSD|baixa": 1798271876,
   "DXY|baixa": 1798020998,
   "DXY|alta": 1798035781,
   "USDBRL|alta": 1798049311,
@@ -2056,7 +2056,32 @@
    "tp": 1,
    "closed": null,
    "warned": [],
-   "last_ts": 1798267500
+   "last_ts": 1798270200
+  },
+  {
+   "id": 1798271876,
+   "sym": "BTCUSD",
+   "dir": "baixa",
+   "ts": 1798271876,
+   "score": 8,
+   "kz": "Londres",
+   "bias": "baixa",
+   "lo": 49156.87109375,
+   "hi": 49267.53962053572,
+   "mid": 49212.205357142855,
+   "sl": 49413.03822544643,
+   "risk": 200.83286830357247,
+   "tps": [
+    48712.1484375,
+    48174.48046875,
+    47630.96875
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798271100
   }
  ],
  "muted": {},
@@ -2105,7 +2130,7 @@
   "2026-12-25|Londres"
  ],
  "news": {
-  "ts": 1798247605,
+  "ts": 1798271876,
   "events": [
    {
     "t": 1798032600,
