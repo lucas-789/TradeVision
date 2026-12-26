@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798253356,
+ "last_cvm_check": 1798255654,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798253356,
+ "last_signal_scan": 1798255654,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1008,7 +1008,7 @@
   "DXY|alta": 1798035781,
   "USDBRL|alta": 1798049311,
   "XAGUSD|baixa": 1798004672,
-  "ETHUSD|baixa": 1798213709,
+  "ETHUSD|baixa": 1798255654,
   "MNQ1|alta": 1798011864,
   "MNQ1|baixa": 1798017973,
   "NVDA|alta": 1797606531,
@@ -2004,9 +2004,9 @@
    "sweep": null,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [],
-   "last_ts": 1798252200
+   "last_ts": 1798253100
   },
   {
    "id": 1798253356,
@@ -2031,7 +2031,32 @@
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798253100
+   "last_ts": 1798254000
+  },
+  {
+   "id": 1798255654,
+   "sym": "ETHUSD",
+   "dir": "baixa",
+   "ts": 1798255654,
+   "score": 9,
+   "kz": "Ásia",
+   "bias": "alta",
+   "lo": 1570.010009765625,
+   "hi": 1570.010009765625,
+   "mid": 1570.010009765625,
+   "sl": 1584.7642320905413,
+   "risk": 14.754222324916327,
+   "tps": [
+    1557.300048828125,
+    1547.280029296875,
+    1535.02001953125
+   ],
+   "sweep": 1579.0,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798254900
   }
  ],
  "muted": {},
