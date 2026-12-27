@@ -989,16 +989,16 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798361996,
+ "last_cvm_check": 1798364069,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798361996,
+ "last_signal_scan": 1798364070,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
   "XAUUSD|alta": 1798066013,
-  "ETHUSD|alta": 1798312011,
+  "ETHUSD|alta": 1798364070,
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1798052169,
@@ -2238,6 +2238,31 @@
    "closed": "nao_exec",
    "warned": [],
    "last_ts": 1798359300
+  },
+  {
+   "id": 1798364070,
+   "sym": "ETHUSD",
+   "dir": "alta",
+   "ts": 1798364070,
+   "score": 8,
+   "kz": "Londres",
+   "bias": "alta",
+   "lo": 1591.699951171875,
+   "hi": 1593.0999755859375,
+   "mid": 1592.3999633789062,
+   "sl": 1584.5267421177455,
+   "risk": 7.873221261160779,
+   "tps": [
+    1601.6400146484375,
+    1622.949951171875,
+    1648.3299560546875
+   ],
+   "sweep": null,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798363800
   }
  ],
  "muted": {},
