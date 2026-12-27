@@ -16,7 +16,7 @@
   "ITUB4": "ITAU UNIBANCO HOLDING",
   "MGLU3": "MAGAZINE LUIZA"
  },
- "last_update_id": 147440243,
+ "last_update_id": 147440249,
  "last_prices": {
   "SP500": 7430.28,
   "NASDAQ": 25231.25,
@@ -993,7 +993,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798397896,
+ "last_signal_scan": 1798399597,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1053,7 +1053,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1797991200
+   "last_ts": 1797991200,
+   "entry_price": 106.15482521057129,
+   "entry_ts": 1797988369,
+   "stage": "fim"
   },
   {
    "id": 1797988369,
@@ -1078,7 +1081,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1797988500
+   "last_ts": 1797988500,
+   "entry_price": 3618.4000244140625,
+   "entry_ts": 1797988369,
+   "stage": "fim"
   },
   {
    "id": 1797990168,
@@ -1103,7 +1109,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798011000
+   "last_ts": 1798011000,
+   "entry_price": 5.65515719141279,
+   "entry_ts": 1797990168,
+   "stage": "fim"
   },
   {
    "id": 1798001953,
@@ -1128,7 +1137,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798011000
+   "last_ts": 1798011000,
+   "entry_price": 27743.25,
+   "entry_ts": 1798001953,
+   "stage": "fim"
   },
   {
    "id": 1798004672,
@@ -1155,7 +1167,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798056900
+   "last_ts": 1798056900,
+   "entry_price": 41.32696342468262,
+   "entry_ts": 1798004672,
+   "stage": "fim"
   },
   {
    "id": 1798011864,
@@ -1180,7 +1195,10 @@
    "tp": 3,
    "closed": "tp_final",
    "warned": [],
-   "last_ts": 1798122600
+   "last_ts": 1798122600,
+   "entry_price": 27807.580357142855,
+   "entry_ts": 1798011864,
+   "stage": "fim"
   },
   {
    "id": 1798011864,
@@ -1205,7 +1223,10 @@
    "tp": 0,
    "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798016400
+   "last_ts": 1798016400,
+   "entry_price": 3612.2999267578125,
+   "entry_ts": null,
+   "stage": "fim"
   },
   {
    "id": 1798011864,
@@ -1230,7 +1251,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798032600
+   "last_ts": 1798032600,
+   "entry_price": 41.44000053405762,
+   "entry_ts": 1798011864,
+   "stage": "fim"
   },
   {
    "id": 1798017973,
@@ -1255,7 +1279,10 @@
    "tp": 0,
    "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798024500
+   "last_ts": 1798024500,
+   "entry_price": 106.18249893188477,
+   "entry_ts": null,
+   "stage": "fim"
   },
   {
    "id": 1798017973,
@@ -1280,7 +1307,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798036200
+   "last_ts": 1798036200,
+   "entry_price": 27850.818,
+   "entry_ts": 1798017973,
+   "stage": "fim"
   },
   {
    "id": 1798017973,
@@ -1305,7 +1335,10 @@
    "tp": 3,
    "closed": "tp_final",
    "warned": [],
-   "last_ts": 1798033500
+   "last_ts": 1798033500,
+   "entry_price": 3624.5999755859375,
+   "entry_ts": 1798017973,
+   "stage": "fim"
   },
   {
    "id": 1798017973,
@@ -1332,7 +1365,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798027200
+   "last_ts": 1798027200,
+   "entry_price": 5.656507270676749,
+   "entry_ts": 1798017973,
+   "stage": "fim"
   },
   {
    "id": 1798020998,
@@ -1359,7 +1395,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798031700
+   "last_ts": 1798031700,
+   "entry_price": 106.27499771118164,
+   "entry_ts": 1798020998,
+   "stage": "fim"
   },
   {
    "id": 1798028544,
@@ -1386,7 +1425,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798029900
+   "last_ts": 1798029900,
+   "entry_price": 5.6564072370529175,
+   "entry_ts": 1798028544,
+   "stage": "fim"
   },
   {
    "id": 1798032530,
@@ -1411,7 +1453,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798035300
+   "last_ts": 1798035300,
+   "entry_price": 40.35857050759452,
+   "entry_ts": 1798032530,
+   "stage": "fim"
   },
   {
    "id": 1798032530,
@@ -1436,7 +1481,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798032600
+   "last_ts": 1798032600,
+   "entry_price": 1515.6092485700335,
+   "entry_ts": 1798032530,
+   "stage": "fim"
   },
   {
    "id": 1798032530,
@@ -1463,7 +1511,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798034400
+   "last_ts": 1798034400,
+   "entry_price": 5.6624071427753995,
+   "entry_ts": 1798032530,
+   "stage": "fim"
   },
   {
    "id": 1798035781,
@@ -1490,7 +1541,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798046100
+   "last_ts": 1798046100,
+   "entry_price": 8.610000133514404,
+   "entry_ts": 1798035781,
+   "stage": "fim"
   },
   {
    "id": 1798035781,
@@ -1515,7 +1569,10 @@
    "tp": 0,
    "closed": "expirou",
    "warned": [],
-   "last_ts": 1798122600
+   "last_ts": 1798122600,
+   "entry_price": 106.39450073242188,
+   "entry_ts": 1798035781,
+   "stage": "fim"
   },
   {
    "id": 1798035781,
@@ -1542,7 +1599,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798047000
+   "last_ts": 1798047000,
+   "entry_price": 3605.882080078125,
+   "entry_ts": 1798035781,
+   "stage": "fim"
   },
   {
    "id": 1798038827,
@@ -1569,7 +1629,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798047000
+   "last_ts": 1798047000,
+   "entry_price": 136.27999877929688,
+   "entry_ts": 1798038827,
+   "stage": "fim"
   },
   {
    "id": 1798041510,
@@ -1596,7 +1659,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798046100
+   "last_ts": 1798046100,
+   "entry_price": 54.76500129699707,
+   "entry_ts": 1798041510,
+   "stage": "fim"
   },
   {
    "id": 1798041510,
@@ -1623,7 +1689,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798056000
+   "last_ts": 1798056000,
+   "entry_price": 24816.968052455355,
+   "entry_ts": 1798041510,
+   "stage": "fim"
   },
   {
    "id": 1798041510,
@@ -1648,7 +1717,10 @@
    "tp": 3,
    "closed": "tp_final",
    "warned": [],
-   "last_ts": 1798057800
+   "last_ts": 1798057800,
+   "entry_price": 41.151503871917726,
+   "entry_ts": 1798041510,
+   "stage": "fim"
   },
   {
    "id": 1798049311,
@@ -1673,7 +1745,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798097400
+   "last_ts": 1798097400,
+   "entry_price": 5.643634123325348,
+   "entry_ts": 1798049311,
+   "stage": "fim"
   },
   {
    "id": 1798052169,
@@ -1700,7 +1775,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798056900
+   "last_ts": 1798056900,
+   "entry_price": 3624.021309988839,
+   "entry_ts": 1798052169,
+   "stage": "fim"
   },
   {
    "id": 1798061377,
@@ -1725,7 +1803,10 @@
    "tp": 0,
    "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798089300
+   "last_ts": 1798089300,
+   "entry_price": 46815.744140625,
+   "entry_ts": null,
+   "stage": "fim"
   },
   {
    "id": 1798066013,
@@ -1750,7 +1831,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798069500
+   "last_ts": 1798069500,
+   "entry_price": 3640.7999267578125,
+   "entry_ts": 1798066013,
+   "stage": "fim"
   },
   {
    "id": 1798066013,
@@ -1775,7 +1859,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798073100
+   "last_ts": 1798073100,
+   "entry_price": 42.255001068115234,
+   "entry_ts": 1798066013,
+   "stage": "fim"
   },
   {
    "id": 1798068203,
@@ -1802,7 +1889,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798089300
+   "last_ts": 1798089300,
+   "entry_price": 1523.2799682617188,
+   "entry_ts": 1798068203,
+   "stage": "fim"
   },
   {
    "id": 1798135434,
@@ -1825,9 +1915,12 @@
    "sweep": null,
    "filled": false,
    "tp": 0,
-   "closed": null,
+   "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798135200
+   "last_ts": 1798135200,
+   "entry_price": 142.44646508353097,
+   "entry_ts": null,
+   "stage": "fim"
   },
   {
    "id": 1798145185,
@@ -1852,7 +1945,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798150500
+   "last_ts": 1798150500,
+   "entry_price": 1543.10498046875,
+   "entry_ts": 1798145185,
+   "stage": "fim"
   },
   {
    "id": 1798165389,
@@ -1879,7 +1975,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798252200
+   "last_ts": 1798252200,
+   "entry_price": 49336.45033482143,
+   "entry_ts": 1798165389,
+   "stage": "fim"
   },
   {
    "id": 1798174358,
@@ -1904,7 +2003,10 @@
    "tp": 0,
    "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798184700
+   "last_ts": 1798184700,
+   "entry_price": 1560.6060137067523,
+   "entry_ts": null,
+   "stage": "fim"
   },
   {
    "id": 1798187694,
@@ -1929,7 +2031,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798193700
+   "last_ts": 1798193700,
+   "entry_price": 1587.2028372628347,
+   "entry_ts": 1798187694,
+   "stage": "fim"
   },
   {
    "id": 1798197962,
@@ -1954,7 +2059,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798203600
+   "last_ts": 1798203600,
+   "entry_price": 1604.2239467075892,
+   "entry_ts": 1798197962,
+   "stage": "fim"
   },
   {
    "id": 1798213709,
@@ -1981,7 +2089,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798217100
+   "last_ts": 1798217100,
+   "entry_price": 1569.2949829101562,
+   "entry_ts": 1798213709,
+   "stage": "fim"
   },
   {
    "id": 1798238214,
@@ -2006,7 +2117,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798253100
+   "last_ts": 1798253100,
+   "entry_price": 1588.7250366210938,
+   "entry_ts": 1798238214,
+   "stage": "fim"
   },
   {
    "id": 1798253356,
@@ -2031,7 +2145,10 @@
    "tp": 0,
    "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798256700
+   "last_ts": 1798256700,
+   "entry_price": 49750.4296875,
+   "entry_ts": null,
+   "stage": "fim"
   },
   {
    "id": 1798255654,
@@ -2056,7 +2173,10 @@
    "tp": 1,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798308000
+   "last_ts": 1798308000,
+   "entry_price": 1570.010009765625,
+   "entry_ts": 1798255654,
+   "stage": "fim"
   },
   {
    "id": 1798271876,
@@ -2081,7 +2201,10 @@
    "tp": 1,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798291800
+   "last_ts": 1798291800,
+   "entry_price": 49212.205357142855,
+   "entry_ts": 1798271876,
+   "stage": "fim"
   },
   {
    "id": 1798293161,
@@ -2106,7 +2229,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798308000
+   "last_ts": 1798308000,
+   "entry_price": 49372.5703125,
+   "entry_ts": 1798293161,
+   "stage": "fim"
   },
   {
    "id": 1798312011,
@@ -2131,7 +2257,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798319700
+   "last_ts": 1798319700,
+   "entry_price": 1573.3099975585938,
+   "entry_ts": 1798312011,
+   "stage": "fim"
   },
   {
    "id": 1798321467,
@@ -2158,7 +2287,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798336800
+   "last_ts": 1798336800,
+   "entry_price": 1571.7950439453125,
+   "entry_ts": 1798321467,
+   "stage": "fim"
   },
   {
    "id": 1798336920,
@@ -2185,7 +2317,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798354800
+   "last_ts": 1798354800,
+   "entry_price": 49286.580078125,
+   "entry_ts": 1798336920,
+   "stage": "fim"
   },
   {
    "id": 1798339729,
@@ -2212,7 +2347,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798356600
+   "last_ts": 1798356600,
+   "entry_price": 1578.5521240234375,
+   "entry_ts": 1798339729,
+   "stage": "fim"
   },
   {
    "id": 1798356802,
@@ -2237,7 +2375,10 @@
    "tp": 0,
    "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798359300
+   "last_ts": 1798359300,
+   "entry_price": 49396.65862165179,
+   "entry_ts": null,
+   "stage": "fim"
   },
   {
    "id": 1798364070,
@@ -2262,7 +2403,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798378200
+   "last_ts": 1798378200,
+   "entry_price": 1592.3999633789062,
+   "entry_ts": 1798364070,
+   "stage": "fim"
   },
   {
    "id": 1798374659,
@@ -2287,7 +2431,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798378200
+   "last_ts": 1798378200,
+   "entry_price": 49674.10546875,
+   "entry_ts": 1798374659,
+   "stage": "fim"
   },
   {
    "id": 1798380282,
@@ -2314,7 +2461,10 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798381800
+   "last_ts": 1798381800,
+   "entry_price": 49727.458984375,
+   "entry_ts": 1798380282,
+   "stage": "fim"
   },
   {
    "id": 1798380282,
@@ -2339,7 +2489,10 @@
    "tp": 0,
    "closed": "sl",
    "warned": [],
-   "last_ts": 1798380900
+   "last_ts": 1798380900,
+   "entry_price": 1589.2850341796875,
+   "entry_ts": 1798380282,
+   "stage": "fim"
   }
  ],
  "muted": {},
@@ -2402,5 +2555,16 @@
  "trades_done": [],
  "foco": true,
  "rmin": 0.0,
- "be": false
+ "be": false,
+ "quiet": null,
+ "held": [],
+ "notif": "essencial",
+ "custo": 0.0,
+ "smt": false,
+ "seletivo": false,
+ "calib": {},
+ "real": [],
+ "weekly": [
+  "2026-52"
+ ]
 }
