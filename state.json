@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798359470,
+ "last_cvm_check": 1798361996,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798359471,
+ "last_signal_scan": 1798361996,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2235,9 +2235,9 @@
    "sweep": 49300.0,
    "filled": false,
    "tp": 0,
-   "closed": null,
+   "closed": "nao_exec",
    "warned": [],
-   "last_ts": 1798358400
+   "last_ts": 1798359300
   }
  ],
  "muted": {},
@@ -2286,27 +2286,12 @@
   "2026-12-25|Londres"
  ],
  "news": {
-  "ts": 1798339729,
+  "ts": 1798361996,
   "events": [
    {
-    "t": 1798032600,
-    "title": "GDP m/m",
-    "cur": "CAD"
-   },
-   {
-    "t": 1798032600,
-    "title": "Core PCE Price Index m/m",
+    "t": 1798657200,
+    "title": "FOMC Meeting Minutes",
     "cur": "USD"
-   },
-   {
-    "t": 1798032600,
-    "title": "Final GDP q/q",
-    "cur": "USD"
-   },
-   {
-    "t": 1798083840,
-    "title": "BOJ Gov Ueda Speaks",
-    "cur": "JPY"
    }
   ],
   "manual": []
