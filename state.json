@@ -993,7 +993,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798405770,
+ "last_signal_scan": 1798407559,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2605,7 +2605,7 @@
   "2026-12-25|Londres"
  ],
  "news": {
-  "ts": 1798384198,
+  "ts": 1798407559,
   "events": [
    {
     "t": 1798657200,
