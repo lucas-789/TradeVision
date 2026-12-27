@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798377918,
+ "last_cvm_check": 1798380282,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798377919,
+ "last_signal_scan": 1798380282,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1003,12 +1003,12 @@
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1798052169,
   "BTCUSD|alta": 1798374659,
-  "BTCUSD|baixa": 1798336920,
+  "BTCUSD|baixa": 1798380282,
   "DXY|baixa": 1798020998,
   "DXY|alta": 1798035781,
   "USDBRL|alta": 1798049311,
   "XAGUSD|baixa": 1798004672,
-  "ETHUSD|baixa": 1798339729,
+  "ETHUSD|baixa": 1798380282,
   "MNQ1|alta": 1798011864,
   "MNQ1|baixa": 1798017973,
   "NVDA|alta": 1797606531,
@@ -2260,9 +2260,9 @@
    "sweep": null,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [],
-   "last_ts": 1798376400
+   "last_ts": 1798378200
   },
   {
    "id": 1798374659,
@@ -2283,11 +2283,61 @@
     50631.30078125
    ],
    "sweep": null,
+   "filled": true,
+   "tp": 0,
+   "closed": "sl",
+   "warned": [],
+   "last_ts": 1798378200
+  },
+  {
+   "id": 1798380282,
+   "sym": "BTCUSD",
+   "dir": "baixa",
+   "ts": 1798380282,
+   "score": 10,
+   "kz": "NY AM",
+   "bias": "alta",
+   "lo": 49659.30859375,
+   "hi": 49795.609375,
+   "mid": 49727.458984375,
+   "sl": 49848.25599888393,
+   "risk": 120.79701450892753,
+   "tps": [
+    49300.0,
+    49134.96875,
+    48983.921875
+   ],
+   "sweep": 49690.98828125,
    "filled": false,
    "tp": 0,
    "closed": null,
    "warned": [],
-   "last_ts": 1798376400
+   "last_ts": 1798380000
+  },
+  {
+   "id": 1798380282,
+   "sym": "ETHUSD",
+   "dir": "baixa",
+   "ts": 1798380282,
+   "score": 10,
+   "kz": "NY AM",
+   "bias": "alta",
+   "lo": 1587.0400390625,
+   "hi": 1591.530029296875,
+   "mid": 1589.2850341796875,
+   "sl": 1595.2331760951452,
+   "risk": 5.948141915457654,
+   "tps": [
+    1575.1800537109375,
+    1566.25,
+    1554.699951171875
+   ],
+   "sweep": 1587.0799560546875,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798380000
   }
  ],
  "muted": {},
