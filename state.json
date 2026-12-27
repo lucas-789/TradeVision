@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798353127,
+ "last_cvm_check": 1798356801,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798353127,
+ "last_signal_scan": 1798356802,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1002,7 +1002,7 @@
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1798052169,
-  "BTCUSD|alta": 1798165389,
+  "BTCUSD|alta": 1798356802,
   "BTCUSD|baixa": 1798336920,
   "DXY|baixa": 1798020998,
   "DXY|alta": 1798035781,
@@ -2181,11 +2181,11 @@
    "sweep": 49308.71875,
    "filled": true,
    "tp": 0,
-   "closed": null,
+   "closed": "sl",
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798352100
+   "last_ts": 1798354800
   },
   {
    "id": 1798339729,
@@ -2212,7 +2212,32 @@
    "warned": [
     "sweep"
    ],
-   "last_ts": 1798352100
+   "last_ts": 1798355700
+  },
+  {
+   "id": 1798356802,
+   "sym": "BTCUSD",
+   "dir": "alta",
+   "ts": 1798356802,
+   "score": 11,
+   "kz": "Londres",
+   "bias": "alta",
+   "lo": 49350.15708705357,
+   "hi": 49443.16015625,
+   "mid": 49396.65862165179,
+   "sl": 49190.198451450895,
+   "risk": 206.46017020089494,
+   "tps": [
+    49690.98828125,
+    49919.21875,
+    50070.12890625
+   ],
+   "sweep": 49300.0,
+   "filled": false,
+   "tp": 0,
+   "closed": null,
+   "warned": [],
+   "last_ts": 1798356600
   }
  ],
  "muted": {},
