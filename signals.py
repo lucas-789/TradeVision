@@ -17,6 +17,7 @@ NY = ZoneInfo("America/New_York")
 UA = {"User-Agent": "Mozilla/5.0"}
 LTF = 900  # segundos de cada vela do LTF (15m)
 MAXSCORE = 15
+SMT_W = 0  # peso da divergência SMT no score (0 = só informativo); o bot liga com /smt on
 N_TPS = 3  # quantidade de alvos no plano (1 a 9); o bot ajusta pelo /tps
 
 # (nome, hora inicial, hora final) em horário de Nova York
@@ -27,6 +28,46 @@ KILLZONES = [
     ("Fecho de Londres", 10, 12),
     ("NY PM", 13.5, 16),
 ]
+
+
+SILVER_BULLET = [("Silver Bullet Londres", 3, 4), ("Silver Bullet NY AM", 10, 11), ("Silver Bullet NY PM", 14, 15)]
+
+
+def set_smt(on):
+    global SMT_W, MAXSCORE
+    SMT_W = 1 if on else 0
+    MAXSCORE = 15 + SMT_W
+
+
+def silver_bullet(ts):
+    t = datetime.fromtimestamp(ts, NY)
+    h = t.hour + t.minute / 60
+    for name, a, b in SILVER_BULLET:
+        if a <= h < b:
+            return name
+    return None
+
+
+def smt_divergence(ca, cb, na, nb, now, recent=8, lookback=48):
+    """SMT: ativos correlacionados divergem numa nova mínima/máxima (um rompe, o outro não)."""
+    A = {x["t"]: x for x in ca if x["t"] + LTF <= now}
+    B = {x["t"]: x for x in cb if x["t"] + LTF <= now}
+    ts = sorted(set(A) & set(B))[-lookback:]
+    if len(ts) < 30:
+        return None
+    rec, prior = ts[-recent:], ts[:-recent]
+    out = []
+    for kind, f, g in (("alta", "l", min), ("baixa", "h", max)):
+        ra, rb = g(A[t][f] for t in rec), g(B[t][f] for t in rec)
+        pa, pb = g(A[t][f] for t in prior), g(B[t][f] for t in prior)
+        new = (lambda r, p: r < p) if kind == "alta" else (lambda r, p: r > p)
+        na_, nb_ = new(ra, pa), new(rb, pb)
+        if na_ != nb_:
+            quem, outro = (na, nb) if na_ else (nb, na)
+            tx = max(rec, key=lambda t: (A[t][f] if na_ else B[t][f]) * (-1 if kind == "alta" else 1))
+            out.append({"dir": kind, "t": tx, "par": nb if na == quem else na,
+                        "txt": f"{quem} fez nova {'mínima' if kind == 'alta' else 'máxima'} e {outro} não"})
+    return max(out, key=lambda o: o["t"]) if out else None
 
 
 # ---------------------------------------------------------------- utilidades
@@ -322,7 +363,7 @@ def candle_signal(c):
 
 
 # ---------------------------------------------------------------- análise completa
-def analyze(c_all, now=None):
+def analyze(c_all, now=None, partner=None, name=""):
     now = now or time.time()
     c = [x for x in c_all if x["t"] + LTF <= now]
     if len(c) < 120:
@@ -370,10 +411,13 @@ def analyze(c_all, now=None):
     eq = (max(d["h"] for d in rng5) + min(d["l"] for d in rng5)) / 2
     pd_zone = "premium" if price > eq else "desconto"
     kz = killzone(last["t"])
+    sb = silver_bullet(last["t"])
+    smt = smt_divergence(c_all, partner[1], name, partner[0], now) if partner and partner[1] else None
     cs = candle_signal(c)
 
     ctx = dict(bias=bias, sweeps=sweeps, recent=recent, zones=zones, fib=fib, pd=pd_zone, kz=kz,
-               adr=adr, adr_pct=adr_pct, rvol=rvol, judas=judas, cs=cs)
+               adr=adr, adr_pct=adr_pct, rvol=rvol, judas=judas, cs=cs, sb=sb, smt=smt,
+               partner=partner[0] if partner else None)
     checks = {d: build_checks(d, ctx) for d in ("alta", "baixa")}
     scores = {d: sum(t[0] for t in checks[d] if t[1]) for d in checks}
 
@@ -443,7 +487,7 @@ def analyze(c_all, now=None):
         return {"entry_lo": e_lo, "entry_hi": e_hi, "sl": sl, "sl_src": src, "mid": mid, "risk": risk,
                 "tps": tps[:n]}
 
-    return {"candles": c_all[-96:], "cstart": max(0, len(c_all) - 96), "zones": zones, "sweeps": sweeps,
+    return {"smt": smt, "candles": c_all[-96:], "cstart": max(0, len(c_all) - 96), "zones": zones, "sweeps": sweeps,
             "ote": fib, "rvol": rvol, "atr15": a15, "nc": len(c), "recent": recent, "adr": adr, "adr_pct": adr_pct, "h1": h1[-60:], "pd": pd_zone, "plans": {d: make_plan(d) for d in ("alta", "baixa")}, "price": price, "bias": bias, "kz": kz, "asia": asia, "checks": checks, "scores": scores,
             "gates": gates, "best": {"dir": best, "score": scores[best], "gate": gates[best]},
             "refs": {d: refs(d) for d in checks}, "stale": now - last["t"] > 2 * 3600,
@@ -479,6 +523,12 @@ def build_checks(d, x):
     cs = x["cs"]
     out.append((1, bool(cs and cs[0] == d), f"Price action: {cs[1]}" if cs and cs[0] == d
                 else "Price action: sem rejeição/engolfo", "gatilho", ""))
+    sm = x["smt"]
+    if sm and sm["dir"] == d:
+        smt_item = (SMT_W, True, f"SMT: {sm['txt']}", "gatilho", "")
+    else:
+        smt_item = (SMT_W, False, f"SMT: sem divergência com {x['partner']}" if x["partner"] else "SMT: sem ativo correlato na lista",
+                    "gatilho", "")
 
     parts = []
     for z in x["zones"]["fvg"]:
@@ -512,8 +562,8 @@ def build_checks(d, x):
                 else f"Judas/PO3: {j['estado']}" if j else "Judas/PO3: sem range da Ásia (ativo sem sessão 24h)",
                 "contexto", f"Judas Swing de {d} ({j['estado']})" if j and j["dir"] == d else ""))
 
-    out.append((1, x["kz"] is not None, f"Killzone ativa: {x['kz']}" if x["kz"] else "Fora de killzone",
-                "contexto", f"killzone {x['kz']}"))
+    kzt = f"Killzone ativa: {x['kz']}" + (f" · {x['sb']}" if x["sb"] else "") if x["kz"] else "Fora de killzone"
+    out.append((1, x["kz"] is not None, kzt, "contexto", f"killzone {x['kz']}" + (f" ({x['sb']})" if x["sb"] else "")))
 
     p = x["adr_pct"]
     if p is None:
@@ -525,11 +575,12 @@ def build_checks(d, x):
     rv = x["rvol"]
     out.append((1, bool(rv and rv >= 1.3), f"Volume relativo {rv:.1f}x".replace(".", ",") if rv else "Volume indisponível",
                 "contexto", f"volume {rv:.1f}x".replace(".", ",") if rv else ""))
+    out.append(smt_item)
     return out
 
 
 LABELS = ["viés 1h", "varredura de liquidez", "MSS/BOS", "price action", "zona (FVG/OB/Breaker)",
-          "Fibonacci na OTE", "premium/desconto", "Judas/PO3", "killzone", "ADR", "volume"]
+          "Fibonacci na OTE", "premium/desconto", "Judas/PO3", "killzone", "ADR", "volume", "SMT"]
 
 
 # ---------------------------------------------------------------- texto

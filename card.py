@@ -12,7 +12,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-from signals import MAXSCORE, fmtp, pct_from
+import signals as S
+from signals import fmtp, pct_from
 
 BRT = ZoneInfo("America/Sao_Paulo")
 BG, PANEL, TXT, DIM = "#0b0e14", "#131a26", "#e8ecf3", "#7d8798"
@@ -74,7 +75,7 @@ def render(sym, a, d, aviso=""):
     axh.text(0.012 * (len(sym) + 2) + 0.17, 0.60, "COMPRA" if buy else "VENDA", color=BG, fontsize=15,
              fontweight="bold", va="center", bbox=dict(boxstyle="round,pad=0.45", fc=accent, ec="none"))
     axh.text(1.0, 0.66, fmtp(a["price"]), color=TXT, fontsize=24, fontweight="bold", ha="right", va="center")
-    axh.text(1.0, 0.22, f"score {a['scores'][d]}/{MAXSCORE}", color=LIME, fontsize=14, fontweight="bold",
+    axh.text(1.0, 0.22, f"score {a['scores'][d]}/{S.MAXSCORE}", color=LIME, fontsize=14, fontweight="bold",
              ha="right", va="center")
     vela = datetime.fromtimestamp(cs_all[-1]["t"], BRT).strftime("%H:%M")
     gerado = datetime.fromtimestamp(a.get("gerado") or time.time(), BRT).strftime("%H:%M")
@@ -178,8 +179,9 @@ def render(sym, a, d, aviso=""):
     for sp in axp.spines.values():
         sp.set_color(GRID)
     axp.text(0.03, 0.93, "CONFLUÊNCIAS", color=DIM, fontsize=10, fontweight="bold", va="center")
+    passo = 0.066 if len(a["checks"][d]) > 11 else 0.0715
     for i, t in enumerate(a["checks"][d]):
-        y = 0.83 - i * 0.0715
+        y = 0.83 - i * passo
         ok = t[1]
         axp.text(0.03, y, "✔" if ok else "–", color=GREEN if ok else "#46506a", fontsize=11, va="center",
                  fontweight="bold")

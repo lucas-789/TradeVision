@@ -66,3 +66,8 @@ def today_list(st, now):
     d = datetime.fromtimestamp(now, BRT).date()
     ev = [e for e in _all(st) if e["cur"] == "USD" and datetime.fromtimestamp(e["t"], BRT).date() == d]
     return sorted(ev, key=lambda e: e["t"])
+
+
+def next_event(st, now, horizon_h=8):
+    evs = [e for e in _all(st) if e["cur"] == "USD" and 0 <= e["t"] - now <= horizon_h * 3600]
+    return min(evs, key=lambda e: e["t"]) if evs else None

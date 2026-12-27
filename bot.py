@@ -72,6 +72,15 @@ def load_state():
     st.setdefault("foco", True)
     st.setdefault("rmin", float(cfg.get("signals", {}).get("rmin", 0.0)))
     st.setdefault("be", False)
+    st.setdefault("quiet", None)
+    st.setdefault("held", [])
+    st.setdefault("notif", "essencial")
+    st.setdefault("custo", 0.0)
+    st.setdefault("smt", False)
+    st.setdefault("seletivo", False)
+    st.setdefault("calib", {})
+    st.setdefault("real", [])
+    st.setdefault("weekly", [])
     st.setdefault("muted", {})
     st.setdefault("filters", {"vies": False, "killzone": False, "noticias": False})
     st.setdefault("min_scores", {})
@@ -80,6 +89,7 @@ def load_state():
     st.setdefault("presession", [])
     st.setdefault("news", {"ts": 0, "events": []})
     st["news"]["manual"] = news.manual_events(cfg.get("noticias_manuais"))
+    journal.migrate(st["journal"])
     return st
 
 
@@ -120,6 +130,34 @@ def buttons(sym, d=None):
         [{"text": "🔇 Silenciar 4h", "callback_data": f"mute|{sym}|4"},
          {"text": "Score +1", "callback_data": f"score|{sym}|1"},
          {"text": "Score −1", "callback_data": f"score|{sym}|-1"}]]}
+
+
+# ---------- silêncio noturno ----------
+def quiet_now(st, now):
+    q = st.get("quiet")
+    if not q:
+        return False
+    h = datetime.fromtimestamp(now, news.BRT).hour
+    a, z = q
+    return (a <= h < z) if a < z else (h >= a or h < z)
+
+
+def hold(st, text):
+    st["held"] = (st["held"] + [text])[-40:]
+
+
+def notify(st, text, now=None):
+    """Mensagem automática: fica retida durante o silêncio noturno."""
+    if quiet_now(st, now or time.time()):
+        hold(st, text)
+    else:
+        send(text)
+
+
+def flush_held(st):
+    if st["held"] and not quiet_now(st, time.time()):
+        send("🌙 <b>Enquanto você estava em silêncio</b>\n\n" + "\n\n".join(st["held"][-25:]))
+        st["held"] = []
 
 
 # ---------- saúde: avisa quando os dados falham ----------
@@ -270,7 +308,7 @@ def check_prices(st):
     if focus_sym(st):
         return  # modo foco: só o trade acompanhado
     last = st["last_prices"]
-    failed = []
+    failed, linhas = [], []
     for sym in st["watchlist"]:
         q = get_quote(sym)
         if not q or q.get("regularMarketPrice") is None:
@@ -293,13 +331,10 @@ def check_prices(st):
         last[sym] = price
         st["last_alert_ts"][sym] = int(time.time())
         dia = q.get("regularMarketChangePercent")
-        titulo = "📈 <b>Alerta de Alta!</b>" if delta > 0 else "📉 <b>Alerta de Baixa!</b>"
-        verbo = "subiu" if delta > 0 else "caiu"
-        msg = (f"{titulo}\nO ativo <b>{sym}</b> {verbo} {pct(delta)} desde o último aviso\n"
-               f"💰 {money(old, cur)} → <b>{money(price, cur)}</b>")
-        if dia is not None:
-            msg += f"\n📊 No dia: {pct(dia)}"
-        send(msg)
+        linhas.append(f"{'▲' if delta > 0 else '▼'} <b>{sym}</b> {pct(delta)} · {money(old, cur)} → <b>{money(price, cur)}</b>"
+                      + (f" · dia {pct(dia)}" if dia is not None else ""))
+    if linhas:
+        notify(st, "📊 <b>Variações de preço</b>\n" + "\n".join(linhas))
     report_health(st, "cotacoes", failed, len(st["watchlist"]), "cotações")
 
 
@@ -406,11 +441,32 @@ def check_cvm(st):
 
 
 # ---------- gatilhos ICT / Smart Money ----------
+PAIRS = {"SP500": "NASDAQ", "NASDAQ": "SP500", "XAUUSD": "XAGUSD", "XAGUSD": "XAUUSD",
+         "BTCUSD": "ETHUSD", "ETHUSD": "BTCUSD"}  # pares correlatos para a divergência SMT
+
+
+def get_candles(sym, cache):
+    if sym not in cache:
+        cache[sym] = datasrc.candles_for(sym)
+    return cache[sym]
+
+
+def analyze_with_partner(sym, c, cache):
+    p = PAIRS.get(sym.upper())
+    partner = None
+    if p:
+        pc, _ = get_candles(p, cache)
+        if pc:
+            partner = (p, pc)
+    return signals.analyze(c, partner=partner, name=sym)
+
+
 def analyze_symbol(sym):
-    c, fonte = datasrc.candles_for(sym)
+    cache = {}
+    c, fonte = get_candles(sym, cache)
     if not c:
         return None
-    a = signals.analyze(c)
+    a = analyze_with_partner(sym, c, cache)
     if a:
         a["fonte"], a["gerado"] = fonte, time.time()
     return a
@@ -429,6 +485,30 @@ def should_scan(st, now):
     return last < quarter_start and now >= quarter_start + 45
 
 
+APLUS = {"score": 9, "rmin": 1.0, "n_min": 12, "margem": 0.05}  # critérios do modo seletivo (A+)
+
+
+def aplus_status(st, sym, a, d, now):
+    """Modo seletivo: lista o que falta para o setup ser A+ (vazio = aprovado)."""
+    falta = []
+    if a["scores"][d] < max(APLUS["score"], st["min_scores"].get(sym, st["min_score"])):
+        falta.append(f"score {a['scores'][d]} abaixo de {APLUS['score']}")
+    if a["bias"] != d:
+        falta.append("viés de 1h não está a favor")
+    if not a["kz"]:
+        falta.append("fora de killzone")
+    if journal.plan_r1(a, d) < APLUS["rmin"]:
+        falta.append(f"TP1 abaixo de {APLUS['rmin']:g}R")
+    if news.near(st, now):
+        falta.append("notícia de alto impacto por perto")
+    cal = st["calib"].get(sym)
+    if not cal or cal["n"] < APLUS["n_min"]:
+        falta.append(f"histórico de 60 dias insuficiente (n={cal['n'] if cal else 0}, mínimo {APLUS['n_min']})")
+    elif cal["exp"] <= 0 or cal["tp1"] < cal["be"] + APLUS["margem"]:
+        falta.append("histórico de 60 dias desfavorável nesse ativo")
+    return falta
+
+
 def check_signals(st):
     """Acompanha os avisos abertos (diário) e avisa novos gatilhos (ver should_scan para a cadência)."""
     now = time.time()
@@ -438,10 +518,10 @@ def check_signals(st):
     news.refresh(st, now)
     open_syms = sorted({e["sym"] for e in st["journal"] if not e["closed"]})
     syms = list(dict.fromkeys(st["watchlist"] + open_syms))
-    failed = []
+    failed, linhas, cache = [], [], {}
     for sym in syms:
         try:
-            c, fonte = datasrc.candles_for(sym)
+            c, fonte = get_candles(sym, cache)
             if not c:
                 failed.append(sym)
                 st["fail_count"][sym] = st["fail_count"].get(sym, 0) + 1
@@ -450,13 +530,13 @@ def check_signals(st):
                          f"ou a fonte não cobre esse ativo. Se quiser tirar da lista: /remover {sym}")
                 continue
             st["fail_count"][sym] = 0
+            a = analyze_with_partner(sym, c, cache)
             for e in [e for e in st["journal"] if e["sym"] == sym and not e["closed"]]:
-                for ev in journal.evaluate(e, c, now=now):
-                    if not focus_sym(st):
-                        send(journal.event_text(e, ev))
+                for ev in journal.evaluate(e, c, a, now=now, rmin=st["rmin"], be=st["be"]):
+                    if not focus_sym(st) and (st["notif"] == "completo" or journal.essential(e, ev)):
+                        linhas.append(journal.line(e, ev))
             if sym not in st["watchlist"] or st["muted"].get(sym, 0) > now or focus_sym(st):
                 continue
-            a = signals.analyze(c)
             if not a or a["stale"]:
                 continue
             a["fonte"], a["gerado"] = fonte, now
@@ -474,13 +554,50 @@ def check_signals(st):
             k = f"{sym}|{d}"
             if now - st["signal_ts"].get(k, 0) < st["signal_cooldown_h"] * 3600:
                 continue
+            aviso = news.warning(st, now)
+            if st["seletivo"]:
+                if aplus_status(st, sym, a, d, now):
+                    continue
+                cal = st["calib"][sym]
+                aviso = (f"⭐ A+ · histórico 60d (n={cal['n']}): TP1 {cal['tp1'] * 100:.0f}% · médio "
+                         + f"{cal['exp']:+.2f}R".replace(".", ",") + (aviso and f"\n{aviso}"))
             st["signal_ts"][k] = int(now)
-            send_signal(st, sym, a, d, aviso=news.warning(st, now))
             st["journal"].append(journal.new_entry(sym, a, d, ts=now))
+            if quiet_now(st, now):
+                p = a["plans"][d]
+                hold(st, f"🎯 <b>{sym}</b> {'compra' if d == 'alta' else 'venda'} {a['scores'][d]}/{signals.MAXSCORE} "
+                         f"às {datetime.fromtimestamp(now, news.BRT):%H:%M}: entrada {signals.fmtp(p['entry_lo'])}–{signals.fmtp(p['entry_hi'])} "
+                         f"· SL {signals.fmtp(p['sl'])} · TP1 {signals.fmtp(p['tps'][0][0])} (use /analise {sym})")
+            else:
+                send_signal(st, sym, a, d, aviso=aviso)
         except Exception as e:
             print(f"[signals] {sym}: {e}")
+    if linhas:
+        notify(st, "📒 <b>Acompanhamento dos avisos</b>\n" + "\n".join(linhas), now)
     st["journal"] = st["journal"][-journal.MAX_ENTRIES:]
     report_health(st, "candles", failed, len(syms), "candles de 15 min")
+
+
+def check_calib(st):
+    """Modo seletivo: calibra UM ativo por execução, com um backtest de 60 dias nas regras A+."""
+    if not st["seletivo"] or st.get("trade"):
+        return
+    now = time.time()
+    due = [s for s in st["watchlist"] if now - st["calib"].get(s, {}).get("ts", 0) > 24 * 3600]
+    if not due:
+        return
+    sym = due[0]
+    c, _ = datasrc.candles_for(sym, rng="60d", fallback=False)
+    if not c:
+        st["calib"][sym] = {"ts": int(now) - 20 * 3600, "n": 0, "tp1": 0, "exp": 0, "be": 1, "avg_r1": 0}
+        return
+    p = PAIRS.get(sym.upper())
+    pc = datasrc.candles_for(p, rng="60d", fallback=False)[0] if p else None
+    ent, info = backtest.run(sym, c, max(APLUS["score"], st["min_scores"].get(sym, st["min_score"])),
+                             {"vies": True, "killzone": True}, budget_s=100, rmin=APLUS["rmin"], be=st["be"],
+                             partner=pc, pname=p or "")
+    sm = journal.summary(ent, st["custo"])
+    st["calib"][sym] = {"ts": int(now), "n": sm["n"], "tp1": sm["tp1"], "exp": sm["exp"], "be": sm["be"], "avg_r1": sm["avg_r1"]}
 
 
 def send_signal(st, sym, a, d, detalhe=False, aviso="", buttons_on=True):
@@ -512,7 +629,13 @@ def panel_markup(tr):
 
 
 def refresh_panel(st, tr, price, now):
-    text = trade.panel(tr, price, now, be=st["be"], foco=st["foco"])
+    prox = news.next_event(st, now)
+    noticia = ""
+    if prox:
+        mins = int((prox["t"] - now) / 60)
+        quando = f"em {mins} min" if mins < 90 else f"em {mins // 60}h{mins % 60:02d}"
+        noticia = f"📰 Próxima notícia de alto impacto: {prox['title']} ({prox['cur']}) às {datetime.fromtimestamp(prox['t'], news.BRT):%H:%M}, {quando}"
+    text = trade.panel(tr, price, now, be=st["be"], foco=st["foco"], noticia=noticia)
     if tr.get("msg_id"):
         try:
             tg("editMessageText", chat_id=CHAT_ID, message_id=tr["msg_id"], text=text, parse_mode="HTML",
@@ -560,6 +683,44 @@ def stop_tracking(st, why="parado"):
     send(f"⏹ Acompanhamento de <b>{tr['sym']}</b> encerrado.")
 
 
+def trade_news(st, tr, now):
+    """Notícias de alto impacto durante o acompanhamento: aviso antes e quando sai."""
+    news.refresh(st, now)
+    tr.setdefault("news_warned", [])
+    for e in news._all(st):
+        if e["cur"] != "USD":
+            continue
+        key = f"{e['t']}|{e['title']}"
+        mins = (e["t"] - now) / 60
+        hm = datetime.fromtimestamp(e["t"], news.BRT).strftime("%H:%M")
+        if 0 < mins <= 45 and "pre|" + key not in tr["news_warned"]:
+            tr["news_warned"].append("pre|" + key)
+            send(f"📰 <b>Notícia de alto impacto em {int(mins)} min</b>: {e['title']} ({e['cur']}) às {hm} (Brasília). "
+                 f"O preço de {tr['sym']} pode oscilar forte; revise o SL e a decisão de ficar posicionado.")
+        elif -10 <= mins <= 0 and "out|" + key not in tr["news_warned"]:
+            tr["news_warned"].append("out|" + key)
+            send(f"📰 <b>Saiu agora</b>: {e['title']} ({e['cur']}) às {hm}. Movimento brusco possível nos próximos minutos em {tr['sym']}.")
+
+
+def real_rec(st, tr, create=False):
+    rec = next((r for r in st["real"] if r["id"] == tr["ts"]), None)
+    if not rec and create:
+        rec = {"id": tr["ts"], "sym": tr["sym"], "dir": tr["dir"], "entrada": tr["entry_price"], "ts_in": int(time.time()),
+               "sl": tr["sl"], "tps": tr["tps"], "saida": None, "ts_out": None, "r": None, "motivo": None}
+        st["real"] = (st["real"] + [rec])[-300:]
+    return rec
+
+
+def close_real(st, tr, price, motivo, now):
+    rec = real_rec(st, tr)
+    if rec and rec["saida"] is None and rec["entrada"]:
+        risk = abs(rec["entrada"] - rec["sl"])
+        rec["saida"], rec["ts_out"], rec["motivo"] = price, int(now), motivo
+        rec["r"] = ((price - rec["entrada"]) if rec["dir"] == "alta" else (rec["entrada"] - price)) / risk if risk else 0.0
+        return rec["r"]
+    return None
+
+
 def check_trade(st):
     tr = st.get("trade")
     if not tr:
@@ -570,13 +731,126 @@ def check_trade(st):
         print(f"[trade] sem candles de {tr['sym']}")
         return
     a = signals.analyze(c)
-    for ev in trade.step(tr, c, a, now, rmin=st["rmin"], be=st["be"]):
-        send(trade.event_text(tr, ev))
+    for ev in trade.step(tr, c, a, now, rmin=st["rmin"], be=st["be"], live=True):
+        txt = trade.event_text(tr, ev)
+        if ev["k"] == "entry":
+            aviso = news.warning(st, now)
+            txt += f"\n\n{aviso}" if aviso else ""
+        send(txt)
+    if tr["stage"] != "fim":
+        trade_news(st, tr, now)
+    elif tr["closed"] in ("sl", "tp_final"):
+        preco = trade._sl(tr, st["be"]) if tr["closed"] == "sl" else tr["tps"][-1]
+        r = close_real(st, tr, preco, "automática (SL/TP)", now)
+        if r is not None:
+            send(f"📓 Seu trade real em {tr['sym']} foi encerrado automaticamente: " + f"{r:+.2f}R".replace(".", ",") + ".")
     refresh_panel(st, tr, c[-1]["c"], now)
     if tr["stage"] == "fim":
         st["trades_done"] = (st["trades_done"] + [{"sym": tr["sym"], "dir": tr["dir"], "closed": tr["closed"],
                                                    "tp": tr["tp"], "ts": tr["ts"]}])[-50:]
         st["trade"] = None
+
+
+def cmd_entrei(st, txt):
+    tr = st.get("trade")
+    if not tr:
+        send("Não há trade em acompanhamento. Use /acompanhar SP500 (ou o botão 📌) e depois /entrei.")
+        return
+    now = time.time()
+    c, _ = datasrc.candles_for(tr["sym"])
+    try:
+        price = float(txt.replace(",", ".")) if txt else (c[-1]["c"] if c else None)
+    except ValueError:
+        price = None
+    if price is None:
+        send("Use assim: /entrei 3625  (ou só /entrei para usar o preço atual)")
+        return
+    if tr["stage"] == "aguardando":
+        tr.update(stage="ativo", entry_ts=int(now), entry_why="entrada marcada por você", last_ts=int(now) - int(now) % 900)
+    tr["entry_price"] = price
+    rec = real_rec(st, tr, create=True)
+    rec["entrada"], rec["ts_in"] = price, int(now)
+    send(f"✅ Entrada real registrada em <b>{tr['sym']}</b>: {signals.fmtp(price)}. "
+         "Daqui em diante os alvos e o R do painel são contados a partir dela.")
+    refresh_panel(st, tr, c[-1]["c"] if c else price, now)
+
+
+def cmd_sai(st, txt):
+    tr = st.get("trade")
+    if not tr:
+        send("Não há trade em acompanhamento.")
+        return
+    now = time.time()
+    c, _ = datasrc.candles_for(tr["sym"])
+    try:
+        price = float(txt.replace(",", ".")) if txt else (c[-1]["c"] if c else None)
+    except ValueError:
+        price = None
+    if price is None:
+        send("Use assim: /sai 3640  (ou só /sai para usar o preço atual)")
+        return
+    if not tr["entry_price"]:
+        send("Você ainda não registrou entrada. Use /entrei primeiro, ou /parar para só encerrar o acompanhamento.")
+        return
+    rec = real_rec(st, tr, create=True)
+    r = close_real(st, tr, price, "manual", now)
+    stop_tracking(st, "saida_manual")
+    if r is not None:
+        send("📓 Trade real registrado: " + f"{r:+.2f}R".replace(".", ",") + f" ({signals.fmtp(rec['entrada'])} → {signals.fmtp(price)}). Veja /relatorio.")
+
+
+def relatorio_text(st, dias=7):
+    now = time.time()
+    corte = now - dias * 86400
+    reais = [r for r in st["real"] if r["ts_in"] >= corte and r["r"] is not None]
+    L = [f"📓 <b>Relatório dos últimos {dias} dias</b>", ""]
+    if reais:
+        rs = [r["r"] for r in reais]
+        L += [f"<b>Seus trades reais</b>: {len(reais)} · ganhos {sum(1 for x in rs if x > 0)} · perdas {sum(1 for x in rs if x <= 0)}",
+              "Total: " + f"{sum(rs):+.2f}R · médio {sum(rs) / len(rs):+.2f}R".replace(".", ",")]
+        L += [f"• {r['sym']} {'compra' if r['dir'] == 'alta' else 'venda'}: " + f"{r['r']:+.2f}R".replace(".", ",") + f" ({r['motivo']})"
+              for r in reais[-8:]]
+    else:
+        L.append("<b>Seus trades reais</b>: nenhum registrado (use /acompanhar, /entrei e /sai).")
+    ent = [e for e in st["journal"] if e["ts"] >= corte]
+    L.append("")
+    if ent:
+        fech = [e for e in ent if e["closed"]]
+        sm = journal.summary(fech, st["custo"])
+        L.append(f"<b>Avisos do bot</b>: {len(ent)} · com entrada confirmada {sm['n']}"
+                 + (f" · TP1 {sm['tp1'] * 100:.0f}% · médio " + f"{sm['exp']:+.2f}R".replace(".", ",") if sm["n"] else ""))
+    else:
+        L.append("<b>Avisos do bot</b>: nenhum no período.")
+    L.append("\n<i>Leitura dos seus próprios números, não é recomendação.</i>")
+    return "\n".join(L)
+
+
+def check_weekly(st):
+    ny = datetime.fromtimestamp(time.time(), news.BRT)
+    key = f"{ny.isocalendar()[0]}-{ny.isocalendar()[1]}"
+    if ny.weekday() == 6 and ny.hour >= 12 and key not in st["weekly"]:
+        st["weekly"] = (st["weekly"] + [key])[-6:]
+        send(relatorio_text(st, 7))
+
+
+def risco_text(st, valor, sym=None):
+    tr = st.get("trade")
+    if tr and (not sym or tr["sym"] == sym):
+        ref, sl, nome, d = tr["entry_price"] or (tr["lo"] + tr["hi"]) / 2, tr["sl"], tr["sym"], tr["dir"]
+    else:
+        es = [e for e in st["journal"] if not sym or e["sym"] == sym]
+        if not es:
+            return "Não achei um aviso para calcular. Use /risco 100 SP500 depois de um aviso, ou com um trade em acompanhamento."
+        e = es[-1]
+        ref, sl, nome, d = e["entry_price"] or (e["lo"] + e["hi"]) / 2, e["sl"], e["sym"], e["dir"]
+    dist = abs(ref - sl)
+    if not dist:
+        return "A distância até o SL é zero, não dá para calcular."
+    signals._DEC[0] = 4 if ref < 10 else 2
+    qtd = valor / dist
+    return (f"🧮 <b>{nome} {'compra' if d == 'alta' else 'venda'}</b>: entrada de referência {signals.fmtp(ref)}, SL {signals.fmtp(sl)} "
+            f"(distância {signals.fmtp(dist)}).\nPara arriscar {valor:g}: tamanho ≈ <b>{f"{qtd:.4g}".replace(".", ",")}</b> unidades do ativo "
+            f"(valor / distância). Confira o valor do ponto ou do contrato e a moeda na sua corretora; o cálculo não converte moedas.")
 
 
 PRESESSIONS = [("Londres", 1.5), ("NY AM", 6.5)]  # envio 30 min antes (hora de Nova York)
@@ -774,7 +1048,13 @@ HELP = ("Comandos:\n"
         "/acompanhar XAUUSD — acompanha só esse ativo: avisa o momento de entrada e cada TP/SL (ou o botão 📌)\n"
         "/trade — mostra o painel · /parar — encerra · /foco on|off — bloqueia (ou não) os outros ativos\n"
         "/be on|off — breakeven: depois do TP1 o SL passa para a entrada\n\n"
+        "/entrei [preço] · /sai [preço] — registra sua entrada e saída reais · /risco 100 — tamanho da posição\n\n"
+        "<b>Qualidade e conforto</b>\n"
+        "/seletivo on|off — só avisos A+ (histórico favorável) · /seletivo mostra a calibração\n"
+        "/silencio 22-6 — retém os avisos nesse horário (Brasília) · /silencio off\n"
+        "/notificacoes essencial|completo · /custo 0.03 — custo por operação · /smt on|off — SMT conta no score\n\n"
         "<b>Resultados</b>\n"
+        "/relatorio [dias] — seus trades reais e os avisos do bot\n"
         "/diario — últimos avisos e o que aconteceu\n"
         "/estatisticas — taxa de TP/SL por score, lado, killzone e ativo\n"
         "/backtest SP500 — simula as regras nos últimos ~60 dias (opcional: score=9 rmin=1)\n"
@@ -947,6 +1227,68 @@ def handle_commands(st):
                 refresh_panel(st, st["trade"], st["trade"]["entry_price"] or (st["trade"]["lo"] + st["trade"]["hi"]) / 2, time.time())
             else:
                 send("Não há trade em acompanhamento. Use /acompanhar SP500 ou o botão 📌 do aviso.")
+        elif low.startswith("/entrei"):
+            cmd_entrei(st, text.split(maxsplit=1)[1] if len(text.split()) > 1 else "")
+        elif low.startswith("/sai"):
+            cmd_sai(st, text.split(maxsplit=1)[1] if len(text.split()) > 1 else "")
+        elif low.startswith("/risco") and arg:
+            ps = text.split()[1:]
+            try:
+                send(risco_text(st, float(ps[0].replace(",", ".")), ps[1].upper() if len(ps) > 1 else None))
+            except ValueError:
+                send("Use assim: /risco 100  ou  /risco 100 XAUUSD")
+        elif low.startswith("/relatorio") or low.startswith("/relatório"):
+            send(relatorio_text(st, int(arg) if arg.isdigit() else 7))
+        elif low.startswith("/silencio") or low.startswith("/silêncio"):
+            if arg == "OFF":
+                st["quiet"] = None
+                send("🔔 Silêncio noturno desligado.")
+            else:
+                try:
+                    h1, h2 = (int(x) for x in arg.replace("H", "").split("-"))
+                    assert 0 <= h1 <= 23 and 0 <= h2 <= 23 and h1 != h2
+                    st["quiet"] = [h1, h2]
+                    send(f"🌙 Silêncio das {h1}h às {h2}h (Brasília). Os avisos automáticos ficam retidos e chegam num resumo só quando acabar. "
+                         "Mensagens do trade acompanhado e respostas aos seus comandos continuam normais.")
+                except Exception:
+                    send("Use assim: /silencio 22-6   (ou /silencio off)")
+        elif low.startswith("/notificacoes") or low.startswith("/notificações"):
+            if arg.lower() in ("essencial", "completo"):
+                st["notif"] = arg.lower()
+                send(f"✅ Acompanhamento dos avisos: {st['notif']}"
+                     + (" (só TP1, TP final, SL e expiração)." if st["notif"] == "essencial" else " (inclui entrada confirmada, varredura perdida e não executados)."))
+            else:
+                send(f"Modo atual: {st['notif']}. Use /notificacoes essencial ou /notificacoes completo.")
+        elif low.startswith("/custo") and arg:
+            try:
+                st["custo"] = max(0.0, float(arg.replace(",", ".")))
+                send(f"✅ Custo por operação (ida e volta): {str(st['custo']).replace('.', ',')}% do preço. Entra nas estatísticas e no backtest como 'líquido'.")
+            except ValueError:
+                send("Use assim: /custo 0.03   (0 desliga)")
+        elif low.startswith("/smt") and arg in ("ON", "OFF"):
+            st["smt"] = arg == "ON"
+            signals.set_smt(st["smt"])
+            send("✅ SMT " + ("conta 1 ponto no score (máximo agora " + str(signals.MAXSCORE) + ")." if st["smt"]
+                              else "volta a ser só informativo (0 ponto)."))
+        elif low.startswith("/seletivo"):
+            if arg in ("ON", "OFF"):
+                st["seletivo"] = arg == "ON"
+                send("⭐ Modo seletivo " + ("ligado: só chegam avisos A+ (score alto, viés e killzone a favor, TP1 ≥ 1R, sem notícia, e "
+                                             "ativo com histórico de 60 dias favorável). A calibração leva alguns minutos por ativo."
+                                             if st["seletivo"] else "desligado."))
+            else:
+                L = [f"⭐ Modo seletivo: {'ligado' if st['seletivo'] else 'desligado'}", ""]
+                for s_ in st["watchlist"]:
+                    cal = st["calib"].get(s_)
+                    if not cal:
+                        L.append(f"⏳ {s_}: ainda não calibrado")
+                    elif cal["n"] < APLUS["n_min"]:
+                        L.append(f"⚪ {s_}: histórico insuficiente (n={cal['n']})")
+                    elif cal["exp"] > 0 and cal["tp1"] >= cal["be"] + APLUS["margem"]:
+                        L.append(f"✅ {s_}: n={cal['n']} · TP1 {cal['tp1'] * 100:.0f}% (empate {cal['be'] * 100:.0f}%) · médio " + f"{cal['exp']:+.2f}R".replace(".", ","))
+                    else:
+                        L.append(f"⛔ {s_}: n={cal['n']} · TP1 {cal['tp1'] * 100:.0f}% (empate {cal['be'] * 100:.0f}%) · médio " + f"{cal['exp']:+.2f}R".replace(".", ","))
+                send("\n".join(L) + "\n\nHistórico = backtest de 60 dias com as regras A+; não garante o futuro.")
         elif low.startswith("/diario") or low.startswith("/diário"):
             send(journal.diary_text(st["journal"]))
         elif low.startswith("/estat"):
@@ -971,8 +1313,10 @@ def handle_commands(st):
                 if not c:
                     send(f"Sem dados de 60 dias para {html.escape(sym)} (o backtest usa só o Yahoo).")
                 else:
-                    ent, info = backtest.run(sym, c, thr, st["filters"], rmin=rm)
-                    send(backtest.report(sym, ent, info, thr, st["filters"], rmin=rm))
+                    p_ = PAIRS.get(sym)
+                    pc = datasrc.candles_for(p_, rng="60d", fallback=False)[0] if p_ else None
+                    ent, info = backtest.run(sym, c, thr, st["filters"], rmin=rm, be=st["be"], partner=pc, pname=p_ or "")
+                    send(backtest.report(sym, ent, info, thr, st["filters"], rmin=rm, custo=st["custo"]))
         elif low.startswith("/rmin") and arg:
             try:
                 st["rmin"] = max(0.0, float(arg.replace(",", ".")))
@@ -993,7 +1337,9 @@ def handle_commands(st):
 def main():
     st = load_state()
     signals.N_TPS = st["n_tps"]
-    for step in (handle_commands, check_trade, check_prices, check_dividends, check_cvm, check_signals, check_presession):
+    signals.set_smt(st["smt"])
+    for step in (handle_commands, flush_held, check_trade, check_prices, check_dividends, check_cvm, check_signals, check_presession,
+                 check_weekly, check_calib):
         try:
             step(st)
         except Exception as e:

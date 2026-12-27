@@ -53,8 +53,11 @@ def _opp_mss(a, tr):
     return None
 
 
-def step(tr, c, a, now, rmin=0.0, be=False):
-    """Avança o trade com as velas fechadas (todas as novas, em ordem). Devolve a lista de eventos novos."""
+def step(tr, c, a, now, rmin=0.0, be=False, live=False):
+    """Avança o trade com as velas fechadas (todas as novas, em ordem). Devolve a lista de eventos novos.
+
+    live=True (só no trade acompanhado): TP e SL também são detectados na vela ainda em formação, assim que o
+    preço toca o nível. Se SL e alvo são tocados antes da checagem, vale o SL ("ordem incerta")."""
     ev, buy = [], tr["dir"] == "alta"
     done = [x for x in c if x["t"] + LTF <= now]
     if not done:
@@ -132,6 +135,24 @@ def step(tr, c, a, now, rmin=0.0, be=False):
             if fora and "zona" not in tr["warned"] and x["t"] >= tr["entry_ts"]:
                 tr["warned"].append("zona")
                 ev.append({"k": "zona", "t": x["t"] + LTF, "price": x["c"]})
+        if tr["stage"] == "ativo" and live and c[-1]["t"] + LTF > now and c[-1]["t"] > tr["last_ts"]:
+            x = c[-1]
+            # vela que já estava em andamento quando a entrada foi marcada: só vale o preço atual
+            hi_, lo_ = (x["h"], x["l"]) if x["t"] >= tr["entry_ts"] else (x["c"], x["c"])
+            sl = _sl(tr, be)
+            novos = [i for i in range(tr["tp"], len(tr["tps"])) if (hi_ >= tr["tps"][i] if buy else lo_ <= tr["tps"][i])]
+            # só conta alvos em sequência (TP1 antes do TP2)
+            seq = [i for k, i in enumerate(novos) if i == tr["tp"] + k]
+            if (buy and lo_ <= sl) or (not buy and hi_ >= sl):
+                tr.update(stage="fim", closed="sl")
+                ev.append({"k": "sl", "price": sl, "t": now, "be": sl != tr["sl"], "intrabar": True, "incerto": bool(seq)})
+            else:
+                for i in seq:
+                    tr["tp"] = i + 1
+                    tr["hits"].append(int(now))
+                    ev.append({"k": "tp", "n": i + 1, "price": tr["tps"][i], "t": now, "intrabar": True})
+                if tr["tp"] >= len(tr["tps"]):
+                    tr.update(stage="fim", closed="tp_final")
         if tr["stage"] == "ativo":
             m = _opp_mss(a, tr)
             if m and m[1] is not None and m[1] >= tr["entry_ts"] - LTF and f"mss{m[0]['j']}" not in tr["warned"]:
@@ -184,8 +205,16 @@ def event_text(tr, ev):
             dica = "\n💡 Ideia comum: levar o SL para a entrada (breakeven). Decisão sua."
         elif ev["n"] == 2 and len(tr["tps"]) > 2:
             dica = "\n💡 Ideia comum: levar o SL para o TP1. Decisão sua."
+        if ev.get("intrabar"):
+            return (f"🎯 {h}: preço <b>tocou o TP{ev['n']}</b> ({fmtp(ev['price'])}, {_rtxt(_r(tr, ev['price']))}) às {hm}, "
+                    f"com a vela de 15m ainda em formação. Na corretora, confira se executou.{dica}")
         return f"🎯 {h}: <b>TP{ev['n']}</b> atingido ({fmtp(ev['price'])}, {_rtxt(_r(tr, ev['price']))}) às {hm}.{dica}"
     if k == "sl":
+        if ev.get("intrabar"):
+            nota = " Ordem incerta: o alvo também foi tocado nessa vela, e eu conto o SL primeiro por prudência." if ev.get("incerto") else ""
+            nome = "stop no <b>breakeven</b>" if ev.get("be") else "<b>SL</b>"
+            return (f"🛑 {h}: preço tocou o {nome} ({fmtp(ev['price'])}) às {hm}, com a vela de 15m ainda em formação"
+                    + (f", depois de {tr['tp']} TP(s)" if tr["tp"] else "") + f".{nota} Na corretora, confira se executou.")
         if ev.get("be"):
             return f"🟰 {h}: stop no <b>breakeven</b> ({fmtp(ev['price'])}) às {hm}, depois de {tr['tp']} TP(s)."
         return f"🛑 {h}: <b>SL tocado</b> ({fmtp(ev['price'])}) às {hm}" + (f", depois de {tr['tp']} TP(s)." if tr["tp"] else ".")
@@ -216,12 +245,12 @@ def result_text(tr, be=False):
         return "🛑 SL tocado" + (f" (depois de {tr['tp']} TP)" if tr["tp"] else " sem alvos")
     if c == "expirou":
         return f"⌛ Expirou (TPs atingidos: {tr['tp']})"
-    return {"parado": "⏹ Acompanhamento encerrado por você", "invalidado": "❌ Invalidado antes da entrada",
+    return {"parado": "⏹ Acompanhamento encerrado por você", "saida_manual": "🏁 Saída manual registrada por você", "invalidado": "❌ Invalidado antes da entrada",
             "perdido": "⏩ Movimento perdido (sem entrada)",
             "expirou_sem_entrada": "⌛ Expirou sem confirmação de entrada"}.get(c, "Encerrado")
 
 
-def panel(tr, price, now, be=False, foco=True):
+def panel(tr, price, now, be=False, foco=True, noticia=""):
     _dec(price)
     op = "COMPRA" if tr["dir"] == "alta" else "VENDA"
     buy = tr["dir"] == "alta"
@@ -249,6 +278,8 @@ def panel(tr, price, now, be=False, foco=True):
         L.append(f"<b>{result_text(tr, be)}</b>")
         L.append(f"Preço {fmtp(price)}")
     L.append(levels_line(tr))
+    if noticia and tr["stage"] != "fim":
+        L.append(noticia)
     marks = ["✅ Entrada" if tr["entry_ts"] else "⬜ Entrada"]
     marks += [f"{'✅' if i <= tr['tp'] else '⬜'} TP{i}" for i in range(1, len(tr["tps"]) + 1)]
     marks.append("🛑 SL" if tr["closed"] == "sl" else "⬜ SL")
