@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798457097,
+ "last_cvm_check": 1798459854,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798457097,
+ "last_signal_scan": 1798459854,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1008,7 +1008,7 @@
   "DXY|alta": 1798413284,
   "USDBRL|alta": 1798049311,
   "XAGUSD|baixa": 1798004672,
-  "ETHUSD|baixa": 1798417028,
+  "ETHUSD|baixa": 1798459854,
   "MNQ1|alta": 1798011864,
   "MNQ1|baixa": 1798017973,
   "NVDA|alta": 1797606531,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798455600,
+   "last_ts": 1798458300,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2632,7 +2632,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798455600
+   "sw_ts": 1798458300
   },
   {
    "sym": "XAGUSD",
@@ -2764,6 +2764,38 @@
    "rmin_avisado": false,
    "id": 1798431486,
    "kz": "Ásia",
+   "bias": "baixa",
+   "filled": false
+  },
+  {
+   "sym": "ETHUSD",
+   "dir": "baixa",
+   "ts": 1798459854,
+   "score": 8,
+   "fonte": "Yahoo ETH-USD",
+   "lo": 1531.239990234375,
+   "hi": 1534.260009765625,
+   "sl": 1540.864270891462,
+   "tps": [
+    1501.9599609375,
+    1492.949951171875,
+    1481.760009765625
+   ],
+   "sweep": null,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798459200,
+   "checked_ts": 1798459200,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798459854,
+   "kz": "NY AM",
    "bias": "baixa",
    "filled": false
   }
