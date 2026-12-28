@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798480914,
+ "last_cvm_check": 1798483719,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798480914,
+ "last_signal_scan": 1798483720,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798479900,
+   "last_ts": 1798482600,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2634,7 +2634,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798479900
+   "sw_ts": 1798482600
   },
   {
    "sym": "XAGUSD",
@@ -2824,7 +2824,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798462800,
-   "checked_ts": 1798479900,
+   "checked_ts": 1798482600,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -2855,7 +2855,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798479900,
+   "last_ts": 1798482600,
    "checked_ts": 1798469100,
    "hits": [],
    "warned": [],
@@ -2887,7 +2887,7 @@
    "entry_why": "pin bar de rejeição (pavio inferior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798479900,
+   "last_ts": 1798482600,
    "checked_ts": 1798473600,
    "hits": [],
    "warned": [
@@ -2922,10 +2922,12 @@
    "entry_why": "engolfo de baixa",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798479900,
+   "last_ts": 1798482600,
    "checked_ts": 1798477200,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "zona"
+   ],
    "rmin_avisado": false,
    "id": 1798472681,
    "kz": "Fecho de Londres",
