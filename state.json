@@ -21,15 +21,15 @@
   "SP500": 7430.28,
   "NASDAQ": 25231.25,
   "DXY": 106.149,
-  "XAUUSD": 3642.8,
-  "XAGUSD": 42.845,
+  "XAUUSD": 3621.5,
+  "XAGUSD": 42.155,
   "BTCUSD": 49183.06,
   "ETHUSD": 1575.26,
   "NVDA": 142.79
  },
  "last_alert_ts": {
   "MNQ1": 1798057012,
-  "XAGUSD": 1798101715,
+  "XAGUSD": 1798424763,
   "BTCUSD": 1798413283,
   "PETR4": 1798044096,
   "VALE3": 1798057009,
@@ -43,7 +43,7 @@
   "NVDA": 1798125384,
   "USDBRL": 1797616610,
   "DXY": 1797525234,
-  "XAUUSD": 1798135432
+  "XAUUSD": 1798424763
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798421533,
+ "last_cvm_check": 1798424764,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798421533,
+ "last_signal_scan": 1798424765,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2578,11 +2578,13 @@
    "entry_ts": 1798414200,
    "entry_price": 106.16500091552734,
    "entry_why": "engolfo de alta",
-   "tp": 0,
+   "tp": 1,
    "msg_id": null,
-   "last_ts": 1798420500,
+   "last_ts": 1798423200,
    "checked_ts": 1798413300,
-   "hits": [],
+   "hits": [
+    1798423200
+   ],
    "warned": [
     "zona",
     "sweep"
@@ -2614,18 +2616,20 @@
    "entry_ts": 1798420500,
    "entry_price": 49131.71875,
    "entry_why": "pin bar de rejeição (pavio superior)",
-   "tp": 0,
+   "tp": 1,
    "msg_id": null,
-   "last_ts": 1798420500,
+   "last_ts": 1798423200,
    "checked_ts": 1798419600,
-   "hits": [],
+   "hits": [
+    1798423200
+   ],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798415084,
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798420500
+   "sw_ts": 1798423200
   },
   {
    "sym": "XAGUSD",
@@ -2679,18 +2683,20 @@
    "entry_ts": 1798420500,
    "entry_price": 1573.97998046875,
    "entry_why": "pin bar de rejeição (pavio superior)",
-   "tp": 0,
+   "tp": 1,
    "msg_id": null,
-   "last_ts": 1798420500,
+   "last_ts": 1798423200,
    "checked_ts": 1798419600,
-   "hits": [],
+   "hits": [
+    1798423200
+   ],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798417028,
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798420500
+   "sw_ts": 1798423200
   },
   {
    "sym": "XAUUSD",
@@ -2707,15 +2713,15 @@
     3692.699951171875
    ],
    "sweep": 3640.199951171875,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798421400,
-   "checked_ts": 1798421400,
+   "checked_ts": 1798422300,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
