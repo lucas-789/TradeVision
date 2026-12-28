@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798493206,
+ "last_cvm_check": 1798495533,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798493206,
+ "last_signal_scan": 1798495533,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798491600,
+   "last_ts": 1798494300,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2634,7 +2634,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798491600
+   "sw_ts": 1798494300
   },
   {
    "sym": "XAGUSD",
@@ -2824,7 +2824,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798462800,
-   "checked_ts": 1798491600,
+   "checked_ts": 1798494300,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -2855,10 +2855,12 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798491600,
+   "last_ts": 1798494300,
    "checked_ts": 1798469100,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "mss1786"
+   ],
    "rmin_avisado": false,
    "id": 1798467192,
    "kz": "NY AM",
@@ -2959,7 +2961,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798491600,
+   "last_ts": 1798494300,
    "checked_ts": 1798491600,
    "hits": [],
    "warned": [],
@@ -2968,7 +2970,7 @@
    "kz": "NY PM",
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798491600
+   "sw_ts": 1798494300
   },
   {
    "sym": "NASDAQ",
