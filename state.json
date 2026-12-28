@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798488785,
+ "last_cvm_check": 1798491148,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798488785,
+ "last_signal_scan": 1798491148,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1015,7 +1015,7 @@
   "ITUB4|alta": 1797970824,
   "ITUB4|baixa": 1797610786,
   "VALE3|baixa": 1798041510,
-  "NASDAQ|alta": 1797866900,
+  "NASDAQ|alta": 1798491148,
   "NAS100USD|alta": 1797866903,
   "MGLU3|alta": 1797869777,
   "SP500|alta": 1798472681,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798487100,
+   "last_ts": 1798489800,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2634,7 +2634,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798487100
+   "sw_ts": 1798489800
   },
   {
    "sym": "XAGUSD",
@@ -2824,7 +2824,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798462800,
-   "checked_ts": 1798487100,
+   "checked_ts": 1798489800,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -2855,7 +2855,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798487100,
+   "last_ts": 1798489800,
    "checked_ts": 1798469100,
    "hits": [],
    "warned": [],
@@ -2885,11 +2885,13 @@
    "entry_ts": 1798474500,
    "entry_price": 7393.4501953125,
    "entry_why": "pin bar de rejeição (pavio inferior)",
-   "tp": 0,
+   "tp": 1,
    "msg_id": null,
-   "last_ts": 1798487100,
+   "last_ts": 1798489800,
    "checked_ts": 1798473600,
-   "hits": [],
+   "hits": [
+    1798489800
+   ],
    "warned": [
     "sweep"
    ],
@@ -2958,13 +2960,46 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798488000,
-   "checked_ts": 1798488000,
+   "checked_ts": 1798489800,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798488785,
    "kz": "NY PM",
    "bias": "baixa",
+   "filled": false,
+   "sw_ts": 1798489800
+  },
+  {
+   "sym": "NASDAQ",
+   "dir": "alta",
+   "ts": 1798491148,
+   "score": 8,
+   "fonte": "Yahoo ^IXIC",
+   "lo": 25051.58203125,
+   "hi": 25051.58203125,
+   "sl": 25016.27176339286,
+   "tps": [
+    25171.47265625,
+    25258.099609375,
+    25334.06417410713
+   ],
+   "sweep": null,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798490700,
+   "checked_ts": 1798490700,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798491148,
+   "kz": "NY PM",
+   "bias": "alta",
    "filled": false
   }
  ],
