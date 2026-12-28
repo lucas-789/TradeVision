@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798475552,
+ "last_cvm_check": 1798478509,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798475552,
+ "last_signal_scan": 1798478510,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798474500,
+   "last_ts": 1798477200,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2634,7 +2634,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798474500
+   "sw_ts": 1798477200
   },
   {
    "sym": "XAGUSD",
@@ -2824,7 +2824,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798462800,
-   "checked_ts": 1798474500,
+   "checked_ts": 1798477200,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -2855,7 +2855,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798474500,
+   "last_ts": 1798477200,
    "checked_ts": 1798469100,
    "hits": [],
    "warned": [],
@@ -2887,7 +2887,7 @@
    "entry_why": "pin bar de rejeição (pavio inferior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798474500,
+   "last_ts": 1798477200,
    "checked_ts": 1798473600,
    "hits": [],
    "warned": [
@@ -2915,22 +2915,22 @@
     133.60650634765625
    ],
    "sweep": null,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798478100,
+   "entry_price": 140.34500122070312,
+   "entry_why": "engolfo de baixa",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798471800,
-   "checked_ts": 1798474500,
+   "last_ts": 1798477200,
+   "checked_ts": 1798477200,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798472681,
    "kz": "Fecho de Londres",
    "bias": "baixa",
-   "filled": false
+   "filled": true
   }
  ],
  "muted": {},
@@ -2979,7 +2979,7 @@
   "2026-12-25|Londres"
  ],
  "news": {
-  "ts": 1798454147,
+  "ts": 1798478510,
   "events": [
    {
     "t": 1798657200,
