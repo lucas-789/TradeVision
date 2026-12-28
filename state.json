@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798451100,
+ "last_cvm_check": 1798454146,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798451100,
+ "last_signal_scan": 1798454147,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798450200,
+   "last_ts": 1798452900,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2632,7 +2632,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798450200
+   "sw_ts": 1798452900
   },
   {
    "sym": "XAGUSD",
@@ -2814,7 +2814,7 @@
   "2026-12-25|Londres"
  ],
  "news": {
-  "ts": 1798431486,
+  "ts": 1798454147,
   "events": [
    {
     "t": 1798657200,
