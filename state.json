@@ -21,7 +21,7 @@
   "SP500": 7430.28,
   "NASDAQ": 25231.25,
   "DXY": 106.149,
-  "XAUUSD": 3600.3,
+  "XAUUSD": 3622.1,
   "XAGUSD": 42.155,
   "BTCUSD": 48271.65,
   "ETHUSD": 1575.26,
@@ -43,7 +43,7 @@
   "NVDA": 1798125384,
   "USDBRL": 1797616610,
   "DXY": 1797525234,
-  "XAUUSD": 1798431484
+  "XAUUSD": 1798435689
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798431485,
+ "last_cvm_check": 1798435690,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798431486,
+ "last_signal_scan": 1798435690,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 1,
    "msg_id": null,
-   "last_ts": 1798430400,
+   "last_ts": 1798434000,
    "checked_ts": 1798419600,
    "hits": [
     1798423200
@@ -2631,7 +2631,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798430400
+   "sw_ts": 1798434000
   },
   {
    "sym": "XAGUSD",
@@ -2685,12 +2685,13 @@
    "entry_ts": 1798420500,
    "entry_price": 1573.97998046875,
    "entry_why": "pin bar de rejeição (pavio superior)",
-   "tp": 1,
+   "tp": 2,
    "msg_id": null,
-   "last_ts": 1798430400,
+   "last_ts": 1798434000,
    "checked_ts": 1798419600,
    "hits": [
-    1798423200
+    1798423200,
+    1798432200
    ],
    "warned": [],
    "rmin_avisado": false,
@@ -2698,7 +2699,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798430400
+   "sw_ts": 1798434000
   },
   {
    "sym": "XAUUSD",
@@ -2747,15 +2748,15 @@
     3553.1570608956467
    ],
    "sweep": null,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798431300,
-   "checked_ts": 1798431300,
+   "checked_ts": 1798434000,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
