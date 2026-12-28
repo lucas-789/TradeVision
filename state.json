@@ -24,7 +24,7 @@
   "XAUUSD": 3597.4,
   "XAGUSD": 42.155,
   "BTCUSD": 48271.65,
-  "ETHUSD": 1527.51,
+  "ETHUSD": 1563.21,
   "NVDA": 142.0
  },
  "last_alert_ts": {
@@ -35,7 +35,7 @@
   "VALE3": 1798057009,
   "ITUB4": 1798032525,
   "MGLU3": 1798059469,
-  "ETHUSD": 1798444511,
+  "ETHUSD": 1798493205,
   "SP500": 1798469977,
   "NASDAQ": 1798469977,
   "NAS100USD": 1798038822,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798491148,
+ "last_cvm_check": 1798493206,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798491148,
+ "last_signal_scan": 1798493206,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2620,7 +2620,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798489800,
+   "last_ts": 1798491600,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2634,7 +2634,7 @@
    "kz": null,
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798489800
+   "sw_ts": 1798491600
   },
   {
    "sym": "XAGUSD",
@@ -2824,7 +2824,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798462800,
-   "checked_ts": 1798489800,
+   "checked_ts": 1798491600,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -2855,7 +2855,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798489800,
+   "last_ts": 1798491600,
    "checked_ts": 1798469100,
    "hits": [],
    "warned": [],
@@ -2887,7 +2887,7 @@
    "entry_why": "pin bar de rejeição (pavio inferior)",
    "tp": 1,
    "msg_id": null,
-   "last_ts": 1798489800,
+   "last_ts": 1798491600,
    "checked_ts": 1798473600,
    "hits": [
     1798489800
@@ -2952,23 +2952,23 @@
     106.18199920654297
    ],
    "sweep": 106.44300079345703,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798492500,
+   "entry_price": 106.44100189208984,
+   "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798488000,
-   "checked_ts": 1798489800,
+   "last_ts": 1798491600,
+   "checked_ts": 1798491600,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798488785,
    "kz": "NY PM",
    "bias": "baixa",
-   "filled": false,
-   "sw_ts": 1798489800
+   "filled": true,
+   "sw_ts": 1798491600
   },
   {
    "sym": "NASDAQ",
@@ -2993,7 +2993,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798490700,
-   "checked_ts": 1798490700,
+   "checked_ts": 1798491600,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
