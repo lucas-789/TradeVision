@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798545610,
+ "last_cvm_check": 1798548703,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798545610,
+ "last_signal_scan": 1798548704,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798544700,
+   "last_ts": 1798547400,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3229,15 +3229,17 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798542900,
-   "checked_ts": 1798544700,
+   "checked_ts": 1798547400,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "sweep"
+   ],
    "rmin_avisado": false,
    "id": 1798543155,
    "kz": null,
    "bias": "baixa",
    "filled": false,
-   "sw_ts": 1798544700
+   "sw_ts": 1798547400
   },
   {
    "sym": "XAGUSD",
@@ -3254,24 +3256,25 @@
     41.80500030517578
    ],
    "sweep": 42.78499984741211,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798546500,
+   "entry_price": 42.6349983215332,
+   "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798542900,
-   "checked_ts": 1798544700,
+   "last_ts": 1798547400,
+   "checked_ts": 1798545600,
    "hits": [],
    "warned": [
-    "sweep"
+    "sweep",
+    "zona"
    ],
    "rmin_avisado": false,
    "id": 1798543155,
    "kz": null,
    "bias": "alta",
-   "filled": false,
+   "filled": true,
    "sw_ts": 1798543800
   }
  ],
@@ -3322,7 +3325,7 @@
   "2026-12-29|Londres"
  ],
  "news": {
-  "ts": 1798526814,
+  "ts": 1798548704,
   "events": [
    {
     "t": 1798657200,
