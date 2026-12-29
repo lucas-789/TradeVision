@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798543155,
+ "last_cvm_check": 1798545610,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798543155,
+ "last_signal_scan": 1798545610,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798542000,
+   "last_ts": 1798544700,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3229,14 +3229,15 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798542900,
-   "checked_ts": 1798542900,
+   "checked_ts": 1798544700,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798543155,
    "kz": null,
    "bias": "baixa",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798544700
   },
   {
    "sym": "XAGUSD",
@@ -3261,14 +3262,17 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798542900,
-   "checked_ts": 1798542900,
+   "checked_ts": 1798544700,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "sweep"
+   ],
    "rmin_avisado": false,
    "id": 1798543155,
    "kz": null,
    "bias": "alta",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798543800
   }
  ],
  "muted": {},
