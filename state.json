@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798502391,
+ "last_cvm_check": 1798508160,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798502392,
+ "last_signal_scan": 1798508161,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2613,14 +2613,14 @@
     47635.3203125
    ],
    "sweep": 49379.5,
-   "stage": "ativo",
-   "closed": null,
+   "stage": "fim",
+   "closed": "expirou",
    "entry_ts": 1798420500,
    "entry_price": 49131.71875,
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798500600,
+   "last_ts": 1798506000,
    "checked_ts": 1798419600,
    "hits": [
     1798423200,
@@ -2816,22 +2816,22 @@
     3561.1603131975453
    ],
    "sweep": null,
-   "stage": "aguardando",
-   "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "stage": "fim",
+   "closed": "sl",
+   "entry_ts": 1798506000,
+   "entry_price": 3617.300048828125,
+   "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798462800,
-   "checked_ts": 1798500600,
+   "last_ts": 1798506000,
+   "checked_ts": 1798505100,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798463303,
    "kz": "NY AM",
    "bias": "baixa",
-   "filled": false
+   "filled": true
   },
   {
    "sym": "XAGUSD",
@@ -2848,14 +2848,14 @@
     40.58446638924734
    ],
    "sweep": null,
-   "stage": "ativo",
-   "closed": null,
+   "stage": "fim",
+   "closed": "sl",
    "entry_ts": 1798470000,
    "entry_price": 41.92499923706055,
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798500600,
+   "last_ts": 1798506000,
    "checked_ts": 1798469100,
    "hits": [],
    "warned": [
@@ -2962,7 +2962,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798499097,
+   "last_ts": 1798506900,
    "checked_ts": 1798491600,
    "hits": [],
    "warned": [],
@@ -2971,7 +2971,7 @@
    "kz": "NY PM",
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798499097
+   "sw_ts": 1798506900
   },
   {
    "sym": "NASDAQ",
