@@ -22,14 +22,14 @@
   "NASDAQ": 24968.441,
   "DXY": 106.468,
   "XAUUSD": 3590.9,
-  "XAGUSD": 42.66,
+  "XAGUSD": 41.855,
   "BTCUSD": 48163.02,
   "ETHUSD": 1563.21,
   "NVDA": 142.0
  },
  "last_alert_ts": {
   "MNQ1": 1798057012,
-  "XAGUSD": 1798521852,
+  "XAGUSD": 1798560617,
   "BTCUSD": 1798543154,
   "PETR4": 1798044096,
   "VALE3": 1798057009,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798557703,
+ "last_cvm_check": 1798560618,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798557703,
+ "last_signal_scan": 1798560618,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -2890,7 +2890,7 @@
    "entry_why": "pin bar de rejeição (pavio inferior)",
    "tp": 1,
    "msg_id": null,
-   "last_ts": 1798556400,
+   "last_ts": 1798559100,
    "checked_ts": 1798473600,
    "hits": [
     1798489800
@@ -2996,7 +2996,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798490700,
-   "checked_ts": 1798556400,
+   "checked_ts": 1798559100,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798556400,
+   "last_ts": 1798559100,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3261,12 +3261,13 @@
    "entry_ts": 1798546500,
    "entry_price": 42.6349983215332,
    "entry_why": "pin bar de rejeição (pavio superior)",
-   "tp": 1,
+   "tp": 2,
    "msg_id": null,
-   "last_ts": 1798556400,
+   "last_ts": 1798559100,
    "checked_ts": 1798545600,
    "hits": [
-    1798555500
+    1798555500,
+    1798558200
    ],
    "warned": [
     "sweep",
@@ -3302,7 +3303,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798551900,
-   "checked_ts": 1798556400,
+   "checked_ts": 1798559100,
    "hits": [],
    "warned": [
     "sweep"
@@ -3361,15 +3362,15 @@
     1578.9599609375
    ],
    "sweep": 1550.4200439453125,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798554600,
-   "checked_ts": 1798556400,
+   "checked_ts": 1798557300,
    "hits": [],
    "warned": [
     "sweep"
@@ -3404,14 +3405,15 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798557300,
-   "checked_ts": 1798557300,
+   "checked_ts": 1798559100,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798557703,
    "kz": "Fecho de Londres",
    "bias": "baixa",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798559100
   }
  ],
  "muted": {},
