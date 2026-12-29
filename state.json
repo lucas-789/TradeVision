@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798581645,
+ "last_cvm_check": 1798583635,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798581645,
+ "last_signal_scan": 1798583636,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798580700,
+   "last_ts": 1798582500,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3471,7 +3471,7 @@
    "entry_why": "engolfo de alta",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798580700,
+   "last_ts": 1798582500,
    "checked_ts": 1798576200,
    "hits": [],
    "warned": [],
@@ -3480,7 +3480,7 @@
    "kz": "NY PM",
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798580700
+   "sw_ts": 1798582500
   }
  ],
  "muted": {},
