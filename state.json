@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798574622,
+ "last_cvm_check": 1798577124,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798574623,
+ "last_signal_scan": 1798577124,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798573500,
+   "last_ts": 1798576200,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3406,7 +3406,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798557300,
-   "checked_ts": 1798573500,
+   "checked_ts": 1798576200,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3414,7 +3414,7 @@
    "kz": "Fecho de Londres",
    "bias": "baixa",
    "filled": false,
-   "sw_ts": 1798573500
+   "sw_ts": 1798576200
   },
   {
    "sym": "SP500",
@@ -3464,22 +3464,23 @@
     1565.0999755859375
    ],
    "sweep": 1526.7900390625,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798577100,
+   "entry_price": 1532.7900390625,
+   "entry_why": "engolfo de alta",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798574400,
-   "checked_ts": 1798574400,
+   "last_ts": 1798576200,
+   "checked_ts": 1798576200,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798574623,
    "kz": "NY PM",
    "bias": "baixa",
-   "filled": false
+   "filled": true,
+   "sw_ts": 1798576200
   }
  ],
  "muted": {},
