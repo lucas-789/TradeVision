@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798537091,
+ "last_cvm_check": 1798540168,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798537092,
+ "last_signal_scan": 1798540168,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 1,
    "msg_id": null,
-   "last_ts": 1798535700,
+   "last_ts": 1798538400,
    "checked_ts": 1798521300,
    "hits": [
     1798532100
@@ -3163,7 +3163,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798533900,
-   "checked_ts": 1798535700,
+   "checked_ts": 1798538400,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3171,7 +3171,7 @@
    "kz": "Londres",
    "bias": "alta",
    "filled": false,
-   "sw_ts": 1798535700
+   "sw_ts": 1798538400
   },
   {
    "sym": "DXY",
@@ -3188,15 +3188,15 @@
     106.52899932861328
    ],
    "sweep": 106.33599853515625,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798536600,
-   "checked_ts": 1798536600,
+   "checked_ts": 1798537500,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
