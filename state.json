@@ -20,7 +20,7 @@
  "last_prices": {
   "SP500": 7391.97,
   "NASDAQ": 24968.441,
-  "DXY": 106.149,
+  "DXY": 106.468,
   "XAUUSD": 3617.0,
   "XAGUSD": 42.66,
   "BTCUSD": 48163.02,
@@ -42,7 +42,7 @@
   "NYSE100": 1798046887,
   "NVDA": 1798488784,
   "USDBRL": 1797616610,
-  "DXY": 1797525234,
+  "DXY": 1798552017,
   "XAUUSD": 1798502390
  },
  "limits": {
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798548703,
+ "last_cvm_check": 1798552018,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798548704,
+ "last_signal_scan": 1798552019,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1001,11 +1001,11 @@
   "ETHUSD|alta": 1798521853,
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
-  "XAUUSD|baixa": 1798514796,
+  "XAUUSD|baixa": 1798552019,
   "BTCUSD|alta": 1798401793,
   "BTCUSD|baixa": 1798514796,
   "DXY|baixa": 1798543155,
-  "DXY|alta": 1798537092,
+  "DXY|alta": 1798552019,
   "USDBRL|alta": 1798049311,
   "XAGUSD|baixa": 1798543155,
   "ETHUSD|baixa": 1798534131,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798547400,
+   "last_ts": 1798551000,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3221,15 +3221,15 @@
     106.125
    ],
    "sweep": 106.44300079345703,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798542900,
-   "checked_ts": 1798547400,
+   "checked_ts": 1798548300,
    "hits": [],
    "warned": [
     "sweep"
@@ -3263,7 +3263,7 @@
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798547400,
+   "last_ts": 1798551000,
    "checked_ts": 1798545600,
    "hits": [],
    "warned": [
@@ -3276,6 +3276,70 @@
    "bias": "alta",
    "filled": true,
    "sw_ts": 1798543800
+  },
+  {
+   "sym": "DXY",
+   "dir": "alta",
+   "ts": 1798552019,
+   "score": 9,
+   "fonte": "Yahoo DX-Y.NYB",
+   "lo": 106.43099975585938,
+   "hi": 106.46800231933594,
+   "sl": 106.256210735866,
+   "tps": [
+    106.6500015258789,
+    106.83608164106096,
+    107.02937194279261
+   ],
+   "sweep": 106.41899871826172,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798551900,
+   "checked_ts": 1798551900,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798552019,
+   "kz": "NY AM",
+   "bias": "alta",
+   "filled": false
+  },
+  {
+   "sym": "XAUUSD",
+   "dir": "baixa",
+   "ts": 1798552019,
+   "score": 8,
+   "fonte": "Yahoo GC=F",
+   "lo": 3607.800048828125,
+   "hi": 3614.550031389509,
+   "sl": 3622.087397984096,
+   "tps": [
+    3594.10009765625,
+    3583.89990234375,
+    3567.525608607702
+   ],
+   "sweep": null,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798551900,
+   "checked_ts": 1798551900,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798552019,
+   "kz": "NY AM",
+   "bias": "baixa",
+   "filled": false
   }
  ],
  "muted": {},
@@ -3296,6 +3360,9 @@
   },
   "step:handle_commands": {
    "alerted": 1798247598
+  },
+  "step:check_prices": {
+   "alerted": 1798552018
   }
  },
  "fail_count": {
