@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798521852,
+ "last_cvm_check": 1798526814,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798521853,
+ "last_signal_scan": 1798526814,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3020,14 +3020,14 @@
     3583.89990234375
    ],
    "sweep": 3623.199951171875,
-   "stage": "ativo",
-   "closed": null,
+   "stage": "fim",
+   "closed": "sl",
    "entry_ts": 1798521300,
    "entry_price": 3618.5,
    "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798520400,
+   "last_ts": 1798523100,
    "checked_ts": 1798520400,
    "hits": [],
    "warned": [],
@@ -3053,24 +3053,25 @@
     47683.03125
    ],
    "sweep": 48893.33984375,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798522200,
+   "entry_price": 49111.921875,
+   "entry_why": "engolfo de baixa",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798514100,
-   "checked_ts": 1798520400,
+   "last_ts": 1798525800,
+   "checked_ts": 1798521300,
    "hits": [],
    "warned": [
-    "sweep"
+    "sweep",
+    "zona"
    ],
    "rmin_avisado": false,
    "id": 1798514796,
    "kz": "Ásia",
    "bias": "alta",
-   "filled": false,
+   "filled": true,
    "sw_ts": 1798515000
   },
   {
@@ -3096,7 +3097,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798521300,
-   "checked_ts": 1798521300,
+   "checked_ts": 1798525800,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3128,7 +3129,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798521300,
-   "checked_ts": 1798521300,
+   "checked_ts": 1798525800,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3181,10 +3182,11 @@
   "2026-12-23|NY AM",
   "2026-12-24|Londres",
   "2026-12-24|NY AM",
-  "2026-12-25|Londres"
+  "2026-12-25|Londres",
+  "2026-12-29|Londres"
  ],
  "news": {
-  "ts": 1798500330,
+  "ts": 1798526814,
   "events": [
    {
     "t": 1798657200,
