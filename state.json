@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798563326,
+ "last_cvm_check": 1798565729,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798563327,
+ "last_signal_scan": 1798565729,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798561800,
+   "last_ts": 1798564500,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3406,7 +3406,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798557300,
-   "checked_ts": 1798561800,
+   "checked_ts": 1798564500,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3414,7 +3414,7 @@
    "kz": "Fecho de Londres",
    "bias": "baixa",
    "filled": false,
-   "sw_ts": 1798561800
+   "sw_ts": 1798564500
   },
   {
    "sym": "SP500",
@@ -3439,14 +3439,15 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798562700,
-   "checked_ts": 1798562700,
+   "checked_ts": 1798564500,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798563327,
    "kz": "Fecho de Londres",
    "bias": "alta",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798564500
   }
  ],
  "muted": {},
