@@ -20,7 +20,7 @@
  "last_prices": {
   "SP500": 7391.97,
   "NASDAQ": 24968.441,
-  "DXY": 106.468,
+  "DXY": 106.803,
   "XAUUSD": 3568.1,
   "XAGUSD": 41.435,
   "BTCUSD": 48163.02,
@@ -42,7 +42,7 @@
   "NYSE100": 1798046887,
   "NVDA": 1798571810,
   "USDBRL": 1797616610,
-  "DXY": 1798552017,
+  "DXY": 1798574621,
   "XAUUSD": 1798563325
  },
  "limits": {
@@ -989,16 +989,16 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798571811,
+ "last_cvm_check": 1798574622,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798571811,
+ "last_signal_scan": 1798574623,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
   "XAUUSD|alta": 1798421533,
-  "ETHUSD|alta": 1798554626,
+  "ETHUSD|alta": 1798574623,
   "PETR4|alta": 1797975382,
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1798552019,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798570800,
+   "last_ts": 1798573500,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3406,7 +3406,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798557300,
-   "checked_ts": 1798570800,
+   "checked_ts": 1798573500,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3414,7 +3414,7 @@
    "kz": "Fecho de Londres",
    "bias": "baixa",
    "filled": false,
-   "sw_ts": 1798570800
+   "sw_ts": 1798573500
   },
   {
    "sym": "SP500",
@@ -3448,6 +3448,38 @@
    "bias": "alta",
    "filled": false,
    "sw_ts": 1798567200
+  },
+  {
+   "sym": "ETHUSD",
+   "dir": "alta",
+   "ts": 1798574623,
+   "score": 8,
+   "fonte": "Yahoo ETH-USD",
+   "lo": 1524.8779035295759,
+   "hi": 1530.7900390625,
+   "sl": 1520.1820002964564,
+   "tps": [
+    1549.800048828125,
+    1557.43994140625,
+    1565.0999755859375
+   ],
+   "sweep": 1526.7900390625,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798574400,
+   "checked_ts": 1798574400,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798574623,
+   "kz": "NY PM",
+   "bias": "baixa",
+   "filled": false
   }
  ],
  "muted": {},
