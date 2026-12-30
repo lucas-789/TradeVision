@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798650735,
+ "last_cvm_check": 1798654771,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798652516,
+ "last_signal_scan": 1798654772,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3897,14 +3897,14 @@
     49690.98828125
    ],
    "sweep": 48554.19921875,
-   "stage": "ativo",
-   "closed": null,
+   "stage": "fim",
+   "closed": "sl",
    "entry_ts": 1798650900,
    "entry_price": 48650.0,
    "entry_why": "pin bar de rejeição (pavio inferior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798650900,
+   "last_ts": 1798652700,
    "checked_ts": 1798650000,
    "hits": [],
    "warned": [
