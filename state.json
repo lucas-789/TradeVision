@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798611885,
+ "last_cvm_check": 1798616357,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798611886,
+ "last_signal_scan": 1798616357,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1020,7 +1020,7 @@
   "MGLU3|alta": 1797869777,
   "SP500|alta": 1798472681,
   "USDBRL|baixa": 1798032530,
-  "XAGUSD|alta": 1798417028,
+  "XAGUSD|alta": 1798616357,
   "SP500|baixa": 1798563327,
   "NASDAQ|baixa": 1798041510,
   "NAS100USD|baixa": 1797962542,
@@ -3511,7 +3511,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798596000,
-   "checked_ts": 1798610400,
+   "checked_ts": 1798614900,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3519,7 +3519,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": false,
-   "sw_ts": 1798610400
+   "sw_ts": 1798614900
   },
   {
    "sym": "XAGUSD",
@@ -3619,6 +3619,38 @@
    "kz": "Ásia",
    "bias": "baixa",
    "filled": false
+  },
+  {
+   "sym": "XAGUSD",
+   "dir": "alta",
+   "ts": 1798616357,
+   "score": 8,
+   "fonte": "Yahoo SI=F",
+   "lo": 41.595001220703125,
+   "hi": 41.595001220703125,
+   "sl": 41.3941079548427,
+   "tps": [
+    41.90999984741211,
+    42.22999954223633,
+    42.43000030517578
+   ],
+   "sweep": null,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798615800,
+   "checked_ts": 1798615800,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798616357,
+   "kz": "Londres",
+   "bias": "alta",
+   "filled": false
   }
  ],
  "muted": {},
@@ -3671,7 +3703,7 @@
   "2026-12-29|Londres"
  ],
  "news": {
-  "ts": 1798593413,
+  "ts": 1798616357,
   "events": [
    {
     "t": 1798657200,
