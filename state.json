@@ -993,7 +993,7 @@
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798650735,
+ "last_signal_scan": 1798652516,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3862,15 +3862,15 @@
     42.43000030517578
    ],
    "sweep": 41.165000915527344,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798641000,
-   "checked_ts": 1798646699,
+   "checked_ts": 1798647300,
    "hits": [],
    "warned": [
     "sweep"
@@ -3897,23 +3897,25 @@
     49690.98828125
    ],
    "sweep": 48554.19921875,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798650900,
+   "entry_price": 48650.0,
+   "entry_why": "pin bar de rejeição (pavio inferior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798641000,
-   "checked_ts": 1798649100,
+   "last_ts": 1798650900,
+   "checked_ts": 1798650000,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "zona"
+   ],
    "rmin_avisado": false,
    "id": 1798641511,
    "kz": "NY AM",
    "bias": "alta",
-   "filled": false,
-   "sw_ts": 1798649100
+   "filled": true,
+   "sw_ts": 1798650900
   },
   {
    "sym": "ETHUSD",
