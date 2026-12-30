@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798658178,
+ "last_cvm_check": 1798660816,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798658179,
+ "last_signal_scan": 1798660816,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4032,7 +4032,7 @@
   "2026-12-29|Londres"
  ],
  "news": {
-  "ts": 1798638693,
+  "ts": 1798660816,
   "events": [
    {
     "t": 1798657200,
