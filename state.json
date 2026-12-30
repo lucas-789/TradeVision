@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798596785,
+ "last_cvm_check": 1798599572,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798596785,
+ "last_signal_scan": 1798599572,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798595100,
+   "last_ts": 1798597800,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3472,7 +3472,7 @@
    "entry_why": "engolfo de alta",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798595100,
+   "last_ts": 1798597800,
    "checked_ts": 1798576200,
    "hits": [],
    "warned": [],
@@ -3481,7 +3481,7 @@
    "kz": "NY PM",
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798595100
+   "sw_ts": 1798597800
   },
   {
    "sym": "DXY",
@@ -3506,14 +3506,15 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798596000,
-   "checked_ts": 1798596000,
+   "checked_ts": 1798597800,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798596785,
    "kz": "Ásia",
    "bias": "alta",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798597800
   },
   {
    "sym": "XAGUSD",
@@ -3538,14 +3539,17 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798596000,
-   "checked_ts": 1798596000,
+   "checked_ts": 1798597800,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "sweep"
+   ],
    "rmin_avisado": false,
    "id": 1798596785,
    "kz": "Ásia",
    "bias": "baixa",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798596900
   }
  ],
  "muted": {},
