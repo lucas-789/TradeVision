@@ -23,14 +23,14 @@
   "DXY": 106.803,
   "XAUUSD": 3545.9,
   "XAGUSD": 40.88,
-  "BTCUSD": 48946.14,
+  "BTCUSD": 49749.52,
   "ETHUSD": 1567.68,
   "NVDA": 136.88
  },
  "last_alert_ts": {
   "MNQ1": 1798057012,
   "XAGUSD": 1798650734,
-  "BTCUSD": 1798644431,
+  "BTCUSD": 1798672452,
   "PETR4": 1798044096,
   "VALE3": 1798057009,
   "ITUB4": 1798032525,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798670263,
+ "last_cvm_check": 1798672452,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798670264,
+ "last_signal_scan": 1798672453,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4036,14 +4036,15 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798669800,
-   "checked_ts": 1798669800,
+   "checked_ts": 1798670700,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798670264,
    "kz": null,
    "bias": "alta",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798670700
   }
  ],
  "muted": {},
