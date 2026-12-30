@@ -21,7 +21,7 @@
   "SP500": 7391.97,
   "NASDAQ": 24968.441,
   "DXY": 106.803,
-  "XAUUSD": 3568.1,
+  "XAUUSD": 3547.2,
   "XAGUSD": 41.435,
   "BTCUSD": 48163.02,
   "ETHUSD": 1531.2,
@@ -43,7 +43,7 @@
   "NVDA": 1798571810,
   "USDBRL": 1797616610,
   "DXY": 1798574621,
-  "XAUUSD": 1798563325
+  "XAUUSD": 1798593411
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798589647,
+ "last_cvm_check": 1798593412,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798589647,
+ "last_signal_scan": 1798593413,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3060,7 +3060,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 2,
    "msg_id": null,
-   "last_ts": 1798586100,
+   "last_ts": 1798592400,
    "checked_ts": 1798521300,
    "hits": [
     1798532100,
@@ -3471,7 +3471,7 @@
    "entry_why": "engolfo de alta",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798586100,
+   "last_ts": 1798592400,
    "checked_ts": 1798576200,
    "hits": [],
    "warned": [],
@@ -3480,7 +3480,7 @@
    "kz": "NY PM",
    "bias": "baixa",
    "filled": true,
-   "sw_ts": 1798586100
+   "sw_ts": 1798592400
   }
  ],
  "muted": {},
@@ -3500,7 +3500,7 @@
    "bad": false
   },
   "step:handle_commands": {
-   "alerted": 1798247598
+   "alerted": 1798593410
   },
   "step:check_prices": {
    "alerted": 1798552018
@@ -3533,7 +3533,7 @@
   "2026-12-29|Londres"
  ],
  "news": {
-  "ts": 1798571811,
+  "ts": 1798593413,
   "events": [
    {
     "t": 1798657200,
