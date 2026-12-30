@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798625283,
+ "last_cvm_check": 1798627831,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798625284,
+ "last_signal_scan": 1798627831,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3675,14 +3675,15 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798624800,
-   "checked_ts": 1798624800,
+   "checked_ts": 1798626600,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798625284,
    "kz": "Londres",
    "bias": "alta",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798626600
   }
  ],
  "muted": {},
