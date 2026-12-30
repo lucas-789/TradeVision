@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798608870,
+ "last_cvm_check": 1798611885,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798608870,
+ "last_signal_scan": 1798611886,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -3511,7 +3511,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798596000,
-   "checked_ts": 1798607700,
+   "checked_ts": 1798610400,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -3519,7 +3519,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": false,
-   "sw_ts": 1798607700
+   "sw_ts": 1798610400
   },
   {
    "sym": "XAGUSD",
