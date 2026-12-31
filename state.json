@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798740307,
+ "last_cvm_check": 1798742869,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798740307,
+ "last_signal_scan": 1798742869,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4141,7 +4141,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798736697,
+   "last_ts": 1798740299,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4152,7 +4152,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798736697
+   "sw_ts": 1798740299
   },
   {
    "sym": "BTCUSD",
@@ -4315,7 +4315,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798740000,
-   "checked_ts": 1798740000,
+   "checked_ts": 1798741800,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
