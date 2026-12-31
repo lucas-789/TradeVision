@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798698787,
+ "last_cvm_check": 1798703268,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798698787,
+ "last_signal_scan": 1798703268,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1003,7 +1003,7 @@
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1798658179,
   "BTCUSD|alta": 1798641511,
-  "BTCUSD|baixa": 1798638693,
+  "BTCUSD|baixa": 1798703268,
   "DXY|baixa": 1798641511,
   "DXY|alta": 1798689400,
   "USDBRL|alta": 1798049311,
@@ -4070,18 +4070,20 @@
    "entry_ts": 1798698600,
    "entry_price": 107.02100372314453,
    "entry_why": "engolfo de alta",
-   "tp": 0,
+   "tp": 1,
    "msg_id": null,
-   "last_ts": 1798697700,
+   "last_ts": 1798702200,
    "checked_ts": 1798697700,
-   "hits": [],
+   "hits": [
+    1798700400
+   ],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798689400,
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798697700
+   "sw_ts": 1798702200
   },
   {
    "sym": "XAGUSD",
@@ -4137,7 +4139,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798697098,
+   "last_ts": 1798700696,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4148,7 +4150,39 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798697098
+   "sw_ts": 1798700696
+  },
+  {
+   "sym": "BTCUSD",
+   "dir": "baixa",
+   "ts": 1798703268,
+   "score": 8,
+   "fonte": "Yahoo BTC-USD",
+   "lo": 51211.98046875,
+   "hi": 51377.73828125,
+   "sl": 51650.039760044645,
+   "tps": [
+    50621.8984375,
+    50019.98046875,
+    49302.7109375
+   ],
+   "sweep": null,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798703100,
+   "checked_ts": 1798703100,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798703268,
+   "kz": "Londres",
+   "bias": "alta",
+   "filled": false
   }
  ],
  "muted": {},
