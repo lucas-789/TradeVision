@@ -25,7 +25,7 @@
   "XAGUSD": 42.595,
   "BTCUSD": 49715.97,
   "ETHUSD": 1610.26,
-  "NVDA": 136.88
+  "NVDA": 134.62
  },
  "last_alert_ts": {
   "MNQ1": 1798057012,
@@ -40,7 +40,7 @@
   "NASDAQ": 1798732584,
   "NAS100USD": 1798038822,
   "NYSE100": 1798046887,
-  "NVDA": 1798650734,
+  "NVDA": 1798738009,
   "USDBRL": 1797616610,
   "DXY": 1798706316,
   "XAUUSD": 1798735195
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798735196,
+ "last_cvm_check": 1798738009,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798735196,
+ "last_signal_scan": 1798738010,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4004,7 +4004,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798662600,
-   "checked_ts": 1798733700,
+   "checked_ts": 1798736400,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -4141,7 +4141,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798733091,
+   "last_ts": 1798736697,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4152,7 +4152,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798733091
+   "sw_ts": 1798736697
   },
   {
    "sym": "BTCUSD",
