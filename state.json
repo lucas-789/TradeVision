@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798720086,
+ "last_cvm_check": 1798723786,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798720087,
+ "last_signal_scan": 1798723786,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4141,7 +4141,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798718698,
+   "last_ts": 1798722299,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4152,7 +4152,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798718698
+   "sw_ts": 1798722299
   },
   {
    "sym": "BTCUSD",
@@ -4234,22 +4234,26 @@
     106.75599670410156
    ],
    "sweep": 107.072998046875,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798721100,
+   "entry_price": 107.0719985961914,
+   "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798719300,
-   "checked_ts": 1798719300,
+   "last_ts": 1798722000,
+   "checked_ts": 1798720200,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "zona",
+    "sweep"
+   ],
    "rmin_avisado": false,
    "id": 1798720087,
    "kz": "NY AM",
    "bias": "alta",
-   "filled": false
+   "filled": true,
+   "sw_ts": 1798722000
   },
   {
    "sym": "XAGUSD",
@@ -4266,22 +4270,23 @@
     41.17499923706055
    ],
    "sweep": 42.435001373291016,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798721100,
+   "entry_price": 42.224998474121094,
+   "entry_why": "pin bar de rejeição (pavio superior)",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798719300,
-   "checked_ts": 1798719300,
+   "last_ts": 1798722292,
+   "checked_ts": 1798720200,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798720087,
    "kz": "NY AM",
    "bias": "alta",
-   "filled": false
+   "filled": true,
+   "sw_ts": 1798722292
   }
  ],
  "muted": {},
