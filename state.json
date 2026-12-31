@@ -23,14 +23,14 @@
   "DXY": 107.158,
   "XAUUSD": 3580.3,
   "XAGUSD": 42.235,
-  "BTCUSD": 51464.47,
+  "BTCUSD": 50691.42,
   "ETHUSD": 1653.9,
   "NVDA": 136.88
  },
  "last_alert_ts": {
   "MNQ1": 1798057012,
   "XAGUSD": 1798692404,
-  "BTCUSD": 1798680359,
+  "BTCUSD": 1798709348,
   "PETR4": 1798044096,
   "VALE3": 1798057009,
   "ITUB4": 1798032525,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798706317,
+ "last_cvm_check": 1798709349,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798706317,
+ "last_signal_scan": 1798709349,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4141,7 +4141,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798704297,
+   "last_ts": 1798707897,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4152,7 +4152,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798704297
+   "sw_ts": 1798707897
   },
   {
    "sym": "BTCUSD",
@@ -4177,7 +4177,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798703100,
-   "checked_ts": 1798704900,
+   "checked_ts": 1798707600,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
