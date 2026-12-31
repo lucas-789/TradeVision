@@ -18,7 +18,7 @@
  },
  "last_update_id": 147440249,
  "last_prices": {
-  "SP500": 7347.08,
+  "SP500": 7299.66,
   "NASDAQ": 24761.213,
   "DXY": 107.158,
   "XAUUSD": 3580.3,
@@ -36,7 +36,7 @@
   "ITUB4": 1798032525,
   "MGLU3": 1798059469,
   "ETHUSD": 1798680359,
-  "SP500": 1798650733,
+  "SP500": 1798729937,
   "NASDAQ": 1798650733,
   "NAS100USD": 1798038822,
   "NYSE100": 1798046887,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798727005,
+ "last_cvm_check": 1798729938,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798727005,
+ "last_signal_scan": 1798729939,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4004,7 +4004,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798662600,
-   "checked_ts": 1798664400,
+   "checked_ts": 1798728300,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -4345,7 +4345,7 @@
   "2026-12-31|NY AM"
  ],
  "news": {
-  "ts": 1798706317,
+  "ts": 1798729939,
   "events": [
    {
     "t": 1798657200,
