@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798747743,
+ "last_cvm_check": 1798749963,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798747743,
+ "last_signal_scan": 1798749964,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1022,7 +1022,7 @@
   "USDBRL|baixa": 1798032530,
   "XAGUSD|alta": 1798689400,
   "SP500|baixa": 1798641511,
-  "NASDAQ|baixa": 1798041510,
+  "NASDAQ|baixa": 1798749964,
   "NAS100USD|baixa": 1797962542,
   "NVDA|baixa": 1798663238,
   "PETR4|baixa": 1798032530
@@ -4141,7 +4141,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798743894,
+   "last_ts": 1798747496,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4152,7 +4152,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798743894
+   "sw_ts": 1798747496
   },
   {
    "sym": "BTCUSD",
@@ -4315,12 +4315,44 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798740000,
-   "checked_ts": 1798746300,
+   "checked_ts": 1798749000,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798740307,
    "kz": null,
+   "bias": "baixa",
+   "filled": false
+  },
+  {
+   "sym": "NASDAQ",
+   "dir": "baixa",
+   "ts": 1798749964,
+   "score": 9,
+   "fonte": "Yahoo ^IXIC",
+   "lo": 24463.33984375,
+   "hi": 24500.404296875,
+   "sl": 24567.24930245536,
+   "tps": [
+    24312.744140625,
+    24119.095703125,
+    23922.140625
+   ],
+   "sweep": null,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798749900,
+   "checked_ts": 1798749900,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798749964,
+   "kz": "NY PM",
    "bias": "baixa",
    "filled": false
   }
