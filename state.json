@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798709349,
+ "last_cvm_check": 1798712265,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798709349,
+ "last_signal_scan": 1798712266,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1005,7 +1005,7 @@
   "BTCUSD|alta": 1798641511,
   "BTCUSD|baixa": 1798703268,
   "DXY|baixa": 1798641511,
-  "DXY|alta": 1798689400,
+  "DXY|alta": 1798712266,
   "USDBRL|alta": 1798049311,
   "XAGUSD|baixa": 1798625284,
   "ETHUSD|baixa": 1798635435,
@@ -4141,7 +4141,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798707897,
+   "last_ts": 1798711200,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4152,7 +4152,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798707897
+   "sw_ts": 1798711200
   },
   {
    "sym": "BTCUSD",
@@ -4169,6 +4169,38 @@
     49302.7109375
    ],
    "sweep": null,
+   "stage": "fim",
+   "closed": "nao_exec",
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798703100,
+   "checked_ts": 1798709400,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798703268,
+   "kz": "Londres",
+   "bias": "alta",
+   "filled": false
+  },
+  {
+   "sym": "DXY",
+   "dir": "alta",
+   "ts": 1798712266,
+   "score": 8,
+   "fonte": "Yahoo DX-Y.NYB",
+   "lo": 106.92500305175781,
+   "hi": 106.9729995727539,
+   "sl": 106.87176772526333,
+   "tps": [
+    107.072998046875,
+    107.18070207323346,
+    107.257935660226
+   ],
+   "sweep": 106.93699645996094,
    "stage": "aguardando",
    "closed": null,
    "entry_ts": null,
@@ -4176,13 +4208,13 @@
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798703100,
-   "checked_ts": 1798707600,
+   "last_ts": 1798712100,
+   "checked_ts": 1798712100,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
-   "id": 1798703268,
-   "kz": "Londres",
+   "id": 1798712266,
+   "kz": null,
    "bias": "alta",
    "filled": false
   }
