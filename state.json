@@ -989,7 +989,7 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798715004,
+ "last_cvm_check": 1798717501,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
@@ -4268,7 +4268,8 @@
   "2026-12-24|NY AM",
   "2026-12-25|Londres",
   "2026-12-29|Londres",
-  "2026-12-31|Londres"
+  "2026-12-31|Londres",
+  "2026-12-31|NY AM"
  ],
  "news": {
   "ts": 1798706317,
