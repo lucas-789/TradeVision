@@ -21,7 +21,7 @@
   "SP500": 7347.08,
   "NASDAQ": 24761.213,
   "DXY": 106.803,
-  "XAUUSD": 3521.6,
+  "XAUUSD": 3541.7,
   "XAGUSD": 40.34,
   "BTCUSD": 51464.47,
   "ETHUSD": 1653.9,
@@ -43,7 +43,7 @@
   "NVDA": 1798650734,
   "USDBRL": 1797616610,
   "DXY": 1798574621,
-  "XAUUSD": 1798680358
+  "XAUUSD": 1798683474
  },
  "limits": {
   "BTCUSD": 1.5,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798680359,
+ "last_cvm_check": 1798683475,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798680360,
+ "last_signal_scan": 1798683475,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4101,7 +4101,7 @@
   "2026-12-29|Londres"
  ],
  "news": {
-  "ts": 1798660816,
+  "ts": 1798683475,
   "events": [
    {
     "t": 1798657200,
