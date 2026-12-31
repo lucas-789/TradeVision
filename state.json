@@ -20,7 +20,7 @@
  "last_prices": {
   "SP500": 7347.08,
   "NASDAQ": 24761.213,
-  "DXY": 106.803,
+  "DXY": 107.158,
   "XAUUSD": 3580.3,
   "XAGUSD": 42.235,
   "BTCUSD": 51464.47,
@@ -42,7 +42,7 @@
   "NYSE100": 1798046887,
   "NVDA": 1798650734,
   "USDBRL": 1797616610,
-  "DXY": 1798574621,
+  "DXY": 1798706316,
   "XAUUSD": 1798689399
  },
  "limits": {
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798703268,
+ "last_cvm_check": 1798706317,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798703268,
+ "last_signal_scan": 1798706317,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4065,17 +4065,19 @@
     107.22217082977295
    ],
    "sweep": 106.94300079345703,
-   "stage": "ativo",
-   "closed": null,
+   "stage": "fim",
+   "closed": "tp_final",
    "entry_ts": 1798698600,
    "entry_price": 107.02100372314453,
    "entry_why": "engolfo de alta",
-   "tp": 1,
+   "tp": 3,
    "msg_id": null,
-   "last_ts": 1798702200,
+   "last_ts": 1798704000,
    "checked_ts": 1798697700,
    "hits": [
-    1798700400
+    1798700400,
+    1798704000,
+    1798704900
    ],
    "warned": [],
    "rmin_avisado": false,
@@ -4139,7 +4141,7 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798700696,
+   "last_ts": 1798704297,
    "checked_ts": 1798693483,
    "hits": [],
    "warned": [
@@ -4150,7 +4152,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798700696
+   "sw_ts": 1798704297
   },
   {
    "sym": "BTCUSD",
@@ -4175,7 +4177,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798703100,
-   "checked_ts": 1798703100,
+   "checked_ts": 1798704900,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -4236,7 +4238,7 @@
   "2026-12-31|Londres"
  ],
  "news": {
-  "ts": 1798683475,
+  "ts": 1798706317,
   "events": [
    {
     "t": 1798657200,
