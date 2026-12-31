@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798692405,
+ "last_cvm_check": 1798695541,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798692405,
+ "last_signal_scan": 1798695542,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4073,7 +4073,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798688700,
-   "checked_ts": 1798691400,
+   "checked_ts": 1798694100,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -4081,7 +4081,7 @@
    "kz": "Ásia",
    "bias": "alta",
    "filled": false,
-   "sw_ts": 1798691400
+   "sw_ts": 1798694100
   },
   {
    "sym": "XAGUSD",
@@ -4130,22 +4130,23 @@
     3646.39990234375
    ],
    "sweep": 3550.199951171875,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798694383,
+   "entry_price": 3588.0,
+   "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798692300,
-   "checked_ts": 1798692300,
+   "last_ts": 1798693483,
+   "checked_ts": 1798693483,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798692405,
    "kz": "Ásia",
    "bias": "alta",
-   "filled": false
+   "filled": true,
+   "sw_ts": 1798693483
   }
  ],
  "muted": {},
