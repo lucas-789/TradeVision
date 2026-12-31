@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798695541,
+ "last_cvm_check": 1798698787,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798695542,
+ "last_signal_scan": 1798698787,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4065,23 +4065,23 @@
     107.22217082977295
    ],
    "sweep": 106.94300079345703,
-   "stage": "aguardando",
+   "stage": "ativo",
    "closed": null,
-   "entry_ts": null,
-   "entry_price": null,
-   "entry_why": null,
+   "entry_ts": 1798698600,
+   "entry_price": 107.02100372314453,
+   "entry_why": "engolfo de alta",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798688700,
-   "checked_ts": 1798694100,
+   "last_ts": 1798697700,
+   "checked_ts": 1798697700,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798689400,
    "kz": "Ásia",
    "bias": "alta",
-   "filled": false,
-   "sw_ts": 1798694100
+   "filled": true,
+   "sw_ts": 1798697700
   },
   {
    "sym": "XAGUSD",
@@ -4137,16 +4137,18 @@
    "entry_why": "quebra de estrutura de alta no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798693483,
+   "last_ts": 1798697098,
    "checked_ts": 1798693483,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "zona"
+   ],
    "rmin_avisado": false,
    "id": 1798692405,
    "kz": "Ásia",
    "bias": "alta",
    "filled": true,
-   "sw_ts": 1798693483
+   "sw_ts": 1798697098
   }
  ],
  "muted": {},
@@ -4196,7 +4198,8 @@
   "2026-12-24|Londres",
   "2026-12-24|NY AM",
   "2026-12-25|Londres",
-  "2026-12-29|Londres"
+  "2026-12-29|Londres",
+  "2026-12-31|Londres"
  ],
  "news": {
   "ts": 1798683475,
