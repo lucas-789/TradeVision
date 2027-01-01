@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798795833,
+ "last_cvm_check": 1798798911,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798795833,
+ "last_signal_scan": 1798798911,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4379,7 +4379,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798755300,
-   "checked_ts": 1798794900,
+   "checked_ts": 1798797600,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -4410,7 +4410,7 @@
    "entry_why": "engolfo de baixa",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798794900,
+   "last_ts": 1798797600,
    "checked_ts": 1798793100,
    "hits": [],
    "warned": [
@@ -4478,7 +4478,7 @@
   "2027-01-01|Londres"
  ],
  "news": {
-  "ts": 1798775792,
+  "ts": 1798798911,
   "events": [
    {
     "t": 1798657200,
