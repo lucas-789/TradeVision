@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798782254,
+ "last_cvm_check": 1798785564,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798782254,
+ "last_signal_scan": 1798785564,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4379,7 +4379,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798755300,
-   "checked_ts": 1798780500,
+   "checked_ts": 1798784100,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
@@ -4438,7 +4438,8 @@
   "2026-12-25|Londres",
   "2026-12-29|Londres",
   "2026-12-31|Londres",
-  "2026-12-31|NY AM"
+  "2026-12-31|NY AM",
+  "2027-01-01|Londres"
  ],
  "news": {
   "ts": 1798775792,
