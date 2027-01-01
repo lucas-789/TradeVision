@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798818656,
+ "last_cvm_check": 1798821161,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798818657,
+ "last_signal_scan": 1798821162,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4511,7 +4511,7 @@
   "2027-01-01|NY AM"
  ],
  "news": {
-  "ts": 1798798911,
+  "ts": 1798821162,
   "events": [
    {
     "t": 1798657200,
