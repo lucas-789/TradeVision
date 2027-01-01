@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798835034,
+ "last_cvm_check": 1798837299,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798835034,
+ "last_signal_scan": 1798837299,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4339,8 +4339,8 @@
     23922.140625
    ],
    "sweep": null,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
@@ -4471,15 +4471,15 @@
     49643.7109375
    ],
    "sweep": 49038.28125,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798832700,
-   "checked_ts": 1798833600,
+   "checked_ts": 1798834500,
    "hits": [],
    "warned": [
     "sweep"
