@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798801562,
+ "last_cvm_check": 1798803899,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798801563,
+ "last_signal_scan": 1798803899,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4403,14 +4403,14 @@
     48844.2109375
    ],
    "sweep": 49344.2109375,
-   "stage": "ativo",
-   "closed": null,
+   "stage": "fim",
+   "closed": "sl",
    "entry_ts": 1798794000,
    "entry_price": 49331.2109375,
    "entry_why": "engolfo de baixa",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798800300,
+   "last_ts": 1798801200,
    "checked_ts": 1798793100,
    "hits": [],
    "warned": [
@@ -4475,7 +4475,8 @@
   "2026-12-29|Londres",
   "2026-12-31|Londres",
   "2026-12-31|NY AM",
-  "2027-01-01|Londres"
+  "2027-01-01|Londres",
+  "2027-01-01|NY AM"
  ],
  "news": {
   "ts": 1798798911,
