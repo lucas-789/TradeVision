@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798894299,
+ "last_cvm_check": 1798896847,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798894299,
+ "last_signal_scan": 1798896847,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4584,14 +4584,15 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798893900,
-   "checked_ts": 1798893900,
+   "checked_ts": 1798895700,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
    "id": 1798894299,
    "kz": "NY AM",
    "bias": "baixa",
-   "filled": false
+   "filled": false,
+   "sw_ts": 1798895700
   }
  ],
  "muted": {},
