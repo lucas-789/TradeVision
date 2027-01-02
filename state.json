@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798884118,
+ "last_cvm_check": 1798886067,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798884118,
+ "last_signal_scan": 1798886067,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4506,17 +4506,19 @@
     45689.390625
    ],
    "sweep": null,
-   "stage": "ativo",
-   "closed": null,
+   "stage": "fim",
+   "closed": "sl",
    "entry_ts": 1798884000,
    "entry_price": 46882.30859375,
    "entry_why": "engolfo de baixa",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798883100,
+   "last_ts": 1798884900,
    "checked_ts": 1798883100,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "zona"
+   ],
    "rmin_avisado": false,
    "id": 1798877584,
    "kz": "Londres",
@@ -4545,10 +4547,12 @@
    "entry_why": "quebra de estrutura de baixa no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798883100,
+   "last_ts": 1798884900,
    "checked_ts": 1798878600,
    "hits": [],
-   "warned": [],
+   "warned": [
+    "zona"
+   ],
    "rmin_avisado": false,
    "id": 1798877584,
    "kz": "Londres",
