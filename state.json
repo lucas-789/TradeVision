@@ -24,7 +24,7 @@
   "XAUUSD": 3581.8,
   "XAGUSD": 42.595,
   "BTCUSD": 46873.56,
-  "ETHUSD": 1538.21,
+  "ETHUSD": 1505.83,
   "NVDA": 134.62
  },
  "last_alert_ts": {
@@ -35,7 +35,7 @@
   "VALE3": 1798057009,
   "ITUB4": 1798032525,
   "MGLU3": 1798059469,
-  "ETHUSD": 1798849033,
+  "ETHUSD": 1798901305,
   "SP500": 1798732584,
   "NASDAQ": 1798732584,
   "NAS100USD": 1798038822,
@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798899242,
+ "last_cvm_check": 1798901306,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798899243,
+ "last_signal_scan": 1798901306,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4576,15 +4576,15 @@
     1557.3800048828125
    ],
    "sweep": 1523.300048828125,
-   "stage": "aguardando",
-   "closed": null,
+   "stage": "fim",
+   "closed": "nao_exec",
    "entry_ts": null,
    "entry_price": null,
    "entry_why": null,
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798893900,
-   "checked_ts": 1798897500,
+   "checked_ts": 1798898400,
    "hits": [],
    "warned": [
     "sweep"
@@ -4619,7 +4619,7 @@
    "tp": 0,
    "msg_id": null,
    "last_ts": 1798898400,
-   "checked_ts": 1798898400,
+   "checked_ts": 1798900200,
    "hits": [],
    "warned": [],
    "rmin_avisado": false,
