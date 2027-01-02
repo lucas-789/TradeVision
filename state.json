@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798888038,
+ "last_cvm_check": 1798889842,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798888038,
+ "last_signal_scan": 1798889842,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -4547,11 +4547,12 @@
    "entry_why": "quebra de estrutura de baixa no 15m",
    "tp": 0,
    "msg_id": null,
-   "last_ts": 1798886700,
+   "last_ts": 1798888500,
    "checked_ts": 1798878600,
    "hits": [],
    "warned": [
-    "zona"
+    "zona",
+    "mss2975"
    ],
    "rmin_avisado": false,
    "id": 1798877584,
@@ -4614,7 +4615,7 @@
   "2027-01-01|NY AM"
  ],
  "news": {
-  "ts": 1798866479,
+  "ts": 1798889842,
   "events": [
    {
     "t": 1798657200,
