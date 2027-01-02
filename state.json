@@ -989,11 +989,11 @@
   "MGLU3"
  ],
  "seen_docs": [],
- "last_cvm_check": 1798909021,
+ "last_cvm_check": 1798912446,
  "signals_on": true,
  "min_score": 8,
  "signal_cooldown_h": 4,
- "last_signal_scan": 1798910670,
+ "last_signal_scan": 1798912446,
  "signal_ts": {
   "VALE3|alta": 1797954844,
   "MGLU3|baixa": 1798035781,
@@ -1003,7 +1003,7 @@
   "NYSE100|baixa": 1797523068,
   "XAUUSD|baixa": 1798658179,
   "BTCUSD|alta": 1798899243,
-  "BTCUSD|baixa": 1798877584,
+  "BTCUSD|baixa": 1798912446,
   "DXY|baixa": 1798720087,
   "DXY|alta": 1798712266,
   "USDBRL|alta": 1798049311,
@@ -4627,6 +4627,38 @@
    "kz": "NY AM",
    "bias": "baixa",
    "filled": false
+  },
+  {
+   "sym": "BTCUSD",
+   "dir": "baixa",
+   "ts": 1798912446,
+   "score": 8,
+   "fonte": "Yahoo BTC-USD",
+   "lo": 47295.1484375,
+   "hi": 47332.01953125,
+   "sl": 47727.47795758928,
+   "tps": [
+    46870.19921875,
+    46670.51171875,
+    46387.7109375
+   ],
+   "sweep": null,
+   "stage": "aguardando",
+   "closed": null,
+   "entry_ts": null,
+   "entry_price": null,
+   "entry_why": null,
+   "tp": 0,
+   "msg_id": null,
+   "last_ts": 1798911900,
+   "checked_ts": 1798911900,
+   "hits": [],
+   "warned": [],
+   "rmin_avisado": false,
+   "id": 1798912446,
+   "kz": null,
+   "bias": "baixa",
+   "filled": false
   }
  ],
  "muted": {},
@@ -4683,7 +4715,7 @@
   "2027-01-01|NY AM"
  ],
  "news": {
-  "ts": 1798889842,
+  "ts": 1798912446,
   "events": [
    {
     "t": 1798657200,
